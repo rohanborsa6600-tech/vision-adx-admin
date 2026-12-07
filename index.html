@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ADX Admin" />
+  <title>VISION ADX • Admin Command Center</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.28), transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.22), transparent 42%),
+        radial-gradient(circle at 75% 84%, rgba(168, 85, 247, 0.20), transparent 44%),
+        linear-gradient(150deg, #060913 0%, #0b1124 55%, #080d1a 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-devanagari {
+      font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    }
+    .hidden { display: none !important; }
+    .glass-card {
+      background: rgba(17, 24, 48, 0.62);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #06b6d4 100%);
+      box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .nav-active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.22));
+      border-color: rgba(34, 211, 238, 0.42);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="toast-container" class="pointer-events-none fixed bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 sm:max-w-sm"></div>
+
+  <!-- LOCK SCREEN -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-card rounded-[30px] max-w-md w-full p-7 sm:p-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.25em] text-cyan-400 uppercase">VISION ADX</p>
+          <h1 class="text-2xl font-bold tracking-tight text-white mt-1">Admin Command Center</h1>
+          <p class="text-xs text-slate-400 mt-1">Mumbai IST • Secure Counts-Only Gateway</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="admin-key-input" class="block text-xs font-semibold text-slate-300 mb-1.5 ml-1">Admin Secret Key</label>
+          <input id="admin-key-input" type="password" placeholder="Enter Admin Key" autocomplete="off" class="glass-input w-full rounded-2xl px-4 py-3.5 text-sm" />
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none ml-1">
+          <input id="remember-key-toggle" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-400" />
+          <span>Keep signed in on this browser</span>
+        </label>
+
+        <button id="btn-unlock" type="button" onclick="unlockDashboard()" class="btn-primary w-full py-3.5 rounded-2xl text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
+          <i data-lucide="lock-open" class="w-4 h-4"></i>
+          <span id="btn-unlock-text">Unlock Command Center</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="dashboard-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- SIDEBAR -->
+    <aside class="lg:w-68 lg:shrink-0 p-3 sm:p-4 lg:border-r lg:border-white/10">
+      <div class="glass-card rounded-[24px] p-4 lg:sticky lg:top-4 space-y-5">
+        <div class="flex items-center justify-between lg:justify-start gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center shrink-0">
+              <i data-lucide="shield" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.2em] text-cyan-400 uppercase">VISION ADX</p>
+              <h2 class="text-sm font-bold text-white">Admin Panel</h2>
+            </div>
+          </div>
+          <button type="button" onclick="lockSession()" class="lg:hidden px-3 py-1.5 rounded-xl glass-soft text-xs font-semibold text-rose-300">
+            Lock
+          </button>
+        </div>
+
+        <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2">
+          <button id="nav-overview" type="button" onclick="switchSection('overview')" class="nav-btn nav-active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-xs sm:text-sm font-medium text-slate-300 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Overview</span>
+          </button>
+          <button id="nav-users" type="button" onclick="switchSection('users')" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-xs sm:text-sm font-medium text-slate-300 transition">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span>Users</span>
+          </button>
+          <button id="nav-patches" type="button" onclick="switchSection('patches')" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-xs sm:text-sm font-medium text-slate-300 transition">
+            <i data-lucide="wand-2" class="w-4 h-4 shrink-0"></i>
+            <span>Remote Patches</span>
+          </button>
+          <button id="nav-reports" type="button" onclick="switchSection('reports')" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-transparent text-xs sm:text-sm font-medium text-slate-300 transition">
+            <i data-lucide="message-square-warning" class="w-4 h-4 shrink-0"></i>
+            <span>Wrong Words</span>
+          </button>
+        </nav>
+
+        <div class="hidden lg:block pt-3 border-t border-white/10 space-y-2.5">
+          <div class="glass-soft rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
+            <div class="flex items-center gap-1.5 text-cyan-300 font-semibold">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+              <span>Files Hidden Mode</span>
+            </div>
+            <p class="text-slate-400">Filenames are hidden; only conversion counts are displayed.</p>
+          </div>
+          <button type="button" onclick="lockSession()" class="w-full py-2.5 rounded-xl glass-soft hover:bg-rose-500/20 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Lock Session</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-3 sm:p-6 max-w-6xl w-full mx-auto space-y-5">
+      <!-- TOP BAR -->
+      <div class="glass-card rounded-[22px] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Mumbai IST: <span id="live-ist-clock">--</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-soft text-slate-300 text-xs">
+            Last Sync: <span id="server-ist-time" class="text-cyan-300 font-semibold">-</span>
+          </span>
+        </div>
+
+        <button id="btn-refresh" type="button" onclick="fetchDashboard()" class="px-4 py-2 rounded-xl btn-primary text-white text-xs font-semibold inline-flex items-center gap-2 transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      <!-- KPI GRID -->
+      <section id="section-kpi" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div id="kpi-total-users" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <div class="text-xs text-slate-400 font-medium">Total Users</div>
+        </div>
+
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div id="kpi-active-users" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <div class="text-xs text-slate-400 font-medium">Active Users</div>
+        </div>
+
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center">
+            <i data-lucide="files" class="w-5 h-5"></i>
+          </div>
+          <div id="kpi-total-files" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <div class="text-xs text-slate-400 font-medium">Files Converted</div>
+        </div>
+
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div id="kpi-wrong-words" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <div class="text-xs text-slate-400 font-medium">Wrong Word Reports</div>
+        </div>
+      </section>
+
+      <!-- REMOTE PATCH SECTION -->
+      <section id="section-patches" class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="wand-2" class="w-4 h-4 text-cyan-400"></i>
+            Remote Jodakshar Patch
+          </h3>
+          <span id="patch-count-badge" class="text-xs px-2.5 py-1 rounded-full glass-soft text-cyan-300 font-semibold">0 active rules</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <input id="patch-wrong" type="text" placeholder="Wrong word (e.g. चुकलेला)" class="sm:col-span-5 glass-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
+          <input id="patch-right" type="text" placeholder="Correct word (e.g. बरोबर)" class="sm:col-span-5 glass-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
+          <button type="button" onclick="addPatchFromInputs()" class="sm:col-span-2 btn-primary rounded-2xl py-3 px-4 text-sm font-semibold text-white">
+            Push Patch
+          </button>
+        </div>
+
+        <div id="active-patches-list" class="flex flex-wrap gap-2"></div>
+      </section>
+
+      <!-- USERS DIRECTORY SECTION -->
+      <section id="section-users" class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
+            Users Directory (<span id="users-filtered-count">0</span>)
+          </h3>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl glass-soft text-xs font-semibold">
+              <button type="button" onclick="setUserFilter('all')" id="filter-all" class="filter-pill px-3 py-1.5 rounded-lg bg-indigo-500 text-white">All</button>
+              <button type="button" onclick="setUserFilter('active')" id="filter-active" class="filter-pill px-3 py-1.5 rounded-lg text-slate-300">Active</button>
+              <button type="button" onclick="setUserFilter('blocked')" id="filter-blocked" class="filter-pill px-3 py-1.5 rounded-lg text-slate-300">Blocked</button>
+            </div>
+            <select id="user-sort" onchange="renderUsers()" class="glass-input rounded-xl px-3 py-1.5 text-xs font-medium">
+              <option value="recent">Sort: Last Seen</option>
+              <option value="files">Sort: Most Converted</option>
+              <option value="name">Sort: Name</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+          <input id="user-search" type="text" oninput="renderUsers()" placeholder="Search by name, email, user ID, or device ID..." class="glass-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-sm" />
+        </div>
+
+        <div id="users-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- WRONG WORDS REPORTS SECTION -->
+      <section id="section-reports" class="glass-card rounded-[24px] p-5 space-y-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="message-square-warning" class="w-4 h-4 text-amber-400"></i>
+          Reported Wrong Words (<span id="reports-count">0</span>)
+        </h3>
+        <div id="reports-list" class="space-y-2.5"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_URL = "https://visionadx.rohanborsa6600.workers.dev";
+    const STORAGE_KEY = "adx_admin_secret_v1";
+
+    let adminKey = "";
+    let currentSection = "overview";
+    let userFilter = "all";
+    let dashboardData = { users: [], wrong_words: [], summary: {} };
+    let activePatches = [];
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const bg = type === "error"
+        ? "bg-rose-500/90 border-rose-300/40"
+        : type === "success"
+          ? "bg-emerald-500/90 border-emerald-300/40"
+          : "bg-slate-800/95 border-white/20";
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-white text-xs font-semibold shadow-xl backdrop-blur-md ${bg}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function updateISTClock() {
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit",
+          hour12: true
+        }).format(now);
+        const el = document.getElementById("live-ist-clock");
+        if (el) el.textContent = fmt;
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchSection(sec) {
+      currentSection = sec;
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("nav-active"));
+      const activeBtn = document.getElementById("nav-" + sec);
+      if (activeBtn) activeBtn.classList.add("nav-active");
+
+      const kpi = document.getElementById("section-kpi");
+      const patches = document.getElementById("section-patches");
+      const users = document.getElementById("section-users");
+      const reports = document.getElementById("section-reports");
+
+      if (sec === "overview") {
+        kpi.classList.remove("hidden");
+        patches.classList.remove("hidden");
+        users.classList.remove("hidden");
+        reports.classList.remove("hidden");
+      } else {
+        kpi.classList.toggle("hidden", true);
+        patches.classList.toggle("hidden", sec !== "patches");
+        users.classList.toggle("hidden", sec !== "users");
+        reports.classList.toggle("hidden", sec !== "reports");
+      }
+    }
+
+    function setUserFilter(f) {
+      userFilter = f;
+      ["all", "active", "blocked"].forEach((k) => {
+        const el = document.getElementById("filter-" + k);
+        if (!el) return;
+        if (k === f) {
+          el.className = "filter-pill px-3 py-1.5 rounded-lg bg-indigo-500 text-white";
+        } else {
+          el.className = "filter-pill px-3 py-1.5 rounded-lg text-slate-300";
+        }
+      });
+      renderUsers();
+    }
+
+    async function unlockDashboard() {
+      const inp = document.getElementById("admin-key-input");
+      const key = (inp ? inp.value : "").trim();
+      if (!key) {
+        showToast("Please enter Admin Secret Key.", "error");
+        return;
+      }
+      adminKey = key;
+      await fetchDashboard(true);
+    }
+
+    function lockSession() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      adminKey = "";
+      document.getElementById("admin-key-input").value = "";
+      document.getElementById("dashboard-shell").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    }
+
+    async function fetchDashboard(fromLogin = false) {
+      const btn = document.getElementById("btn-unlock");
+      const btnTxt = document.getElementById("btn-unlock-text");
+      if (fromLogin && btn) btn.disabled = true;
+      if (fromLogin && btnTxt) btnTxt.textContent = "Verifying...";
+
+      try {
+        const url = `${API_URL}?action=admin_dashboard&admin_key=${encodeURIComponent(adminKey)}&_t=${Date.now()}`;
+        const res = await fetch(url, { redirect: "follow" });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Access denied");
+
+        dashboardData = data;
+        try {
+          const remember = document.getElementById("remember-key-toggle").checked;
+          if (remember) localStorage.setItem(STORAGE_KEY, adminKey);
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch {}
+
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("dashboard-shell").classList.remove("hidden");
+
+        renderDashboard();
+        fetchPatches();
+        if (fromLogin) showToast("Dashboard unlocked!", "success");
+      } catch (err) {
+        showToast((err && err.message) || "Failed to load dashboard", "error");
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnTxt) btnTxt.textContent = "Unlock Command Center";
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    async function fetchPatches() {
+      try {
+        const res = await fetch(`${API_URL}?action=get_patch&_t=${Date.now()}`, { redirect: "follow" });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.rules)) {
+          activePatches = data.rules;
+          renderPatches();
+        }
+      } catch {}
+    }
+
+    function renderDashboard() {
+      const s = dashboardData.summary || {};
+      const users = dashboardData.users || [];
+      const reports = dashboardData.wrong_words || [];
+
+      document.getElementById("server-ist-time").textContent = dashboardData.server_time_ist || "-";
+      document.getElementById("kpi-total-users").textContent = s.total_users ?? users.length;
+      document.getElementById("kpi-active-users").textContent = s.active_users ?? users.filter((u) => u.status !== "Blocked").length;
+      document.getElementById("kpi-total-files").textContent = s.total_files_converted ?? 0;
+      document.getElementById("kpi-wrong-words").textContent = reports.length;
+      document.getElementById("reports-count").textContent = reports.length;
+
+      renderUsers();
+      renderReports();
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById("user-search").value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("user-sort").value;
+      let list = (dashboardData.users || []).filter((u) => {
+        if (userFilter === "active" && u.status === "Blocked") return false;
+        if (userFilter === "blocked" && u.status !== "Blocked") return false;
+        if (!q) return true;
+        return (
+          String(u.name || "").toLowerCase().includes(q) ||
+          String(u.mobile || "").toLowerCase().includes(q) ||
+          String(u.user_id || "").toLowerCase().includes(q) ||
+          String(u.device_id || "").toLowerCase().includes(q)
+        );
+      });
+
+      list = list.slice().sort((a, b) => {
+        if (sortMode === "files") return (b.files_converted || 0) - (a.files_converted || 0);
+        if (sortMode === "name") return String(a.name || "").localeCompare(String(b.name || ""));
+        return String(b.last_seen || "").localeCompare(String(a.last_seen || ""));
+      });
+
+      document.getElementById("users-filtered-count").textContent = list.length;
+      const container = document.getElementById("users-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No matching users found.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((u) => {
+        const isBlocked = u.status === "Blocked";
+        const name = escapeHtml(u.name || "User");
+        const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
+        const statusBadge = isBlocked
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Blocked</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>`;
+
+        return `
+          <div class="glass-soft rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-full ${isBlocked ? "bg-rose-500/25 text-rose-200" : "bg-indigo-500/30 text-cyan-200"} flex items-center justify-center font-bold text-sm shrink-0">
+                ${initial}
+              </div>
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-white truncate">${name}</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">${escapeHtml(u.user_id)}</span>
+                  ${statusBadge}
+                </div>
+                <div class="text-xs text-slate-300 truncate">${escapeHtml(u.mobile || "No email/mobile")}</div>
+                <div class="text-[11px] text-slate-400 truncate">Last seen IST: ${escapeHtml(u.last_seen || "-")} • Device: ${escapeHtml(u.device_id || "-")}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+              <span class="px-3 py-1.5 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-xs font-bold text-white">
+                ${Number(u.files_converted || 0)} files
+              </span>
+              <button type="button" onclick="toggleUser('${escapeHtml(u.user_id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}">
+                ${isBlocked ? "Unblock" : "Block"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPatches() {
+      document.getElementById("patch-count-badge").textContent = `${activePatches.length} active rules`;
+      const el = document.getElementById("active-patches-list");
+      if (!activePatches.length) {
+        el.innerHTML = `<span class="text-xs text-slate-400">No remote patches added yet.</span>`;
+        return;
+      }
+      el.innerHTML = activePatches.map((p) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-soft text-xs font-devanagari">
+          <span class="text-rose-300 font-semibold">${escapeHtml(p.wrong)}</span>
+          <span class="text-slate-400">→</span>
+          <span class="text-emerald-300 font-semibold">${escapeHtml(p.right)}</span>
+        </span>
+      `).join("");
+    }
+
+    function renderReports() {
+      const list = (dashboardData.wrong_words || []).slice().reverse();
+      const el = document.getElementById("reports-list");
+      if (!list.length) {
+        el.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No wrong word reports yet.</div>`;
+        return;
+      }
+      el.innerHTML = list.map((w) => `
+        <div class="glass-soft rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-sm font-devanagari">
+              <span class="font-bold text-rose-300">${escapeHtml(w.wrong_word)}</span>
+              <span class="text-slate-400">→</span>
+              <span class="font-bold text-emerald-300">${escapeHtml(w.right_word || "(not given)")}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">User: ${escapeHtml(w.user_id)} • IST: ${escapeHtml(w.timestamp)}</div>
+          </div>
+          ${w.right_word ? `
+            <button type="button" onclick="pushPatch('${escapeHtml(w.wrong_word)}', '${escapeHtml(w.right_word)}')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/30 self-start sm:self-center">
+              Push as Patch
+            </button>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function toggleUser(targetId) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "admin_toggle_user",
+            admin_key: adminKey,
+            target_user_id: targetId
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Update failed");
+        showToast(`User ${targetId} is now ${data.status}`, "success");
+        await fetchDashboard(false);
+      } catch (err) {
+        showToast((err && err.message) || "Failed to update user", "error");
+      }
+    }
+
+    async function addPatchFromInputs() {
+      const wrong = document.getElementById("patch-wrong").value.trim();
+      const right = document.getElementById("patch-right").value.trim();
+      if (!wrong || !right) {
+        showToast("Enter both wrong and correct words.", "error");
+        return;
+      }
+      await pushPatch(wrong, right);
+      document.getElementById("patch-wrong").value = "";
+      document.getElementById("patch-right").value = "";
+    }
+
+    async function pushPatch(wrong, right) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "admin_add_patch",
+            admin_key: adminKey,
+            wrong,
+            right,
+            direction: "both"
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Patch failed");
+        showToast("Remote patch added!", "success");
+        await fetchPatches();
+      } catch (err) {
+        showToast((err && err.message) || "Failed to add patch", "error");
+      }
+    }
+
+    (function init() {
+      if (window.lucide) lucide.createIcons();
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          adminKey = saved;
+          document.getElementById("admin-key-input").value = saved;
+          fetchDashboard(true);
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
