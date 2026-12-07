@@ -13,6 +13,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.addEventListener("error", function (ev) {
+      var b = document.getElementById("js-err-banner");
+      if (!b) {
+        b = document.createElement("div");
+        b.id = "js-err-banner";
+        b.style.cssText = "position:fixed;top:8px;left:8px;right:8px;z-index:99999;background:#fee2e2;color:#991b1b;padding:8px 12px;border-radius:10px;font-size:12px;font-family:monospace;border:1px solid #fca5a5;";
+        (document.body || document.documentElement).appendChild(b);
+      }
+      b.textContent = "JS Error: " + (ev.message || "Script error") + (ev.lineno ? " (line " + ev.lineno + ")" : "");
+    });
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -89,7 +101,7 @@
         <div>
           <label for="admin-key-input" class="block text-xs font-semibold text-slate-300 mb-1.5 ml-1">Admin Secret Key</label>
           <div class="relative">
-            <input id="admin-key-input" type="password" placeholder="Enter Admin Key" autocomplete="off" autocapitalize="characters" spellcheck="false" class="glass-input w-full rounded-2xl pl-4 pr-12 py-3.5 text-sm" />
+            <input id="admin-key-input" type="password" onkeydown="if(event.key==='Enter')unlockDashboard()" placeholder="Enter Admin Key" autocomplete="off" autocapitalize="characters" spellcheck="false" class="glass-input w-full rounded-2xl pl-4 pr-12 py-3.5 text-sm" />
             <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-white" aria-label="Show or hide key">
               <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
             </button>
@@ -282,7 +294,7 @@
   </div>
 
   <script>
-    const API_URL = "https://visionadx.rohanborsa6600.workers.dev";
+    const API_URL = "https://visionadx.rohanborsa6600.workers.dev/";
     const STORAGE_KEY = "adx_admin_secret_v1";
 
     let adminKey = "";
