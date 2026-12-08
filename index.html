@@ -84,6 +84,64 @@
   <div id="toast-container" class="pointer-events-none fixed bottom-16 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 sm:max-w-sm"></div>
 
   <!-- LOCK SCREEN -->
+    <div id="user-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-[28px] max-w-lg w-full p-6 space-y-5 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="ud-avatar" class="w-14 h-14 rounded-full bg-indigo-500/30 text-cyan-200 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden border border-white/20"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="ud-name" class="text-base font-bold text-white truncate">User</h3>
+              <span id="ud-uid" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300"></span>
+              <span id="ud-status-badge"></span>
+            </div>
+            <p id="ud-email" class="text-xs text-slate-300 truncate mt-0.5"></p>
+          </div>
+        </div>
+        <button type="button" onclick="closeUserDetail()" class="p-2 rounded-xl glass-soft text-slate-300 hover:text-white shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="glass-soft rounded-2xl p-3">
+          <div class="text-slate-400 text-[11px]">First Seen (IST)</div>
+          <div id="ud-first-seen" class="text-white font-semibold mt-0.5 truncate">-</div>
+        </div>
+        <div class="glass-soft rounded-2xl p-3">
+          <div class="text-slate-400 text-[11px]">Last Seen (IST)</div>
+          <div id="ud-last-seen" class="text-white font-semibold mt-0.5 truncate">-</div>
+        </div>
+        <div class="glass-soft rounded-2xl p-3">
+          <div class="text-slate-400 text-[11px]">Online Sessions</div>
+          <div id="ud-online-count" class="text-white font-semibold mt-0.5">0</div>
+        </div>
+        <div class="glass-soft rounded-2xl p-3">
+          <div class="text-slate-400 text-[11px]">Files Converted</div>
+          <div id="ud-files-count" class="text-white font-semibold mt-0.5">0</div>
+        </div>
+      </div>
+
+      <div class="glass-soft rounded-2xl p-3 space-y-1 text-xs">
+        <div class="text-slate-400 text-[11px]">Device / Browser ID</div>
+        <div id="ud-device" class="text-slate-200 font-mono text-[11px] break-all">-</div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Converted Files History</h4>
+          <span id="ud-files-badge" class="text-[11px] text-cyan-300 font-semibold">0 files</span>
+        </div>
+        <div id="ud-files-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1 border-t border-white/10">
+        <button id="ud-toggle-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button type="button" onclick="closeUserDetail()" class="px-4 py-2 rounded-xl glass-soft text-xs font-semibold text-slate-200">Close</button>
+      </div>
+    </div>
+  </div>
+
   <section id="login-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="glass-card rounded-[30px] max-w-md w-full p-7 sm:p-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-3">
@@ -509,11 +567,14 @@
           ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Blocked</span>`
           : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>`;
 
+        const avatarHtml = u.photo_url
+          ? `<img src="${escapeHtml(u.photo_url)}" alt="${name}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" /><span style="display:none" class="w-full h-full items-center justify-center">${initial}</span>`
+          : `<span>${initial}</span>`;
         return `
-          <div class="glass-soft rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div onclick="openUserDetail('${escapeHtml(u.user_id)}')" class="glass-soft rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-white/10 transition">
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-full ${isBlocked ? "bg-rose-500/25 text-rose-200" : "bg-indigo-500/30 text-cyan-200"} flex items-center justify-center font-bold text-sm shrink-0">
-                ${initial}
+              <div class="w-11 h-11 rounded-full ${isBlocked ? "bg-rose-500/25 text-rose-200" : "bg-indigo-500/30 text-cyan-200"} flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-white/15">
+                ${avatarHtml}
               </div>
               <div class="min-w-0 space-y-0.5">
                 <div class="flex flex-wrap items-center gap-2">
@@ -530,7 +591,7 @@
               <span class="px-3 py-1.5 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-xs font-bold text-white">
                 ${Number(u.files_converted || 0)} files
               </span>
-              <button type="button" onclick="toggleUser('${escapeHtml(u.user_id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}">
+              <button type="button" onclick="event.stopPropagation(); toggleUser('${escapeHtml(u.user_id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}">
                 ${isBlocked ? "Unblock" : "Block"}
               </button>
             </div>
@@ -579,6 +640,59 @@
           ` : ""}
         </div>
       `).join("");
+    }
+
+        function openUserDetail(uid) {
+      const u = (dashboardData.users || []).find((x) => String(x.user_id) === String(uid));
+      if (!u) return;
+      const isBlocked = u.status === "Blocked";
+      const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
+      const avEl = document.getElementById("ud-avatar");
+      if (u.photo_url) {
+        avEl.innerHTML = `<img src="${escapeHtml(u.photo_url)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" /><span style="display:none" class="w-full h-full items-center justify-center">${initial}</span>`;
+      } else {
+        avEl.innerHTML = `<span>${initial}</span>`;
+      }
+      document.getElementById("ud-name").textContent = u.name || "User";
+      document.getElementById("ud-uid").textContent = u.user_id || "";
+      document.getElementById("ud-email").textContent = u.email || u.mobile || "No email/mobile";
+      document.getElementById("ud-status-badge").innerHTML = isBlocked
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Blocked</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>`;
+      document.getElementById("ud-first-seen").textContent = u.first_seen || "-";
+      document.getElementById("ud-last-seen").textContent = u.last_seen || "-";
+      document.getElementById("ud-online-count").textContent = Number(u.online_count || 0);
+      document.getElementById("ud-files-count").textContent = Number(u.files_converted || 0);
+      document.getElementById("ud-device").textContent = u.device_id || "-";
+
+      const uFiles = (dashboardData.files || []).filter((f) => String(f.user_id) === String(uid));
+      document.getElementById("ud-files-badge").textContent = `${uFiles.length} recent`;
+      const flEl = document.getElementById("ud-files-list");
+      if (!uFiles.length) {
+        flEl.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center glass-soft rounded-xl">No converted files recorded yet.</div>`;
+      } else {
+        flEl.innerHTML = uFiles.map((f) => `
+          <div class="glass-soft rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(f.timestamp)} • ${Number(f.size_kb || 1)} KB</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold shrink-0">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
+          </div>
+        `).join("");
+      }
+
+      const tBtn = document.getElementById("ud-toggle-btn");
+      tBtn.textContent = isBlocked ? "Unblock User" : "Block User";
+      tBtn.className = `px-4 py-2 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}`;
+      tBtn.onclick = async () => { await toggleUser(uid); openUserDetail(uid); };
+
+      document.getElementById("user-detail-modal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeUserDetail() {
+      document.getElementById("user-detail-modal").classList.add("hidden");
     }
 
     async function toggleUser(targetId) {
