@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ADX Admin" />
   <title>VISION ADX • Admin Command Center</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -44,6 +44,14 @@
       font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
     }
     .hidden { display: none !important; }
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .w-full { width: 100%; }
+    .max-w-md { max-width: 28rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
     .glass-card {
       background: rgba(17, 24, 48, 0.62);
       backdrop-filter: blur(28px) saturate(185%);
@@ -551,7 +559,7 @@
     }
 
     function renderQaFiles() {
-      const files = (dashboardData.files || []).map(normFile);
+      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
       const countEl = document.getElementById("qa-files-count");
       const avgEl = document.getElementById("qa-avg-badge");
       const listEl = document.getElementById("qa-files-list");
@@ -612,7 +620,7 @@
     function renderUsers() {
       const q = (document.getElementById("user-search").value || "").trim().toLowerCase();
       const sortMode = document.getElementById("user-sort").value;
-      let list = (dashboardData.users || []).filter((u) => {
+      let list = (dashboardData.users || []).filter(Boolean).filter((u) => {
         if (userFilter === "active" && u.status === "Blocked") return false;
         if (userFilter === "blocked" && u.status !== "Blocked") return false;
         if (!q) return true;
@@ -743,7 +751,7 @@
       document.getElementById("ud-files-count").textContent = Number(u.files_converted || 0);
       document.getElementById("ud-device").textContent = u.device_id || "-";
 
-      const uFiles = (dashboardData.files || []).map(normFile).filter((f) => String(f.user_id) === String(uid));
+      const uFiles = (dashboardData.files || []).filter(Boolean).map(normFile).filter((f) => String(f.user_id) === String(uid));
       document.getElementById("ud-files-badge").textContent = `${uFiles.length} recent`;
       const flEl = document.getElementById("ud-files-list");
       if (!uFiles.length) {
@@ -837,7 +845,7 @@
       }
     }
 
-    (function init() {
+    function init() {
       if (window.lucide) lucide.createIcons();
       updateISTClock();
       setInterval(updateISTClock, 1000);
@@ -849,7 +857,9 @@
           fetchDashboard(true);
         }
       } catch {}
-    })();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
   </script>
 </body>
 </html>
