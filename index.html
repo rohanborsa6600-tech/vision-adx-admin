@@ -289,6 +289,18 @@
         </div>
       </section>
 
+      <!-- FILE QA PROGRESS SECTION -->
+      <section id="section-qa-files" class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            File Conversion QA Progress (<span id="qa-files-count">0</span>)
+          </h3>
+          <span id="qa-avg-badge" class="text-xs px-2.5 py-1 rounded-full glass-soft text-emerald-300 font-semibold">Avg: 100% Clean</span>
+        </div>
+        <div id="qa-files-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+      </section>
+
       <!-- REMOTE PATCH SECTION -->
       <section id="section-patches" class="glass-card rounded-[24px] p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -404,17 +416,20 @@
       if (activeBtn) activeBtn.classList.add("nav-active");
 
       const kpi = document.getElementById("section-kpi");
+      const qaFiles = document.getElementById("section-qa-files");
       const patches = document.getElementById("section-patches");
       const users = document.getElementById("section-users");
       const reports = document.getElementById("section-reports");
 
       if (sec === "overview") {
         kpi.classList.remove("hidden");
+        if (qaFiles) qaFiles.classList.remove("hidden");
         patches.classList.remove("hidden");
         users.classList.remove("hidden");
         reports.classList.remove("hidden");
       } else {
         kpi.classList.toggle("hidden", true);
+        if (qaFiles) qaFiles.classList.add("hidden");
         patches.classList.toggle("hidden", sec !== "patches");
         users.classList.toggle("hidden", sec !== "users");
         reports.classList.toggle("hidden", sec !== "reports");
@@ -515,6 +530,68 @@
       } catch {}
     }
 
+    function normFile(f) {
+      const compRaw = f.completion_pct ?? f.Completion_Pct;
+      const remRaw = f.remaining_pct ?? f.Remaining_Pct;
+      const comp = compRaw !== undefined && compRaw !== "" ? Number(compRaw) : 100;
+      const rem = remRaw !== undefined && remRaw !== "" ? Number(remRaw) : Number((100 - comp).toFixed(2));
+      return {
+        file_id: f.file_id || f.File_ID || "",
+        user_id: f.user_id || f.User_ID || "",
+        user_name: f.user_name || f.User_Name || "",
+        timestamp: f.timestamp || f.Timestamp || "-",
+        direction: f.direction || f.Direction || "u2s",
+        original_name: f.original_name || f.Original_Name || "document.docx",
+        size_kb: Number(f.size_kb ?? f.Size_KB ?? 1),
+        completion_pct: comp,
+        remaining_pct: rem,
+        qa_issues: Number(f.qa_issues ?? f.QA_Issues ?? 0),
+        qa_samples: String(f.qa_samples ?? f.QA_Samples ?? "")
+      };
+    }
+
+    function renderQaFiles() {
+      const files = (dashboardData.files || []).map(normFile);
+      const countEl = document.getElementById("qa-files-count");
+      const avgEl = document.getElementById("qa-avg-badge");
+      const listEl = document.getElementById("qa-files-list");
+      if (!listEl) return;
+      if (countEl) countEl.textContent = files.length;
+      if (!files.length) {
+        if (avgEl) avgEl.textContent = "Avg: --";
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No converted files recorded yet.</div>`;
+        return;
+      }
+      const avg = (files.reduce((acc, f) => acc + f.completion_pct, 0) / files.length).toFixed(1);
+      if (avgEl) avgEl.textContent = `Avg: ${avg}% Clean`;
+
+      listEl.innerHTML = files.slice(0, 25).map((f) => {
+        const isClean = f.remaining_pct <= 0;
+        const barColor = isClean ? "bg-emerald-400" : "bg-amber-400";
+        const badgeCls = isClean
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+          : "bg-amber-500/20 text-amber-300 border-amber-400/30";
+        return `
+          <div class="glass-soft rounded-2xl p-3 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(f.user_name || f.user_id)} • ${escapeHtml(f.timestamp)} • ${f.size_kb} KB</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${f.completion_pct}% Done${f.remaining_pct > 0 ? ` • ${f.remaining_pct}% Left (${f.qa_issues})` : ""}</span>
+              </div>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width:${Math.min(100, Math.max(0, f.completion_pct))}%"></div>
+            </div>
+            ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari truncate">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderDashboard() {
       const s = dashboardData.summary || {};
       const users = dashboardData.users || [];
@@ -527,6 +604,7 @@
       document.getElementById("kpi-wrong-words").textContent = reports.length;
       document.getElementById("reports-count").textContent = reports.length;
 
+      renderQaFiles();
       renderUsers();
       renderReports();
     }
@@ -665,21 +743,33 @@
       document.getElementById("ud-files-count").textContent = Number(u.files_converted || 0);
       document.getElementById("ud-device").textContent = u.device_id || "-";
 
-      const uFiles = (dashboardData.files || []).filter((f) => String(f.user_id) === String(uid));
+      const uFiles = (dashboardData.files || []).map(normFile).filter((f) => String(f.user_id) === String(uid));
       document.getElementById("ud-files-badge").textContent = `${uFiles.length} recent`;
       const flEl = document.getElementById("ud-files-list");
       if (!uFiles.length) {
         flEl.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center glass-soft rounded-xl">No converted files recorded yet.</div>`;
       } else {
-        flEl.innerHTML = uFiles.map((f) => `
-          <div class="glass-soft rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(f.timestamp)} • ${Number(f.size_kb || 1)} KB</div>
+        flEl.innerHTML = uFiles.map((f) => {
+          const isClean = f.remaining_pct <= 0;
+          const qaBadge = isClean
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${f.completion_pct}% Clean</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">${f.completion_pct}% Done • ${f.remaining_pct}% Left</span>`;
+          return `
+          <div class="glass-soft rounded-xl p-2.5 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(f.timestamp)} • ${f.size_kb} KB</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${qaBadge}
+                <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
+              </div>
             </div>
-            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold shrink-0">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
+            ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari truncate">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
           </div>
-        `).join("");
+        `;
+        }).join("");
       }
 
       const tBtn = document.getElementById("ud-toggle-btn");
