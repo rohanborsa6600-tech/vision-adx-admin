@@ -558,6 +558,32 @@
       };
     }
 
+    function normUser(u) {
+      const mobileOrEmail = u.email || u.Email || u.mobile || u.Mobile || "";
+      return {
+        user_id: String(u.user_id || u.User_ID || ""),
+        name: String(u.name || u.Name || "User"),
+        email: String(mobileOrEmail),
+        mobile: String(mobileOrEmail),
+        device_id: String(u.device_id || u.Device_ID || "-"),
+        status: String(u.status || u.Status || "Active"),
+        first_seen: String(u.first_seen || u.First_Seen || "-"),
+        last_seen: String(u.last_seen || u.Last_Online || u.Last_Seen || "-"),
+        online_count: Number(u.online_count ?? u.Online_Count ?? 0),
+        files_converted: Number(u.files_converted ?? u.Files_Count ?? u.files_count ?? 0),
+        photo_url: String(u.photo_url || u.Photo_URL || "")
+      };
+    }
+
+    function normReport(w) {
+      return {
+        timestamp: String(w.timestamp || w.Timestamp || "-"),
+        user_id: String(w.user_id || w.User_ID || "guest"),
+        wrong_word: String(w.wrong_word || w.Wrong_Word || ""),
+        right_word: String(w.right_word || w.Right_Word || "")
+      };
+    }
+
     function renderQaFiles() {
       const files = (dashboardData.files || []).filter(Boolean).map(normFile);
       const countEl = document.getElementById("qa-files-count");
@@ -602,13 +628,15 @@
 
     function renderDashboard() {
       const s = dashboardData.summary || {};
-      const users = dashboardData.users || [];
-      const reports = dashboardData.wrong_words || [];
+      const users = (dashboardData.users || []).filter(Boolean).map(normUser);
+      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
+      const reports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
+      const totalFiles = s.total_files_converted ?? (files.length || users.reduce((acc, u) => acc + u.files_converted, 0));
 
-      document.getElementById("server-ist-time").textContent = dashboardData.server_time_ist || "-";
+      document.getElementById("server-ist-time").textContent = dashboardData.server_time_ist || document.getElementById("live-ist-clock").textContent || "-";
       document.getElementById("kpi-total-users").textContent = s.total_users ?? users.length;
       document.getElementById("kpi-active-users").textContent = s.active_users ?? users.filter((u) => u.status !== "Blocked").length;
-      document.getElementById("kpi-total-files").textContent = s.total_files_converted ?? 0;
+      document.getElementById("kpi-total-files").textContent = totalFiles;
       document.getElementById("kpi-wrong-words").textContent = reports.length;
       document.getElementById("reports-count").textContent = reports.length;
 
@@ -620,7 +648,7 @@
     function renderUsers() {
       const q = (document.getElementById("user-search").value || "").trim().toLowerCase();
       const sortMode = document.getElementById("user-sort").value;
-      let list = (dashboardData.users || []).filter(Boolean).filter((u) => {
+      let list = (dashboardData.users || []).filter(Boolean).map(normUser).filter((u) => {
         if (userFilter === "active" && u.status === "Blocked") return false;
         if (userFilter === "blocked" && u.status !== "Blocked") return false;
         if (!q) return true;
@@ -703,7 +731,7 @@
     }
 
     function renderReports() {
-      const list = (dashboardData.wrong_words || []).slice().reverse();
+      const list = (dashboardData.wrong_words || []).filter(Boolean).map(normReport).slice().reverse();
       const el = document.getElementById("reports-list");
       if (!list.length) {
         el.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No wrong word reports yet.</div>`;
@@ -729,7 +757,7 @@
     }
 
         function openUserDetail(uid) {
-      const u = (dashboardData.users || []).find((x) => String(x.user_id) === String(uid));
+      const u = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => String(x.user_id) === String(uid));
       if (!u) return;
       const isBlocked = u.status === "Blocked";
       const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
@@ -795,12 +823,16 @@
 
     async function toggleUser(targetId) {
       try {
+        const curUser = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => String(x.user_id) === String(targetId));
+        const nextStatus = curUser && curUser.status === "Blocked" ? "Active" : "Blocked";
         const res = await fetch(API_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "admin_toggle_user",
             admin_key: adminKey,
-            target_user_id: targetId
+            user_id: targetId,
+            target_user_id: targetId,
+            status: nextStatus
           })
         });
         const data = await res.json();
@@ -829,7 +861,7 @@
         const res = await fetch(API_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "admin_add_patch",
+            action: "admin_save_patch",
             admin_key: adminKey,
             wrong,
             right,
