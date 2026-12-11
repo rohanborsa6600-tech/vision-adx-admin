@@ -1,257 +1,94 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#050814" />
+  <meta name="theme-color" content="#070b14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="VISION ADX 2027" />
-  <title>VISION ADX 2027 • Autonomous Intelligence Command Center</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
+  <meta name="apple-mobile-web-app-title" content="ADX Admin" />
+  <title>VISION ADX • Admin Command Center</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    window.addEventListener("error", function (ev) {
-      var b = document.getElementById("js-err-banner");
-      if (!b) {
-        b = document.createElement("div");
-        b.id = "js-err-banner";
-        b.style.cssText = "position:fixed;top:8px;left:8px;right:8px;z-index:99999;background:#fee2e2;color:#991b1b;padding:8px 12px;border-radius:10px;font-size:12px;font-family:monospace;border:1px solid #fca5a5;";
-        (document.body || document.documentElement).appendChild(b);
-      }
-      b.textContent = "JS Error: " + (ev.message || "Script error") + (ev.lineno ? " (line " + ev.lineno + ")" : "");
-    });
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      color-scheme: dark;
-      --bg-base: #040711;
-      --bg-elevated: rgba(13, 19, 38, 0.66);
-      --bg-soft: rgba(255, 255, 255, 0.045);
-      --bg-soft-hover: rgba(255, 255, 255, 0.09);
-      --border-subtle: rgba(255, 255, 255, 0.11);
-      --border-glow: rgba(56, 189, 248, 0.38);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --aurora-1: rgba(99, 102, 241, 0.24);
-      --aurora-2: rgba(6, 182, 212, 0.20);
-      --aurora-3: rgba(168, 85, 247, 0.18);
-      --card-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg-base: #f1f5f9;
-      --bg-elevated: rgba(255, 255, 255, 0.78);
-      --bg-soft: rgba(15, 23, 42, 0.04);
-      --bg-soft-hover: rgba(15, 23, 42, 0.08);
-      --border-subtle: rgba(15, 23, 42, 0.10);
-      --border-glow: rgba(37, 99, 235, 0.35);
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --aurora-1: rgba(99, 102, 241, 0.14);
-      --aurora-2: rgba(6, 182, 212, 0.14);
-      --aurora-3: rgba(168, 85, 247, 0.12);
-      --card-shadow: 0 20px 45px -16px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    * { box-sizing: border-box; }
-
+    :root { color-scheme: dark; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans Devanagari', system-ui, sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 10% 12%, var(--aurora-1), transparent 42%),
-        radial-gradient(circle at 88% 16%, var(--aurora-2), transparent 44%),
-        radial-gradient(circle at 75% 86%, var(--aurora-3), transparent 46%),
-        linear-gradient(155deg, var(--bg-base) 0%, color-mix(in srgb, var(--bg-base) 92%, #1e1b4b) 55%, var(--bg-base) 100%);
+      background:
+        radial-gradient(900px circle at 8% 6%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(800px circle at 92% 10%, rgba(99, 102, 241, 0.18), transparent 52%),
+        radial-gradient(900px circle at 70% 95%, rgba(16, 185, 129, 0.10), transparent 55%),
+        #070b14;
       background-attachment: fixed;
-      color: var(--text-primary);
+      color: #f1f5f9;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.3s ease;
     }
-
-    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
-    .font-devanagari { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
-    .hidden { display: none !important; }
-
-    /* Cyber Grid Overlay */
-    .cyber-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    .font-devanagari {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
     }
-
-    /* Aurora Floating Orbs */
-    @keyframes floatSlow {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+    .surface-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .aurora-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(85px);
-      pointer-events: none;
-      z-index: 0;
-      animation: floatSlow 14s ease-in-out infinite;
+    .surface-soft {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.12);
     }
-
-    /* Glassmorphism 3.0 */
-    .glass-card {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(30px) saturate(190%);
-      -webkit-backdrop-filter: blur(30px) saturate(190%);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--card-shadow);
-      position: relative;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    .surface-soft:hover {
+      border-color: rgba(148, 163, 184, 0.24);
     }
-    .glass-card-hover:hover {
-      border-color: var(--border-glow);
-      box-shadow: 0 28px 65px -16px rgba(6, 182, 212, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    .field-input {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #f8fafc;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .glass-soft {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .glass-soft:hover {
-      background: var(--bg-soft-hover);
-    }
-
-    /* Gradient Border Accent */
-    .neural-border {
-      position: relative;
-    }
-    .neural-border::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(6, 182, 212, 0.45), rgba(168, 85, 247, 0.45));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    .glass-input {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-    .glass-input::placeholder { color: var(--text-muted); }
-    .glass-input:focus {
+    .field-input:focus {
       outline: none;
-      background: var(--bg-soft-hover);
-      border-color: rgba(34, 211, 238, 0.65);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 52%, #06b6d4 100%);
-      box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    .btn-accent {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-accent:active { transform: scale(0.985); }
+    .nav-item {
+      border: 1px solid transparent;
+      color: #94a3b8;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.26), rgba(14, 165, 233, 0.16));
+      border-color: rgba(56, 189, 248, 0.35);
       color: #ffffff;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .btn-primary:hover {
-      filter: brightness(1.07);
-      box-shadow: 0 16px 34px -8px rgba(6, 182, 212, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-    .btn-primary:active { transform: scale(0.97); }
-
-    .nav-active {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.34), rgba(6, 182, 212, 0.22));
-      border-color: rgba(34, 211, 238, 0.45) !important;
-      color: #ffffff !important;
-      box-shadow: 0 8px 20px -6px rgba(6, 182, 212, 0.3);
-    }
-    html[data-theme="light"] .nav-active {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.14));
-      color: #0f172a !important;
-    }
-
-    /* Light Mode Text Overrides for existing Tailwind dark-first utilities */
-    html[data-theme="light"] .text-white { color: #0f172a; }
-    html[data-theme="light"] .btn-primary .text-white,
-    html[data-theme="light"] .btn-primary,
-    html[data-theme="light"] .bg-indigo-500.text-white { color: #ffffff !important; }
-    html[data-theme="light"] .text-slate-200 { color: #1e293b; }
-    html[data-theme="light"] .text-slate-300 { color: #334155; }
-    html[data-theme="light"] .text-slate-400 { color: #64748b; }
-    html[data-theme="light"] .text-cyan-300 { color: #0284c7; }
-    html[data-theme="light"] .text-cyan-400 { color: #0369a1; }
-    html[data-theme="light"] .text-emerald-300 { color: #059669; }
-    html[data-theme="light"] .text-rose-300 { color: #e11d48; }
-    html[data-theme="light"] .text-amber-300 { color: #d97706; }
-
-    /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
-
-    /* Safe Area & Mobile Bottom Nav */
-    .pb-safe-mobile {
-      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
-    }
-    @media (min-width: 1024px) {
-      .pb-safe-mobile { padding-bottom: 2rem; }
-    }
-    .bottom-nav-safe {
-      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-    }
-
-    /* Slide-over Drawer Animation */
-    .drawer-panel {
-      transform: translateX(100%);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .drawer-panel.open {
-      transform: translateX(0);
-    }
-
-    /* Pulse Ping Ring */
-    @keyframes neuralPulse {
-      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
-      70% { box-shadow: 0 0 0 12px rgba(34, 211, 238, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
-    }
-    .neural-pulse { animation: neuralPulse 2.4s infinite; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-  <!-- Ambient Background Layers -->
-  <div class="cyber-grid"></div>
-  <div class="aurora-orb w-96 h-96 bg-indigo-600/20 -top-24 -left-24"></div>
-  <div class="aurora-orb w-96 h-96 bg-cyan-500/15 top-1/3 -right-24" style="animation-delay: -5s;"></div>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white">
+  <div id="toast-container" class="pointer-events-none fixed bottom-5 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 sm:max-w-sm"></div>
 
-  <!-- Toast Container (Preserved) -->
-  <div id="toast-container" class="pointer-events-none fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto z-[70] flex flex-col gap-2 sm:max-w-sm"></div>
-
-  <!-- USER DETAIL MODAL (Preserved + Upgraded Digital Twin Telemetry) -->
-  <div id="user-detail-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeUserDetail()">
-    <div class="glass-card neural-border rounded-[28px] max-w-xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+  <!-- USER DETAIL MODAL -->
+  <div id="user-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeUserDetail()">
+    <div class="surface-card rounded-3xl max-w-lg w-full p-6 space-y-5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div id="ud-avatar" class="w-14 h-14 rounded-2xl bg-indigo-500/30 text-cyan-200 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden border border-white/20"></div>
+          <div id="ud-avatar" class="w-14 h-14 rounded-2xl bg-indigo-500/25 text-cyan-200 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden border border-white/15"></div>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h3 id="ud-name" class="text-base font-bold text-white truncate">User</h3>
@@ -261,44 +98,32 @@
             <p id="ud-email" class="text-xs text-slate-300 truncate mt-0.5"></p>
           </div>
         </div>
-        <button type="button" onclick="closeUserDetail()" class="p-2 rounded-xl glass-soft text-slate-300 hover:text-white shrink-0" aria-label="Close modal">
+        <button type="button" onclick="closeUserDetail()" class="p-2 rounded-xl surface-soft text-slate-300 hover:text-white shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Digital Twin Behavioral Matrix inside Modal -->
-      <div class="glass-soft rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-            Digital Twin Neural Profile
-          </span>
-          <span id="ud-twin-tier" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">VERIFIED NODE</span>
-        </div>
-        <div id="ud-twin-metrics" class="grid grid-cols-5 gap-2 text-center"></div>
-      </div>
-
       <div class="grid grid-cols-2 gap-2.5 text-xs">
-        <div class="glass-soft rounded-2xl p-3">
-          <div class="text-slate-400 text-[11px]">First Seen (Local)</div>
+        <div class="surface-soft rounded-2xl p-3">
+          <div class="text-slate-400 text-[11px]">First Seen (IST)</div>
           <div id="ud-first-seen" class="text-white font-semibold mt-0.5 truncate">-</div>
         </div>
-        <div class="glass-soft rounded-2xl p-3">
-          <div class="text-slate-400 text-[11px]">Last Seen (Local)</div>
+        <div class="surface-soft rounded-2xl p-3">
+          <div class="text-slate-400 text-[11px]">Last Seen (IST)</div>
           <div id="ud-last-seen" class="text-white font-semibold mt-0.5 truncate">-</div>
         </div>
-        <div class="glass-soft rounded-2xl p-3">
+        <div class="surface-soft rounded-2xl p-3">
           <div class="text-slate-400 text-[11px]">Online Sessions</div>
           <div id="ud-online-count" class="text-white font-semibold mt-0.5">0</div>
         </div>
-        <div class="glass-soft rounded-2xl p-3">
+        <div class="surface-soft rounded-2xl p-3">
           <div class="text-slate-400 text-[11px]">Files Converted</div>
           <div id="ud-files-count" class="text-white font-semibold mt-0.5">0</div>
         </div>
       </div>
 
-      <div class="glass-soft rounded-2xl p-3 space-y-1 text-xs">
-        <div class="text-slate-400 text-[11px]">Device / Browser Fingerprint</div>
+      <div class="surface-soft rounded-2xl p-3 space-y-1 text-xs">
+        <div class="text-slate-400 text-[11px]">Device / Browser ID</div>
         <div id="ud-device" class="text-slate-200 font-mono text-[11px] break-all">-</div>
       </div>
 
@@ -307,132 +132,59 @@
           <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Converted Files History</h4>
           <span id="ud-files-badge" class="text-[11px] text-cyan-300 font-semibold">0 files</span>
         </div>
-        <div id="ud-files-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+        <div id="ud-files-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
       </div>
 
       <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-white/10">
         <button id="ud-toggle-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border transition"></button>
-        <button type="button" onclick="closeUserDetail()" class="px-4 py-2 rounded-xl glass-soft text-xs font-semibold text-slate-200">Close</button>
+        <button type="button" onclick="closeUserDetail()" class="px-4 py-2 rounded-xl surface-soft text-xs font-semibold text-slate-200">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- COMMAND PALETTE (CTRL + K) -->
-  <div id="command-palette-modal" class="hidden fixed inset-0 z-[65] bg-slate-950/75 backdrop-blur-md flex items-start justify-center pt-[10vh] p-4" onclick="if(event.target===this)closeCommandPalette()">
-    <div class="glass-card neural-border rounded-[24px] max-w-2xl w-full overflow-hidden shadow-2xl">
-      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-        <i data-lucide="terminal" class="w-5 h-5 text-cyan-400 shrink-0"></i>
-        <input id="cmd-palette-input" type="text" oninput="renderCommandResults()" onkeydown="handleCommandKeydown(event)" placeholder="Search users, files, reports, patches, timeline events, or actions..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" autocomplete="off" />
-        <kbd class="px-2 py-0.5 text-[10px] font-mono rounded-md glass-soft text-slate-400">ESC</kbd>
-      </div>
-      <div class="px-3 py-2 border-b border-white/10 flex flex-wrap items-center gap-1.5 text-[11px]">
-        <button type="button" onclick="setCmdScope('all')" id="cmd-scope-all" class="cmd-scope px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold">All</button>
-        <button type="button" onclick="setCmdScope('users')" id="cmd-scope-users" class="cmd-scope px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">Users</button>
-        <button type="button" onclick="setCmdScope('files')" id="cmd-scope-files" class="cmd-scope px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">Files</button>
-        <button type="button" onclick="setCmdScope('reports')" id="cmd-scope-reports" class="cmd-scope px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">Reports</button>
-        <button type="button" onclick="setCmdScope('patches')" id="cmd-scope-patches" class="cmd-scope px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">Patches</button>
-        <button type="button" onclick="setCmdScope('timeline')" id="cmd-scope-timeline" class="cmd-scope px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">Timeline</button>
-      </div>
-      <div id="cmd-palette-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
-      <div class="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-        <span>VISION ADX Spotlight Engine</span>
-        <div class="flex items-center gap-3 font-mono">
-          <span>↑↓ Navigate</span>
-          <span>↵ Execute</span>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- NOTIFICATION CENTER DRAWER -->
-  <div id="notification-backdrop" class="hidden fixed inset-0 z-[58] bg-slate-950/60 backdrop-blur-sm" onclick="toggleNotificationDrawer(false)"></div>
-  <aside id="notification-drawer" class="drawer-panel fixed top-0 right-0 bottom-0 z-[59] w-full max-w-md glass-card border-l border-white/15 flex flex-col">
-    <div class="p-4 border-b border-white/10 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
-          <i data-lucide="bell-ring" class="w-4 h-4"></i>
-        </div>
-        <div>
-          <h3 class="text-sm font-bold text-white">Notification Center</h3>
-          <p class="text-[11px] text-slate-400">Autonomous Alerts & Security Telemetry</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="markAllNotificationsRead()" class="px-2.5 py-1 rounded-lg glass-soft text-[11px] font-semibold text-cyan-300 hover:text-white">Mark Read</button>
-        <button type="button" onclick="toggleNotificationDrawer(false)" class="p-2 rounded-xl glass-soft text-slate-300 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-    <div class="px-4 py-2.5 border-b border-white/10 flex items-center gap-1.5 overflow-x-auto text-[11px]">
-      <button type="button" onclick="setNotifFilter('all')" id="nf-all" class="nf-pill px-2.5 py-1 rounded-lg bg-indigo-500 text-white font-semibold shrink-0">All</button>
-      <button type="button" onclick="setNotifFilter('security')" id="nf-security" class="nf-pill px-2.5 py-1 rounded-lg text-slate-400 shrink-0">Security</button>
-      <button type="button" onclick="setNotifFilter('success')" id="nf-success" class="nf-pill px-2.5 py-1 rounded-lg text-slate-400 shrink-0">Success</button>
-      <button type="button" onclick="setNotifFilter('warning')" id="nf-warning" class="nf-pill px-2.5 py-1 rounded-lg text-slate-400 shrink-0">Warning</button>
-      <button type="button" onclick="setNotifFilter('error')" id="nf-error" class="nf-pill px-2.5 py-1 rounded-lg text-slate-400 shrink-0">Error</button>
-      <button type="button" onclick="setNotifFilter('info')" id="nf-info" class="nf-pill px-2.5 py-1 rounded-lg text-slate-400 shrink-0">Info</button>
-    </div>
-    <div id="notification-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
-  </aside>
-
-  <!-- FLOATING AI ASSISTANT BUTTON & CHAT PANEL -->
-  <div id="ai-assistant-wrapper" class="hidden fixed bottom-20 lg:bottom-6 right-4 z-[55] flex flex-col items-end gap-3">
-    <div id="ai-chat-panel" class="hidden glass-card neural-border rounded-[26px] w-[calc(100vw-2rem)] sm:w-96 overflow-hidden shadow-2xl">
-      <div class="p-3.5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-indigo-600/25 via-cyan-600/20 to-purple-600/25">
+  <!-- JSON VIEWER MODAL -->
+  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeJsonModal()">
+    <div class="surface-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
+            <i data-lucide="braces" class="w-4 h-4"></i>
           </div>
           <div>
-            <div class="text-xs font-bold text-white flex items-center gap-1.5">
-              <span>ADX Neural Copilot</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            </div>
-            <div class="text-[10px] text-cyan-300 font-mono">2027 Autonomous Core</div>
+            <h3 id="json-modal-title" class="text-sm font-bold text-white">QA &amp; Reports JSON</h3>
+            <p class="text-[11px] text-slate-400">Formatted snapshot ready to copy or download</p>
           </div>
         </div>
-        <button type="button" onclick="toggleAiAssistant(false)" class="p-1.5 rounded-lg glass-soft text-slate-300 hover:text-white">
-          <i data-lucide="chevron-down" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="ai-chat-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs">
-        <div class="glass-soft rounded-2xl p-3 text-slate-200 leading-relaxed">
-          System online. Ask me about <span class="text-cyan-300 font-semibold">blocked users</span>, <span class="text-cyan-300 font-semibold">QA health</span>, <span class="text-cyan-300 font-semibold">top converters</span>, or <span class="text-cyan-300 font-semibold">threat telemetry</span>.
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyCurrentJson()" class="px-3 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy</span>
+          </button>
+          <button type="button" onclick="downloadCurrentJson()" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold text-white inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download .json</span>
+          </button>
+          <button type="button" onclick="closeJsonModal()" class="p-2 rounded-xl surface-soft text-slate-300 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
-      <div class="px-3 py-2 border-t border-white/10 flex flex-wrap gap-1.5">
-        <button type="button" onclick="askAiPrompt('Summarize system health & QA')" class="px-2.5 py-1 rounded-full glass-soft text-[10px] font-semibold text-cyan-300 hover:text-white">System Health</button>
-        <button type="button" onclick="askAiPrompt('Show security threat analysis')" class="px-2.5 py-1 rounded-full glass-soft text-[10px] font-semibold text-rose-300 hover:text-white">Security Audit</button>
-        <button type="button" onclick="askAiPrompt('Top active users')" class="px-2.5 py-1 rounded-full glass-soft text-[10px] font-semibold text-indigo-300 hover:text-white">Top Users</button>
-      </div>
-      <div class="p-2.5 border-t border-white/10 flex items-center gap-2">
-        <input id="ai-chat-input" type="text" onkeydown="if(event.key==='Enter')sendAiChat()" placeholder="Query ADX intelligence..." class="glass-input flex-1 rounded-xl px-3 py-2 text-xs" />
-        <button type="button" onclick="sendAiChat()" class="btn-primary p-2 rounded-xl text-white shrink-0" aria-label="Send">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
+      <pre id="json-modal-body" class="flex-1 overflow-auto rounded-2xl bg-slate-950/80 border border-white/10 p-4 text-[11px] leading-relaxed text-emerald-300 font-mono whitespace-pre-wrap break-words"></pre>
     </div>
-
-    <button type="button" onclick="toggleAiAssistant()" class="btn-primary neural-pulse w-13 h-13 p-3.5 rounded-2xl text-white flex items-center gap-2 shadow-2xl" aria-label="Open AI Assistant">
-      <i data-lucide="bot" class="w-5 h-5"></i>
-      <span class="hidden sm:inline text-xs font-bold pr-1">ADX AI</span>
-    </button>
   </div>
 
-  <!-- LOGIN SCREEN (Preserved) -->
-  <section id="login-screen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
-    <div class="glass-card neural-border rounded-[32px] max-w-md w-full p-7 sm:p-9 space-y-6">
+  <!-- LOGIN SCREEN -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-md w-full p-7 sm:p-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-3">
-        <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center shadow-lg">
+        <div class="w-16 h-16 rounded-2xl btn-accent flex items-center justify-center">
           <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
         </div>
         <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-soft text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            VISION ADX 2027
-          </div>
-          <h1 class="text-2xl font-extrabold tracking-tight text-white mt-2">Autonomous Command Center</h1>
-          <p class="text-xs text-slate-400 mt-1">UTC • Local • IST Synchronized Intelligence Gateway</p>
+          <p class="text-[11px] font-bold tracking-[0.25em] text-cyan-400 uppercase">VISION ADX</p>
+          <h1 class="text-2xl font-extrabold tracking-tight text-white mt-1">Admin Command Center</h1>
+          <p class="text-xs text-slate-400 mt-1">Real-Time QA, Users &amp; Remote Patches</p>
         </div>
       </div>
 
@@ -440,7 +192,7 @@
         <div>
           <label for="admin-key-input" class="block text-xs font-semibold text-slate-300 mb-1.5 ml-1">Admin Secret Key</label>
           <div class="relative">
-            <input id="admin-key-input" type="password" onkeydown="if(event.key==='Enter')unlockDashboard()" placeholder="Enter Admin Key" name="adx_secret_key" autocomplete="new-password" autocapitalize="characters" autocorrect="off" spellcheck="false" class="glass-input w-full rounded-2xl pl-4 pr-12 py-3.5 text-sm" />
+            <input id="admin-key-input" type="password" onkeydown="if(event.key==='Enter')unlockDashboard()" placeholder="Enter Admin Key" name="adx_secret_key" autocomplete="new-password" autocorrect="off" spellcheck="false" class="field-input w-full rounded-2xl pl-4 pr-12 py-3.5 text-sm" />
             <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-white" aria-label="Show or hide key">
               <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
             </button>
@@ -452,7 +204,7 @@
           <span>Keep signed in on this browser</span>
         </label>
 
-        <button id="btn-unlock" type="button" onclick="unlockDashboard()" class="btn-primary w-full py-3.5 rounded-2xl text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
+        <button id="btn-unlock" type="button" onclick="unlockDashboard()" class="btn-accent w-full py-3.5 rounded-2xl text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
           <i data-lucide="lock-open" class="w-4 h-4"></i>
           <span id="btn-unlock-text">Unlock Command Center</span>
         </button>
@@ -461,73 +213,57 @@
   </section>
 
   <!-- DASHBOARD SHELL -->
-  <div id="dashboard-shell" class="hidden relative z-10 min-h-screen flex flex-col lg:flex-row pb-safe-mobile">
-    <!-- ADAPTIVE DESKTOP SIDEBAR -->
-    <aside class="hidden lg:block lg:w-72 lg:shrink-0 p-4 lg:border-r lg:border-white/10">
-      <div class="glass-card rounded-[26px] p-4 lg:sticky lg:top-4 space-y-5">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl btn-primary flex items-center justify-center shrink-0">
-            <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+  <div id="dashboard-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- SIDEBAR -->
+    <aside class="lg:w-64 lg:shrink-0 p-3 sm:p-4 lg:border-r lg:border-white/10">
+      <div class="surface-card rounded-3xl p-4 lg:sticky lg:top-4 space-y-5">
+        <div class="flex items-center justify-between lg:justify-start gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center shrink-0">
+              <i data-lucide="shield" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">VISION ADX</p>
+              <h2 class="text-sm font-bold text-white">Command Center</h2>
+            </div>
           </div>
-          <div class="min-w-0">
-            <p class="text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">VISION ADX 2027</p>
-            <h2 class="text-sm font-extrabold text-white truncate">Intelligence OS</h2>
-          </div>
+          <button type="button" onclick="lockSession()" class="lg:hidden px-3 py-1.5 rounded-xl surface-soft text-xs font-semibold text-rose-300">
+            Lock
+          </button>
         </div>
 
-        <!-- Quick Command Palette Trigger -->
-        <button type="button" onclick="openCommandPalette()" class="w-full glass-soft rounded-xl px-3 py-2.5 flex items-center justify-between text-xs text-slate-300 hover:text-white">
-          <span class="flex items-center gap-2">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <span>Command Search...</span>
-          </span>
-          <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/10 text-slate-300">Ctrl K</kbd>
-        </button>
-
-        <nav class="space-y-1.5">
-          <button id="nav-overview" type="button" onclick="switchSection('overview')" class="nav-btn nav-active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Overview</span></span>
-            <span class="text-[10px] font-mono text-cyan-400">ALL</span>
+        <nav class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-1 gap-1.5">
+          <button id="nav-overview" type="button" onclick="switchSection('overview')" class="nav-item active flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+            <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>Overview</span>
           </button>
-          <button id="nav-analytics" type="button" onclick="switchSection('analytics')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="brain-circuit" class="w-4 h-4"></i><span>AI Analytics</span></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <button id="nav-qa" type="button" onclick="switchSection('qa')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+            <span class="flex items-center gap-2.5"><i data-lucide="activity" class="w-4 h-4 shrink-0"></i>QA Monitor</span>
+            <span id="nav-qa-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300">0</span>
           </button>
-          <button id="nav-timeline" type="button" onclick="switchSection('timeline')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="clock-3" class="w-4 h-4"></i><span>UTC Timeline</span></span>
-            <span id="nav-badge-timeline" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10">0</span>
+          <button id="nav-users" type="button" onclick="switchSection('users')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+            <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 shrink-0"></i>Users</span>
+            <span id="nav-users-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300">0</span>
           </button>
-          <button id="nav-users" type="button" onclick="switchSection('users')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4"></i><span>Digital Twin Users</span></span>
-            <span id="nav-badge-users" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10">0</span>
+          <button id="nav-patches" type="button" onclick="switchSection('patches')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+            <span class="flex items-center gap-2.5"><i data-lucide="wand-2" class="w-4 h-4 shrink-0"></i>Patches</span>
+            <span id="nav-patches-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300">0</span>
           </button>
-          <button id="nav-security" type="button" onclick="switchSection('security')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="shield-alert" class="w-4 h-4"></i><span>Security Center</span></span>
-            <span id="nav-badge-security" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">0</span>
-          </button>
-          <button id="nav-activity" type="button" onclick="switchSection('activity')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="activity" class="w-4 h-4"></i><span>Live Activity Feed</span></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          </button>
-          <button id="nav-patches" type="button" onclick="switchSection('patches')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="wand-2" class="w-4 h-4"></i><span>Remote Patches</span></span>
-            <span id="nav-badge-patches" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10">0</span>
-          </button>
-          <button id="nav-reports" type="button" onclick="switchSection('reports')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 transition">
-            <span class="flex items-center gap-2.5"><i data-lucide="message-square-warning" class="w-4 h-4"></i><span>Reports & QA</span></span>
-            <span id="nav-badge-reports" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">0</span>
+          <button id="nav-reports" type="button" onclick="switchSection('reports')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium col-span-2 sm:col-span-1">
+            <span class="flex items-center gap-2.5"><i data-lucide="message-square-warning" class="w-4 h-4 shrink-0"></i>Reports</span>
+            <span id="nav-reports-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300">0</span>
           </button>
         </nav>
 
-        <div class="pt-3 border-t border-white/10 space-y-2.5">
-          <div class="glass-soft rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
-            <div class="flex items-center justify-between text-cyan-300 font-semibold">
-              <span class="flex items-center gap-1.5"><i data-lucide="radio" class="w-3.5 h-3.5"></i> Realtime Sync</span>
-              <span id="sync-status-pill" class="text-[10px] font-mono text-emerald-300">ONLINE</span>
-            </div>
-            <p class="text-slate-400 text-[10px]">Autonomous telemetry & counts-only privacy engine active.</p>
-          </div>
-          <button type="button" onclick="lockSession()" class="w-full py-2.5 rounded-xl glass-soft hover:bg-rose-500/20 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+        <div class="hidden lg:block pt-3 border-t border-white/10 space-y-2.5">
+          <button type="button" onclick="exportUsersCsv()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-300"></i>
+            <span>Export Users CSV</span>
+          </button>
+          <button type="button" onclick="downloadQaReportsJson('all')" class="w-full py-2.5 rounded-xl surface-soft hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="file-json" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span>Export QA + Reports JSON</span>
+          </button>
+          <button type="button" onclick="lockSession()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-rose-500/15 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i data-lucide="lock" class="w-3.5 h-3.5"></i>
             <span>Lock Session</span>
           </button>
@@ -535,333 +271,120 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT WORKSPACE -->
-    <main class="flex-1 p-3 sm:p-5 lg:p-6 max-w-[1600px] w-full mx-auto space-y-5">
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-3 sm:p-6 max-w-6xl w-full mx-auto space-y-5">
       <!-- TOP COMMAND BAR -->
-      <header class="glass-card rounded-[24px] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand on Mobile + Multi-Zone Clocks -->
+      <div class="surface-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="flex lg:hidden items-center gap-2 mr-1">
-            <div class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center">
-              <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
-            </div>
-            <span class="text-xs font-extrabold tracking-wider text-white">ADX 2027</span>
-          </div>
-
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-mono font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            UTC: <span id="live-utc-clock">--</span>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            IST: <span id="live-ist-clock">--</span>
           </span>
-          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-mono font-semibold">
-            LOCAL: <span id="live-local-clock">--</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono font-semibold">
-            LOCAL TIME: <span id="live-ist-clock">--</span>
-          </span>
-          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full glass-soft text-slate-300 text-[11px]">
-            Sync: <span id="server-ist-time" class="text-cyan-300 font-semibold">-</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-soft text-slate-300 text-xs">
+            Last Sync: <span id="server-ist-time" class="text-cyan-300 font-semibold">-</span>
           </span>
         </div>
 
-        <!-- Global Search & Quick Actions -->
-        <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-          <div class="relative flex-1 sm:w-56 md:w-64">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Global search..." class="glass-input w-full rounded-xl pl-8 pr-12 py-1.5 text-xs" />
-            <button type="button" onclick="openCommandPalette()" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-300">⌘K</button>
-          </div>
-
-          <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl glass-soft text-slate-300 hover:text-white" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
-            <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        <div class="flex items-center gap-2">
+          <button id="btn-auto-refresh" type="button" onclick="toggleAutoRefresh()" class="px-3 py-2 rounded-xl surface-soft text-xs font-semibold text-slate-300 inline-flex items-center gap-1.5 transition">
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-300"></i>
+            <span id="auto-refresh-label">Auto: Off</span>
           </button>
-
-          <button type="button" onclick="toggleNotificationDrawer(true)" class="relative p-2 rounded-xl glass-soft text-slate-300 hover:text-white" title="Notifications" aria-label="Notifications">
-            <i data-lucide="bell" class="w-4 h-4"></i>
-            <span id="notif-unread-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
-          </button>
-
-          <button id="btn-refresh" type="button" onclick="fetchDashboard()" class="px-3.5 py-2 rounded-xl btn-primary text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Sync</span>
-          </button>
-
-          <button type="button" onclick="lockSession()" class="lg:hidden p-2 rounded-xl glass-soft text-rose-300" title="Lock Session">
-            <i data-lucide="lock" class="w-4 h-4"></i>
+          <button id="btn-refresh" type="button" onclick="fetchDashboard(false)" class="px-4 py-2 rounded-xl btn-accent text-white text-xs font-semibold inline-flex items-center gap-2 transition">
+            <i id="refresh-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh</span>
           </button>
         </div>
-      </header>
+      </div>
 
-      <!-- GLOBAL SEARCH RESULTS BANNER (Dynamic when typing in Global Search) -->
-      <section id="global-search-panel" class="hidden glass-card neural-border rounded-[24px] p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 text-xs font-bold text-cyan-300">
-            <i data-lucide="radar" class="w-4 h-4"></i>
-            <span>Global Intelligence Search Results (<span id="global-search-count">0</span>)</span>
-          </div>
-          <button type="button" onclick="clearGlobalSearch()" class="text-xs text-slate-400 hover:text-white">Clear</button>
-        </div>
-        <div id="global-search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </section>
-
-      <!-- CORE KPI STRIP (Preserved IDs & Logic) -->
+      <!-- KPI GRID -->
       <section id="section-kpi" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="glass-card glass-card-hover rounded-[22px] p-4 sm:p-5 space-y-2">
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
-              <i data-lucide="users" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
+              <i data-lucide="users" class="w-4 h-4"></i>
             </div>
-            <span class="text-[10px] font-mono text-cyan-300 px-2 py-0.5 rounded-full bg-cyan-500/10">NODES</span>
+            <span class="text-[11px] text-slate-400 font-medium">Registered</span>
           </div>
           <div id="kpi-total-users" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
           <div class="text-xs text-slate-400 font-medium">Total Users</div>
         </div>
 
-        <div class="glass-card glass-card-hover rounded-[22px] p-4 sm:p-5 space-y-2">
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
-              <i data-lucide="user-check" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
             </div>
-            <span class="text-[10px] font-mono text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/10">ONLINE</span>
+            <span id="kpi-blocked-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-slate-300">0 blocked</span>
           </div>
           <div id="kpi-active-users" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
           <div class="text-xs text-slate-400 font-medium">Active Users</div>
         </div>
 
-        <div class="glass-card glass-card-hover rounded-[22px] p-4 sm:p-5 space-y-2">
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center">
-              <i data-lucide="files" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center">
+              <i data-lucide="files" class="w-4 h-4"></i>
             </div>
-            <span class="text-[10px] font-mono text-purple-300 px-2 py-0.5 rounded-full bg-purple-500/10">THROUGHPUT</span>
+            <span id="kpi-qa-avg-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">100% Clean</span>
           </div>
           <div id="kpi-total-files" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
           <div class="text-xs text-slate-400 font-medium">Files Converted</div>
         </div>
 
-        <div class="glass-card glass-card-hover rounded-[22px] p-4 sm:p-5 space-y-2">
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
-              <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
+              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
             </div>
-            <span class="text-[10px] font-mono text-amber-300 px-2 py-0.5 rounded-full bg-amber-500/10">LEXICON</span>
+            <span id="kpi-autoqa-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">0 Auto-QA</span>
           </div>
           <div id="kpi-wrong-words" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
-          <div class="text-xs text-slate-400 font-medium">Wrong Word Reports</div>
+          <div class="text-xs text-slate-400 font-medium">Reports &amp; Alerts</div>
         </div>
       </section>
 
-      <!-- 2. AI ANALYTICS CENTER -->
-      <section id="section-analytics" class="glass-card rounded-[26px] p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="brain-circuit" class="w-4 h-4 text-cyan-400"></i>
-              AI Autonomous Analytics Center
-            </h3>
-            <p class="text-xs text-slate-400 mt-0.5">Real-time neural scoring derived from conversion QA, user velocity, and security telemetry</p>
-          </div>
-          <span class="px-3 py-1 rounded-full glass-soft text-[11px] font-mono text-cyan-300">ENGINE v2027.4</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
-          <div class="glass-soft rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>System Health</span>
-              <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-emerald-400"></i>
-            </div>
-            <div id="ai-system-health" class="text-2xl font-extrabold text-emerald-300 font-mono">0%</div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div id="ai-bar-health" class="h-full bg-emerald-400 rounded-full transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="glass-soft rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>Prediction Accuracy</span>
-              <i data-lucide="target" class="w-3.5 h-3.5 text-cyan-400"></i>
-            </div>
-            <div id="ai-prediction-acc" class="text-2xl font-extrabold text-cyan-300 font-mono">0%</div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div id="ai-bar-prediction" class="h-full bg-cyan-400 rounded-full transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="glass-soft rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>Conversion Success</span>
-              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-indigo-400"></i>
-            </div>
-            <div id="ai-conversion-succ" class="text-2xl font-extrabold text-indigo-300 font-mono">0%</div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div id="ai-bar-conversion" class="h-full bg-indigo-400 rounded-full transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="glass-soft rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>AI Confidence</span>
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
-            </div>
-            <div id="ai-confidence-score" class="text-2xl font-extrabold text-purple-300 font-mono">0%</div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div id="ai-bar-confidence" class="h-full bg-purple-400 rounded-full transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="glass-soft rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>Risk Score</span>
-              <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-400"></i>
-            </div>
-            <div id="ai-risk-score" class="text-2xl font-extrabold text-rose-300 font-mono">0</div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div id="ai-bar-risk" class="h-full bg-rose-400 rounded-full transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="glass-soft rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>Trend Velocity</span>
-              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-amber-400"></i>
-            </div>
-            <div id="ai-trend-score" class="text-2xl font-extrabold text-amber-300 font-mono">+0%</div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div id="ai-bar-trend" class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 1. UTC GLOBAL TIMELINE -->
-      <section id="section-timeline" class="glass-card rounded-[26px] p-5 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="globe" class="w-4 h-4 text-cyan-400"></i>
-              UTC Global Event Timeline & Replay
-            </h3>
-            <div class="flex flex-wrap items-center gap-3 mt-1 text-[11px] font-mono text-slate-400">
-              <span>UTC: <strong id="tl-clock-utc" class="text-cyan-300">--</strong></span>
-              <span>•</span>
-              <span>LOCAL TIME: <strong id="tl-clock-local" class="text-emerald-300">--</strong></span>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-timeline-replay" type="button" onclick="toggleTimelineReplay()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/35 text-cyan-300 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-cyan-500/30 transition">
-              <i id="replay-icon" data-lucide="play" class="w-3.5 h-3.5"></i>
-              <span id="replay-text">Replay Timeline</span>
-            </button>
-            <select id="timeline-filter" onchange="renderTimeline()" class="glass-input rounded-xl px-3 py-1.5 text-xs font-medium">
-              <option value="all">All Events</option>
-              <option value="User Login">User Login</option>
-              <option value="User Logout">User Logout</option>
-              <option value="Upload">Upload</option>
-              <option value="Download">Download</option>
-              <option value="Patch Applied">Patch Applied</option>
-              <option value="Wrong Word Report">Wrong Word Report</option>
-              <option value="Security Event">Security Event</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Replay Progress Scrubber -->
-        <div id="timeline-replay-bar" class="hidden glass-soft rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
-          <span class="text-cyan-300 font-mono font-semibold shrink-0">REPLAYING STREAM</span>
-          <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div id="timeline-replay-progress" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300" style="width:0%"></div>
-          </div>
-          <span id="timeline-replay-step" class="font-mono text-slate-300 shrink-0">0 / 0</span>
-        </div>
-
-        <!-- Horizontal & Vertical Scrollable Timeline -->
-        <div id="utc-timeline-list" class="max-h-72 overflow-y-auto space-y-2 pr-1"></div>
-      </section>
-
-      <!-- 4. SECURITY COMMAND CENTER & 5. LIVE ACTIVITY FEED (2-Column Grid) -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <!-- 4. SECURITY COMMAND CENTER -->
-        <section id="section-security" class="xl:col-span-7 glass-card rounded-[26px] p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
-              Security Command Center
-            </h3>
-            <span id="sec-threat-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-              THREAT LEVEL: LOW
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="glass-soft rounded-2xl p-3">
-              <div class="text-[11px] text-slate-400">Threat Level</div>
-              <div id="sec-threat-level" class="text-lg font-extrabold text-emerald-300 mt-0.5 font-mono">GUARDED</div>
-            </div>
-            <div class="glass-soft rounded-2xl p-3">
-              <div class="text-[11px] text-slate-400">Failed Logins</div>
-              <div id="sec-failed-logins" class="text-lg font-extrabold text-amber-300 mt-0.5 font-mono">0</div>
-            </div>
-            <div class="glass-soft rounded-2xl p-3">
-              <div class="text-[11px] text-slate-400">Suspicious Devices</div>
-              <div id="sec-suspicious-devices" class="text-lg font-extrabold text-purple-300 mt-0.5 font-mono">0</div>
-            </div>
-            <div class="glass-soft rounded-2xl p-3">
-              <div class="text-[11px] text-slate-400">Blocked Users</div>
-              <div id="sec-blocked-users" class="text-lg font-extrabold text-rose-300 mt-0.5 font-mono">0</div>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Device Intelligence & Fingerprint Telemetry</h4>
-              <span id="sec-device-count" class="text-[11px] font-mono text-cyan-300">0 unique nodes</span>
-            </div>
-            <div id="sec-device-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
-          </div>
-        </section>
-
-        <!-- 5. LIVE ACTIVITY FEED -->
-        <section id="section-activity" class="xl:col-span-5 glass-card rounded-[26px] p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
-              Live Activity Stream
-            </h3>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              REALTIME
-            </span>
-          </div>
-          <div id="live-activity-list" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
-        </section>
-      </div>
-
-      <!-- FILE QA PROGRESS SECTION (Preserved) -->
-      <section id="section-qa-files" class="glass-card rounded-[26px] p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
+      <!-- FILE QA PROGRESS SECTION -->
+      <section id="section-qa" class="surface-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            File Conversion QA Progress (<span id="qa-files-count">0</span>)
-          </h3>
-          <span id="qa-avg-badge" class="text-xs px-2.5 py-1 rounded-full glass-soft text-emerald-300 font-semibold">Avg: 100% Clean</span>
+            <h3 class="text-base font-bold text-white">File Conversion QA Progress (<span id="qa-files-count">0</span>)</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl surface-soft text-xs font-semibold">
+              <button type="button" onclick="setQaFilter('all')" id="qa-filter-all" class="px-2.5 py-1 rounded-lg bg-indigo-500 text-white">All</button>
+              <button type="button" onclick="setQaFilter('issues')" id="qa-filter-issues" class="px-2.5 py-1 rounded-lg text-slate-300">Issues Only</button>
+              <button type="button" onclick="setQaFilter('clean')" id="qa-filter-clean" class="px-2.5 py-1 rounded-lg text-slate-300">100% Clean</button>
+            </div>
+            <span id="qa-avg-badge" class="text-xs px-2.5 py-1 rounded-full surface-soft text-emerald-300 font-semibold">Avg: 100% Clean</span>
+            <button type="button" onclick="openJsonModal('qa')" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-cyan-300 text-xs font-semibold inline-flex items-center gap-1">
+              <i data-lucide="braces" class="w-3.5 h-3.5"></i>
+              <span>JSON</span>
+            </button>
+            <button type="button" onclick="downloadQaReportsJson('qa')" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>.json</span>
+            </button>
+          </div>
         </div>
-        <div id="qa-files-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+        <div id="qa-files-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
       </section>
 
-      <!-- REMOTE PATCH SECTION (Preserved) -->
-      <section id="section-patches" class="glass-card rounded-[26px] p-5 space-y-4">
+      <!-- REMOTE PATCH SECTION -->
+      <section id="section-patches" class="surface-card rounded-3xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-white flex items-center gap-2">
             <i data-lucide="wand-2" class="w-4 h-4 text-cyan-400"></i>
             Remote Jodakshar Patch
           </h3>
-          <span id="patch-count-badge" class="text-xs px-2.5 py-1 rounded-full glass-soft text-cyan-300 font-semibold">0 active rules</span>
+          <span id="patch-count-badge" class="text-xs px-2.5 py-1 rounded-full surface-soft text-cyan-300 font-semibold">0 active rules</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <input id="patch-wrong" type="text" placeholder="Wrong word (e.g. चुकलेला)" class="sm:col-span-5 glass-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
-          <input id="patch-right" type="text" placeholder="Correct word (e.g. बरोबर)" class="sm:col-span-5 glass-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
-          <button type="button" onclick="addPatchFromInputs()" class="sm:col-span-2 btn-primary rounded-2xl py-3 px-4 text-sm font-semibold text-white">
+          <input id="patch-wrong" type="text" placeholder="Wrong word (e.g. चुकलेला)" class="sm:col-span-5 field-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
+          <input id="patch-right" type="text" placeholder="Correct word (e.g. बरोबर)" class="sm:col-span-5 field-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
+          <button id="btn-push-patch" type="button" onclick="addPatchFromInputs()" class="sm:col-span-2 btn-accent rounded-2xl py-3 px-4 text-sm font-semibold text-white">
             Push Patch
           </button>
         </div>
@@ -869,251 +392,110 @@
         <div id="active-patches-list" class="flex flex-wrap gap-2"></div>
       </section>
 
-      <!-- 3. DIGITAL TWIN USERS DIRECTORY SECTION (Preserved + Upgraded Digital Twin Scores) -->
-      <section id="section-users" class="glass-card rounded-[26px] p-5 space-y-4">
+      <!-- USERS DIRECTORY SECTION -->
+      <section id="section-users" class="surface-card rounded-3xl p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
-              Digital Twin Users Directory (<span id="users-filtered-count">0</span>)
-            </h3>
-            <p class="text-[11px] text-slate-400 mt-0.5">Click any user node to inspect full telemetry, converted history, and block controls</p>
-          </div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
+            Users Directory (<span id="users-filtered-count">0</span>)
+          </h3>
 
           <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl glass-soft text-xs font-semibold">
-              <button type="button" onclick="setUserFilter('all')" id="filter-all" class="filter-pill px-3 py-1.5 rounded-lg bg-indigo-500 text-white">All</button>
-              <button type="button" onclick="setUserFilter('active')" id="filter-active" class="filter-pill px-3 py-1.5 rounded-lg text-slate-300">Active</button>
-              <button type="button" onclick="setUserFilter('blocked')" id="filter-blocked" class="filter-pill px-3 py-1.5 rounded-lg text-slate-300">Blocked</button>
+            <div class="inline-flex p-1 rounded-xl surface-soft text-xs font-semibold">
+              <button type="button" onclick="setUserFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white">All</button>
+              <button type="button" onclick="setUserFilter('active')" id="filter-active" class="px-3 py-1.5 rounded-lg text-slate-300">Active</button>
+              <button type="button" onclick="setUserFilter('blocked')" id="filter-blocked" class="px-3 py-1.5 rounded-lg text-slate-300">Blocked</button>
             </div>
-            <select id="user-sort" onchange="renderUsers()" class="glass-input rounded-xl px-3 py-1.5 text-xs font-medium">
+            <select id="user-sort" onchange="renderUsers()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
               <option value="recent">Sort: Last Seen</option>
               <option value="files">Sort: Most Converted</option>
-              <option value="trust">Sort: Trust Score</option>
-              <option value="risk">Sort: Risk Score</option>
+              <option value="sessions">Sort: Online Sessions</option>
               <option value="name">Sort: Name</option>
             </select>
           </div>
         </div>
 
         <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-          <input id="user-search" type="text" oninput="renderUsers()" placeholder="Search by name, email, user ID, or device ID..." class="glass-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-sm" />
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+          <input id="user-search" type="text" oninput="renderUsers()" placeholder="Search by name, email, user ID, or device ID..." class="field-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-sm" />
         </div>
 
-        <div id="users-list" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+        <div id="users-list" class="space-y-2.5"></div>
       </section>
 
-      <!-- WRONG WORDS REPORTS SECTION (Preserved) -->
-      <section id="section-reports" class="glass-card rounded-[26px] p-5 space-y-4">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="message-square-warning" class="w-4 h-4 text-amber-400"></i>
-          Reported Wrong Words (<span id="reports-count">0</span>)
-        </h3>
+      <!-- WRONG WORDS & AUTO-QA REPORTS SECTION -->
+      <section id="section-reports" class="surface-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="message-square-warning" class="w-4 h-4 text-amber-400"></i>
+            Word Reports &amp; Auto-QA Alerts (<span id="reports-count">0</span>)
+          </h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl surface-soft text-xs font-semibold">
+              <button type="button" onclick="setReportFilter('all')" id="rep-filter-all" class="px-2.5 py-1 rounded-lg bg-indigo-500 text-white">All</button>
+              <button type="button" onclick="setReportFilter('auto')" id="rep-filter-auto" class="px-2.5 py-1 rounded-lg text-slate-300">Auto-QA</button>
+              <button type="button" onclick="setReportFilter('user')" id="rep-filter-user" class="px-2.5 py-1 rounded-lg text-slate-300">User Reports</button>
+            </div>
+            <button type="button" onclick="openJsonModal('reports')" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-cyan-300 text-xs font-semibold inline-flex items-center gap-1">
+              <i data-lucide="braces" class="w-3.5 h-3.5"></i>
+              <span>JSON</span>
+            </button>
+            <button type="button" onclick="downloadQaReportsJson('reports')" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>.json</span>
+            </button>
+          </div>
+        </div>
         <div id="reports-list" class="space-y-2.5"></div>
       </section>
     </main>
-
-    <!-- MOBILE BOTTOM NAVIGATION BAR (Safe Area Supported) -->
-    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-white/15 bottom-nav-safe px-2 pt-1.5">
-      <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
-        <button type="button" onclick="switchSection('overview')" id="m-nav-overview" class="m-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-cyan-300">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span class="text-[10px] font-semibold mt-0.5">Overview</span>
-        </button>
-        <button type="button" onclick="switchSection('timeline')" id="m-nav-timeline" class="m-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
-          <i data-lucide="clock-3" class="w-4 h-4"></i>
-          <span class="text-[10px] font-semibold mt-0.5">Timeline</span>
-        </button>
-        <button type="button" onclick="switchSection('users')" id="m-nav-users" class="m-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
-          <i data-lucide="users" class="w-4 h-4"></i>
-          <span class="text-[10px] font-semibold mt-0.5">Users</span>
-        </button>
-        <button type="button" onclick="switchSection('security')" id="m-nav-security" class="m-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
-          <i data-lucide="shield-alert" class="w-4 h-4"></i>
-          <span class="text-[10px] font-semibold mt-0.5">Security</span>
-        </button>
-        <button type="button" onclick="openCommandPalette()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
-          <i data-lucide="command" class="w-4 h-4"></i>
-          <span class="text-[10px] font-semibold mt-0.5">Search</span>
-        </button>
-      </div>
-    </nav>
   </div>
 
   <script>
     const API_URL = "https://visionadx.rohanborsa6600.workers.dev/";
     const STORAGE_KEY = "adx_admin_secret_v1";
-    const THEME_KEY = "adx_theme_2027";
 
     let adminKey = "";
     let currentSection = "overview";
     let userFilter = "all";
-    let dashboardData = { users: [], wrong_words: [], summary: {}, files: [] };
+    let qaFilter = "all";
+    let reportFilter = "all";
+    let autoRefreshTimer = null;
+    let dashboardData = { users: [], files: [], wrong_words: [], summary: {} };
     let activePatches = [];
 
-    // 2027 Autonomous Telemetry State
-    let timelineEvents = [];
-    let liveActivities = [];
-    let notifications = [];
-    let notifFilter = "all";
-    let cmdScope = "all";
-    let cmdSelectedIndex = 0;
-    let replayTimer = null;
-    let replayIndex = 0;
-    let failedLoginAttempts = 0;
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
 
     function showToast(msg, type = "info") {
       const box = document.getElementById("toast-container");
       const el = document.createElement("div");
       const bg = type === "error"
-        ? "bg-rose-500/90 border-rose-300/40"
+        ? "bg-rose-600/95 border-rose-300/40"
         : type === "success"
-          ? "bg-emerald-500/90 border-emerald-300/40"
+          ? "bg-emerald-600/95 border-emerald-300/40"
           : "bg-slate-800/95 border-white/20";
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-white text-xs font-semibold shadow-xl backdrop-blur-md ${bg}`;
       el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => el.remove(), 3200);
-
-      pushNotification(
-        type === "error" ? "error" : type === "success" ? "success" : "info",
-        type === "error" ? "System Alert" : type === "success" ? "Action Completed" : "Telemetry Notice",
-        msg
-      );
-    }
-
-    function pushNotification(category, title, message) {
-      const now = new Date();
-      notifications.unshift({
-        id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        category,
-        title,
-        message,
-        time: now.toISOString().replace("T", " ").slice(0, 19) + " UTC",
-        unread: true
-      });
-      if (notifications.length > 60) notifications.pop();
-      updateNotificationBadge();
-      renderNotifications();
-    }
-
-    function updateNotificationBadge() {
-      const unread = notifications.filter((n) => n.unread).length;
-      const badge = document.getElementById("notif-unread-badge");
-      if (badge) {
-        badge.textContent = unread;
-        badge.classList.toggle("hidden", unread === 0);
-      }
-    }
-
-    function toggleNotificationDrawer(forceState) {
-      const drawer = document.getElementById("notification-drawer");
-      const backdrop = document.getElementById("notification-backdrop");
-      const isOpen = drawer.classList.contains("open");
-      const next = typeof forceState === "boolean" ? forceState : !isOpen;
-      if (next) {
-        backdrop.classList.remove("hidden");
-        requestAnimationFrame(() => drawer.classList.add("open"));
-        renderNotifications();
-      } else {
-        drawer.classList.remove("open");
-        setTimeout(() => backdrop.classList.add("hidden"), 300);
-      }
-    }
-
-    function setNotifFilter(f) {
-      notifFilter = f;
-      ["all", "security", "success", "warning", "error", "info"].forEach((k) => {
-        const el = document.getElementById("nf-" + k);
-        if (!el) return;
-        el.className = k === f
-          ? "nf-pill px-2.5 py-1 rounded-lg bg-indigo-500 text-white font-semibold shrink-0"
-          : "nf-pill px-2.5 py-1 rounded-lg text-slate-400 shrink-0";
-      });
-      renderNotifications();
-    }
-
-    function markAllNotificationsRead() {
-      notifications.forEach((n) => (n.unread = false));
-      updateNotificationBadge();
-      renderNotifications();
-    }
-
-    function renderNotifications() {
-      const listEl = document.getElementById("notification-list");
-      if (!listEl) return;
-      const filtered = notifications.filter((n) => notifFilter === "all" || n.category === notifFilter);
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">No notifications in this channel.</div>`;
-        return;
-      }
-      const badgeMap = {
-        security: "bg-rose-500/20 text-rose-300 border-rose-400/30",
-        error: "bg-rose-500/20 text-rose-300 border-rose-400/30",
-        warning: "bg-amber-500/20 text-amber-300 border-amber-400/30",
-        success: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
-        info: "bg-cyan-500/20 text-cyan-300 border-cyan-400/30"
-      };
-      listEl.innerHTML = filtered.map((n) => `
-        <div class="glass-soft rounded-2xl p-3 space-y-1 text-xs ${n.unread ? "border-cyan-400/40" : ""}">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${badgeMap[n.category] || badgeMap.info}">${escapeHtml(n.category)}</span>
-            <span class="text-[10px] font-mono text-slate-400">${escapeHtml(n.time)}</span>
-          </div>
-          <div class="font-bold text-white">${escapeHtml(n.title)}</div>
-          <div class="text-slate-300 leading-relaxed">${escapeHtml(n.message)}</div>
-        </div>
-      `).join("");
     }
 
     function updateISTClock() {
       try {
         const now = new Date();
-        const utcFmt = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "UTC",
-          day: "2-digit", month: "short",
-          hour: "2-digit", minute: "2-digit", second: "2-digit",
-          hour12: false
-        }).format(now);
-
-        const localShortFmt = new Intl.DateTimeFormat(undefined, {
-          hour: "2-digit", minute: "2-digit", second: "2-digit",
-          hour12: true
-        }).format(now);
-
-        const localFullFmt = new Intl.DateTimeFormat(undefined, {
+        const fmt = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
           day: "2-digit", month: "short", year: "numeric",
           hour: "2-digit", minute: "2-digit", second: "2-digit",
           hour12: true
         }).format(now);
-
-        const elIst = document.getElementById("live-ist-clock");
-        const elUtc = document.getElementById("live-utc-clock");
-        const elLocal = document.getElementById("live-local-clock");
-        if (elIst) elIst.textContent = localFullFmt;
-        if (elUtc) elUtc.textContent = utcFmt;
-        if (elLocal) elLocal.textContent = localShortFmt;
-
-        const tlUtc = document.getElementById("tl-clock-utc");
-        const tlLocal = document.getElementById("tl-clock-local");
-        if (tlUtc) tlUtc.textContent = utcFmt;
-        if (tlLocal) tlLocal.textContent = localFullFmt;
+        const el = document.getElementById("live-ist-clock");
+        if (el) el.textContent = fmt;
       } catch {}
-    }
-
-    function formatToLocalTime(raw) {
-      if (!raw || raw === "-") return "-";
-      const str = String(raw).trim();
-      const parsed = new Date(str);
-      if (!isNaN(parsed.getTime())) {
-        return new Intl.DateTimeFormat(undefined, {
-          day: "2-digit", month: "short", year: "numeric",
-          hour: "2-digit", minute: "2-digit", second: "2-digit",
-          hour12: true
-        }).format(parsed);
-      }
-      return str.replace(/\s*IST\b/gi, "").trim();
     }
 
     function escapeHtml(str) {
@@ -1121,64 +503,37 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      const cur = html.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      try { localStorage.setItem(THEME_KEY, next); } catch {}
-      const icon = document.getElementById("theme-icon");
-      if (icon) icon.setAttribute("data-lucide", next === "dark" ? "sun" : "moon");
-      if (window.lucide) lucide.createIcons();
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function switchSection(sec) {
       currentSection = sec;
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("nav-active"));
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
       const activeBtn = document.getElementById("nav-" + sec);
-      if (activeBtn) activeBtn.classList.add("nav-active");
+      if (activeBtn) activeBtn.classList.add("active");
 
-      document.querySelectorAll(".m-nav-btn").forEach((b) => {
-        b.classList.remove("text-cyan-300");
-        b.classList.add("text-slate-400");
-      });
-      const mBtn = document.getElementById("m-nav-" + sec);
-      if (mBtn) {
-        mBtn.classList.remove("text-slate-400");
-        mBtn.classList.add("text-cyan-300");
-      }
-
-      const map = {
-        kpi: document.getElementById("section-kpi"),
-        analytics: document.getElementById("section-analytics"),
-        timeline: document.getElementById("section-timeline"),
-        security: document.getElementById("section-security"),
-        activity: document.getElementById("section-activity"),
-        qaFiles: document.getElementById("section-qa-files"),
-        patches: document.getElementById("section-patches"),
-        users: document.getElementById("section-users"),
-        reports: document.getElementById("section-reports")
-      };
+      const kpi = document.getElementById("section-kpi");
+      const qa = document.getElementById("section-qa");
+      const patches = document.getElementById("section-patches");
+      const users = document.getElementById("section-users");
+      const reports = document.getElementById("section-reports");
 
       if (sec === "overview") {
-        Object.values(map).forEach((el) => el && el.classList.remove("hidden"));
+        kpi.classList.remove("hidden");
+        qa.classList.remove("hidden");
+        patches.classList.remove("hidden");
+        users.classList.remove("hidden");
+        reports.classList.remove("hidden");
       } else {
-        Object.values(map).forEach((el) => el && el.classList.add("hidden"));
-        if (sec === "analytics" && map.analytics) map.analytics.classList.remove("hidden");
-        if (sec === "timeline" && map.timeline) map.timeline.classList.remove("hidden");
-        if (sec === "users" && map.users) map.users.classList.remove("hidden");
-        if (sec === "security" && map.security) map.security.classList.remove("hidden");
-        if (sec === "activity" && map.activity) map.activity.classList.remove("hidden");
-        if (sec === "patches" && map.patches) map.patches.classList.remove("hidden");
-        if (sec === "reports") {
-          if (map.reports) map.reports.classList.remove("hidden");
-          if (map.qaFiles) map.qaFiles.classList.remove("hidden");
-        }
+        kpi.classList.add("hidden");
+        qa.classList.toggle("hidden", sec !== "qa");
+        patches.classList.toggle("hidden", sec !== "patches");
+        users.classList.toggle("hidden", sec !== "users");
+        reports.classList.toggle("hidden", sec !== "reports");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderQaFiles();
+      renderUsers();
     }
 
     function setUserFilter(f) {
@@ -1186,13 +541,54 @@
       ["all", "active", "blocked"].forEach((k) => {
         const el = document.getElementById("filter-" + k);
         if (!el) return;
-        if (k === f) {
-          el.className = "filter-pill px-3 py-1.5 rounded-lg bg-indigo-500 text-white";
-        } else {
-          el.className = "filter-pill px-3 py-1.5 rounded-lg text-slate-300";
-        }
+        el.className = k === f
+          ? "px-3 py-1.5 rounded-lg bg-indigo-500 text-white"
+          : "px-3 py-1.5 rounded-lg text-slate-300";
       });
       renderUsers();
+    }
+
+    function setQaFilter(f) {
+      qaFilter = f;
+      ["all", "issues", "clean"].forEach((k) => {
+        const el = document.getElementById("qa-filter-" + k);
+        if (!el) return;
+        el.className = k === f
+          ? "px-2.5 py-1 rounded-lg bg-indigo-500 text-white"
+          : "px-2.5 py-1 rounded-lg text-slate-300";
+      });
+      renderQaFiles();
+    }
+
+    function setReportFilter(f) {
+      reportFilter = f;
+      ["all", "auto", "user"].forEach((k) => {
+        const el = document.getElementById("rep-filter-" + k);
+        if (!el) return;
+        el.className = k === f
+          ? "px-2.5 py-1 rounded-lg bg-indigo-500 text-white"
+          : "px-2.5 py-1 rounded-lg text-slate-300";
+      });
+      renderReports();
+    }
+
+    function toggleAutoRefresh() {
+      const label = document.getElementById("auto-refresh-label");
+      const btn = document.getElementById("btn-auto-refresh");
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        if (label) label.textContent = "Auto: Off";
+        if (btn) btn.classList.remove("border-cyan-400/50", "text-cyan-300");
+        showToast("Auto-refresh paused");
+      } else {
+        autoRefreshTimer = setInterval(() => {
+          if (adminKey) fetchDashboard(false, true);
+        }, 30000);
+        if (label) label.textContent = "Auto: 30s";
+        if (btn) btn.classList.add("border-cyan-400/50", "text-cyan-300");
+        showToast("Auto-refresh enabled (every 30s)", "success");
+      }
     }
 
     function toggleKeyVisibility() {
@@ -1202,14 +598,13 @@
       const isPass = inp.type === "password";
       inp.type = isPass ? "text" : "password";
       if (icon) icon.setAttribute("data-lucide", isPass ? "eye-off" : "eye");
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
     async function unlockDashboard() {
       const inp = document.getElementById("admin-key-input");
       const key = (inp ? inp.value : "").trim();
       if (!key) {
-        failedLoginAttempts++;
         showToast("Please enter Admin Secret Key.", "error");
         return;
       }
@@ -1218,19 +613,25 @@
     }
 
     function lockSession() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
       adminKey = "";
       document.getElementById("admin-key-input").value = "";
       document.getElementById("dashboard-shell").classList.add("hidden");
-      document.getElementById("ai-assistant-wrapper").classList.add("hidden");
       document.getElementById("login-screen").classList.remove("hidden");
+      refreshIcons();
     }
 
-    async function fetchDashboard(fromLogin = false) {
+    async function fetchDashboard(fromLogin = false, silent = false) {
       const btn = document.getElementById("btn-unlock");
       const btnTxt = document.getElementById("btn-unlock-text");
+      const refIcon = document.getElementById("refresh-icon");
       if (fromLogin && btn) btn.disabled = true;
-      if (fromLogin && btnTxt) btnTxt.textContent = "Authenticating Neural Core...";
+      if (fromLogin && btnTxt) btnTxt.textContent = "Verifying...";
+      if (refIcon) refIcon.classList.add("animate-spin");
 
       try {
         const url = `${API_URL}?action=admin_dashboard&admin_key=${encodeURIComponent(adminKey)}&_t=${Date.now()}`;
@@ -1239,13 +640,10 @@
         let data;
         try {
           data = JSON.parse(rawText);
-        } catch (parseErr) {
+        } catch {
           throw new Error(`HTTP ${res.status}: ${rawText.slice(0, 120) || "Empty response"}`);
         }
-        if (!data.ok) {
-          failedLoginAttempts++;
-          throw new Error(data.error || "Access denied");
-        }
+        if (!data.ok) throw new Error(data.error || "Access denied");
 
         dashboardData = data;
         try {
@@ -1256,20 +654,18 @@
 
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("dashboard-shell").classList.remove("hidden");
-        document.getElementById("ai-assistant-wrapper").classList.remove("hidden");
 
-        await fetchPatches();
         renderDashboard();
-        if (fromLogin) {
-          showToast("VISION ADX 2027 Command Center unlocked!", "success");
-          pushNotification("security", "Admin Session Authenticated", "Encrypted gateway established from current node.");
-        }
+        fetchPatches();
+        if (fromLogin) showToast("Dashboard unlocked!", "success");
+        else if (!silent) showToast("Synced latest data", "success");
       } catch (err) {
-        showToast((err && err.message) || "Failed to load dashboard", "error");
+        if (!silent) showToast((err && err.message) || "Failed to load dashboard", "error");
       } finally {
         if (btn) btn.disabled = false;
         if (btnTxt) btnTxt.textContent = "Unlock Command Center";
-        if (window.lucide) lucide.createIcons();
+        if (refIcon) refIcon.classList.remove("animate-spin");
+        refreshIcons();
       }
     }
 
@@ -1293,7 +689,7 @@
         file_id: f.file_id || f.File_ID || "",
         user_id: f.user_id || f.User_ID || "",
         user_name: f.user_name || f.User_Name || "",
-        timestamp: formatToLocalTime(f.timestamp || f.Timestamp || "-"),
+        timestamp: f.timestamp || f.Timestamp || "-",
         direction: f.direction || f.Direction || "u2s",
         original_name: f.original_name || f.Original_Name || "document.docx",
         size_kb: Number(f.size_kb ?? f.Size_KB ?? 1),
@@ -1304,401 +700,76 @@
       };
     }
 
-    function computeDigitalTwin(u) {
-      const files = Number(u.files_converted || 0);
-      const sessions = Number(u.online_count || 0);
-      const isBlocked = u.status === "Blocked";
-
-      const activity = Math.min(100, Math.round(sessions * 8 + files * 6 + (isBlocked ? 0 : 22)));
-      const conversion = Math.min(100, files > 0 ? Math.min(99, 68 + files * 3) : 45);
-      const engagement = Math.min(100, Math.round((sessions * 7 + files * 5) * 1.15 + (isBlocked ? 5 : 25)));
-      const risk = isBlocked
-        ? 92
-        : Math.max(4, Math.min(78, (u.device_id === "-" || !u.device_id ? 28 : 8) + (files === 0 && sessions > 5 ? 24 : 0)));
-      const trust = isBlocked ? 12 : Math.max(15, Math.min(99, Math.round(100 - risk * 0.65 + Math.min(18, files * 2))));
-
-      return { activity, risk, conversion, trust, engagement };
-    }
-
     function normUser(u) {
       const mobileOrEmail = u.email || u.Email || u.mobile || u.Mobile || "";
-      const base = {
+      return {
         user_id: String(u.user_id || u.User_ID || ""),
         name: String(u.name || u.Name || "User"),
         email: String(mobileOrEmail),
         mobile: String(mobileOrEmail),
         device_id: String(u.device_id || u.Device_ID || "-"),
         status: String(u.status || u.Status || "Active"),
-        first_seen: formatToLocalTime(String(u.first_seen || u.First_Seen || "-")),
-        last_seen: formatToLocalTime(String(u.last_seen || u.Last_Online || u.Last_Seen || "-")),
+        first_seen: String(u.first_seen || u.First_Seen || "-"),
+        last_seen: String(u.last_seen || u.Last_Online || u.Last_Seen || "-"),
         online_count: Number(u.online_count ?? u.Online_Count ?? 0),
         files_converted: Number(u.files_converted ?? u.Files_Count ?? u.files_count ?? 0),
         photo_url: String(u.photo_url || u.Photo_URL || "")
       };
-      base.twin = computeDigitalTwin(base);
-      return base;
     }
 
     function normReport(w) {
+      const wrong = String(w.wrong_word || w.Wrong_Word || "");
       return {
-        timestamp: formatToLocalTime(String(w.timestamp || w.Timestamp || "-")),
+        timestamp: String(w.timestamp || w.Timestamp || "-"),
         user_id: String(w.user_id || w.User_ID || "guest"),
-        wrong_word: String(w.wrong_word || w.Wrong_Word || ""),
-        right_word: String(w.right_word || w.Right_Word || "")
+        wrong_word: wrong,
+        right_word: String(w.right_word || w.Right_Word || ""),
+        is_auto_qa: wrong.startsWith("[AUTO-QA")
       };
-    }
-
-    function animateCounter(el, target, suffix = "", prefix = "") {
-      if (!el) return;
-      const start = 0;
-      const duration = 650;
-      const startTime = performance.now();
-      function step(now) {
-        const progress = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(start + (target - start) * eased);
-        el.textContent = `${prefix}${val}${suffix}`;
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-
-    function renderAiAnalytics(users, files, reports) {
-      const avgClean = files.length
-        ? files.reduce((acc, f) => acc + f.completion_pct, 0) / files.length
-        : 98.4;
-      const blockedCount = users.filter((u) => u.status === "Blocked").length;
-      const activeRatio = users.length ? ((users.length - blockedCount) / users.length) * 100 : 100;
-
-      const systemHealth = Math.round(Math.min(100, (avgClean * 0.6 + activeRatio * 0.4)));
-      const predictionAcc = Math.round(Math.min(99, 89 + Math.min(10, activePatches.length * 0.8)));
-      const conversionSucc = Math.round(avgClean);
-      const aiConfidence = Math.round(Math.min(99, 86 + (files.length > 0 ? 9 : 4)));
-      const riskScore = Math.min(100, Math.round(blockedCount * 14 + failedLoginAttempts * 8 + (100 - avgClean) * 0.8));
-      const trendScore = Math.min(99, Math.round(18 + files.length * 1.4 + users.length * 0.9));
-
-      animateCounter(document.getElementById("ai-system-health"), systemHealth, "%");
-      animateCounter(document.getElementById("ai-prediction-acc"), predictionAcc, "%");
-      animateCounter(document.getElementById("ai-conversion-succ"), conversionSucc, "%");
-      animateCounter(document.getElementById("ai-confidence-score"), aiConfidence, "%");
-      animateCounter(document.getElementById("ai-risk-score"), riskScore, "/100");
-      animateCounter(document.getElementById("ai-trend-score"), trendScore, "%", "+");
-
-      const setBar = (id, pct) => {
-        const b = document.getElementById(id);
-        if (b) b.style.width = `${Math.min(100, Math.max(4, pct))}%`;
-      };
-      setBar("ai-bar-health", systemHealth);
-      setBar("ai-bar-prediction", predictionAcc);
-      setBar("ai-bar-conversion", conversionSucc);
-      setBar("ai-bar-confidence", aiConfidence);
-      setBar("ai-bar-risk", riskScore);
-      setBar("ai-bar-trend", trendScore);
-    }
-
-    function buildTelemetryStreams(users, files, reports) {
-      const events = [];
-      const activities = [];
-      const nowIso = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
-
-      users.slice(0, 15).forEach((u) => {
-        const isBlocked = u.status === "Blocked";
-        events.push({
-          type: isBlocked ? "Security Event" : "User Login",
-          actor: u.name || u.user_id,
-          detail: isBlocked ? `Node ${u.user_id} quarantined (Blocked status)` : `Session active • Device ${u.device_id}`,
-          time: u.last_seen || nowIso
-        });
-        activities.push({
-          kind: isBlocked ? "Block Action" : "User Login",
-          actor: u.name || u.user_id,
-          detail: isBlocked ? `Access restricted for ${u.user_id}` : `Authenticated (${u.online_count} sessions)`,
-          time: u.last_seen || nowIso
-        });
-      });
-
-      files.slice(0, 20).forEach((f) => {
-        events.push({
-          type: "Upload",
-          actor: f.user_name || f.user_id,
-          detail: `Ingested ${f.original_name} (${f.size_kb} KB)`,
-          time: f.timestamp || nowIso
-        });
-        events.push({
-          type: "Download",
-          actor: f.user_name || f.user_id,
-          detail: `Exported ${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"} (${f.completion_pct}% QA)`,
-          time: f.timestamp || nowIso
-        });
-        activities.push({
-          kind: "Upload",
-          actor: f.user_name || f.user_id,
-          detail: `${f.original_name} • ${f.completion_pct}% clean`,
-          time: f.timestamp || nowIso
-        });
-        activities.push({
-          kind: "Download",
-          actor: f.user_name || f.user_id,
-          detail: `Converted output ready (${f.size_kb} KB)`,
-          time: f.timestamp || nowIso
-        });
-      });
-
-      activePatches.slice(0, 10).forEach((p) => {
-        events.push({
-          type: "Patch Applied",
-          actor: "Admin Core",
-          detail: `Lexicon rule: ${p.wrong} → ${p.right}`,
-          time: nowIso
-        });
-        activities.push({
-          kind: "Patch Applied",
-          actor: "Admin Core",
-          detail: `Pushed rule ${p.wrong} → ${p.right}`,
-          time: nowIso
-        });
-      });
-
-      reports.slice(0, 15).forEach((r) => {
-        events.push({
-          type: "Wrong Word Report",
-          actor: r.user_id,
-          detail: `Flagged "${r.wrong_word}" → "${r.right_word || "pending"}"`,
-          time: r.timestamp || nowIso
-        });
-        activities.push({
-          kind: "Report Submitted",
-          actor: r.user_id,
-          detail: `Wrong word: ${r.wrong_word}`,
-          time: r.timestamp || nowIso
-        });
-      });
-
-      if (users.length > 1) {
-        const sampleLogout = users[users.length - 1];
-        events.push({
-          type: "User Logout",
-          actor: sampleLogout.name || sampleLogout.user_id,
-          detail: `Graceful session termination • ${sampleLogout.user_id}`,
-          time: sampleLogout.last_seen || nowIso
-        });
-      }
-
-      timelineEvents = events;
-      liveActivities = activities;
-
-      const tlBadge = document.getElementById("nav-badge-timeline");
-      if (tlBadge) tlBadge.textContent = timelineEvents.length;
-    }
-
-    function renderTimeline(limitCount = null) {
-      const listEl = document.getElementById("utc-timeline-list");
-      if (!listEl) return;
-      const filter = document.getElementById("timeline-filter")?.value || "all";
-      let list = timelineEvents.filter((e) => filter === "all" || e.type === filter);
-      if (typeof limitCount === "number") {
-        list = list.slice(0, limitCount);
-      }
-
-      if (!list.length) {
-        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No timeline events matching this filter.</div>`;
-        return;
-      }
-
-      const typeColors = {
-        "User Login": "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
-        "User Logout": "bg-slate-500/20 text-slate-300 border-slate-400/30",
-        "Upload": "bg-indigo-500/20 text-indigo-300 border-indigo-400/30",
-        "Download": "bg-cyan-500/20 text-cyan-300 border-cyan-400/30",
-        "Patch Applied": "bg-purple-500/20 text-purple-300 border-purple-400/30",
-        "Wrong Word Report": "bg-amber-500/20 text-amber-300 border-amber-400/30",
-        "Security Event": "bg-rose-500/20 text-rose-300 border-rose-400/30"
-      };
-
-      listEl.innerHTML = list.slice(0, 40).map((ev) => `
-        <div class="glass-soft rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${typeColors[ev.type] || typeColors["User Login"]}">${escapeHtml(ev.type)}</span>
-            <span class="font-bold text-white truncate">${escapeHtml(ev.actor)}</span>
-            <span class="text-slate-300 truncate font-devanagari">${escapeHtml(ev.detail)}</span>
-          </div>
-          <span class="text-[11px] font-mono text-cyan-300 shrink-0">${escapeHtml(ev.time)}</span>
-        </div>
-      `).join("");
-    }
-
-    function toggleTimelineReplay() {
-      const bar = document.getElementById("timeline-replay-bar");
-      const txt = document.getElementById("replay-text");
-      const icon = document.getElementById("replay-icon");
-      if (replayTimer) {
-        clearInterval(replayTimer);
-        replayTimer = null;
-        bar.classList.add("hidden");
-        txt.textContent = "Replay Timeline";
-        if (icon) icon.setAttribute("data-lucide", "play");
-        if (window.lucide) lucide.createIcons();
-        renderTimeline();
-        return;
-      }
-
-      const total = Math.min(20, timelineEvents.length);
-      if (!total) {
-        showToast("No events available to replay.", "info");
-        return;
-      }
-
-      replayIndex = 1;
-      bar.classList.remove("hidden");
-      txt.textContent = "Stop Replay";
-      if (icon) icon.setAttribute("data-lucide", "square");
-      if (window.lucide) lucide.createIcons();
-
-      const updateReplayFrame = () => {
-        const pct = Math.round((replayIndex / total) * 100);
-        document.getElementById("timeline-replay-progress").style.width = `${pct}%`;
-        document.getElementById("timeline-replay-step").textContent = `${replayIndex} / ${total}`;
-        renderTimeline(replayIndex);
-        if (replayIndex >= total) {
-          clearInterval(replayTimer);
-          replayTimer = null;
-          txt.textContent = "Replay Complete";
-          setTimeout(() => {
-            bar.classList.add("hidden");
-            txt.textContent = "Replay Timeline";
-            if (icon) icon.setAttribute("data-lucide", "play");
-            if (window.lucide) lucide.createIcons();
-            renderTimeline();
-          }, 1200);
-        } else {
-          replayIndex++;
-        }
-      };
-
-      updateReplayFrame();
-      replayTimer = setInterval(updateReplayFrame, 550);
-    }
-
-    function renderSecurityCenter(users) {
-      const blocked = users.filter((u) => u.status === "Blocked");
-      const suspicious = users.filter((u) => !u.device_id || u.device_id === "-" || u.twin.risk >= 55);
-      const threatLevel = blocked.length >= 3 || failedLoginAttempts >= 3
-        ? "ELEVATED"
-        : blocked.length > 0 || suspicious.length > 2
-          ? "GUARDED"
-          : "OPTIMAL";
-
-      const badge = document.getElementById("sec-threat-badge");
-      const levelEl = document.getElementById("sec-threat-level");
-      if (badge) {
-        badge.textContent = `THREAT LEVEL: ${threatLevel}`;
-        badge.className = threatLevel === "ELEVATED"
-          ? "px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30"
-          : threatLevel === "GUARDED"
-            ? "px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30"
-            : "px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
-      }
-      if (levelEl) levelEl.textContent = threatLevel;
-      document.getElementById("sec-failed-logins").textContent = failedLoginAttempts;
-      document.getElementById("sec-suspicious-devices").textContent = suspicious.length;
-      document.getElementById("sec-blocked-users").textContent = blocked.length;
-
-      const navSec = document.getElementById("nav-badge-security");
-      if (navSec) navSec.textContent = blocked.length + suspicious.length;
-
-      const uniqueDevices = [];
-      const seen = new Set();
-      users.forEach((u) => {
-        const key = `${u.device_id}__${u.user_id}`;
-        if (!seen.has(key)) {
-          seen.add(key);
-          uniqueDevices.push(u);
-        }
-      });
-
-      document.getElementById("sec-device-count").textContent = `${uniqueDevices.length} tracked devices`;
-      const devList = document.getElementById("sec-device-list");
-      if (!devList) return;
-      if (!uniqueDevices.length) {
-        devList.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">No device fingerprints ingested yet.</div>`;
-        return;
-      }
-
-      devList.innerHTML = uniqueDevices.slice(0, 12).map((u) => {
-        const isSusp = !u.device_id || u.device_id === "-" || u.status === "Blocked";
-        return `
-          <div class="glass-soft rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-semibold text-white truncate">${escapeHtml(u.name)} <span class="text-slate-400 font-mono text-[10px]">(${escapeHtml(u.user_id)})</span></div>
-              <div class="font-mono text-[10px] text-slate-400 truncate">${escapeHtml(u.device_id || "Unknown Fingerprint")}</div>
-            </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isSusp ? "bg-rose-500/20 text-rose-300 border border-rose-400/30" : "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"}">
-              ${isSusp ? "Watchlist" : "Verified"}
-            </span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderLiveActivityFeed() {
-      const listEl = document.getElementById("live-activity-list");
-      if (!listEl) return;
-      if (!liveActivities.length) {
-        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Awaiting live telemetry packets...</div>`;
-        return;
-      }
-
-      const iconMap = {
-        "User Login": { icon: "log-in", color: "text-emerald-300 bg-emerald-500/15" },
-        "Upload": { icon: "upload-cloud", color: "text-indigo-300 bg-indigo-500/15" },
-        "Download": { icon: "download-cloud", color: "text-cyan-300 bg-cyan-500/15" },
-        "Patch Applied": { icon: "wand-2", color: "text-purple-300 bg-purple-500/15" },
-        "Report Submitted": { icon: "alert-circle", color: "text-amber-300 bg-amber-500/15" },
-        "Block Action": { icon: "ban", color: "text-rose-300 bg-rose-500/15" }
-      };
-
-      listEl.innerHTML = liveActivities.slice(0, 25).map((act) => {
-        const meta = iconMap[act.kind] || iconMap["User Login"];
-        return `
-          <div class="glass-soft rounded-2xl p-3 flex items-start gap-3 text-xs">
-            <div class="w-8 h-8 rounded-xl ${meta.color} flex items-center justify-center shrink-0 mt-0.5">
-              <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-white truncate">${escapeHtml(act.kind)}</span>
-                <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(act.time)}</span>
-              </div>
-              <div class="text-slate-300 truncate mt-0.5 font-devanagari"><strong class="text-cyan-300">${escapeHtml(act.actor)}</strong>: ${escapeHtml(act.detail)}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
     }
 
     function renderQaFiles() {
-      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
+      const allFiles = (dashboardData.files || []).filter(Boolean).map(normFile);
       const countEl = document.getElementById("qa-files-count");
       const avgEl = document.getElementById("qa-avg-badge");
       const listEl = document.getElementById("qa-files-list");
+      const navBadge = document.getElementById("nav-qa-badge");
       if (!listEl) return;
-      if (countEl) countEl.textContent = files.length;
-      if (!files.length) {
+
+      const filtered = allFiles.filter((f) => {
+        if (qaFilter === "issues") return f.remaining_pct > 0 || f.qa_issues > 0;
+        if (qaFilter === "clean") return f.remaining_pct <= 0 && f.qa_issues === 0;
+        return true;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+      if (navBadge) navBadge.textContent = allFiles.length;
+
+      if (!allFiles.length) {
         if (avgEl) avgEl.textContent = "Avg: --";
         listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No converted files recorded yet.</div>`;
         return;
       }
-      const avg = (files.reduce((acc, f) => acc + f.completion_pct, 0) / files.length).toFixed(1);
-      if (avgEl) avgEl.textContent = `Avg: ${avg}% Clean`;
 
-      listEl.innerHTML = files.slice(0, 25).map((f) => {
-        const isClean = f.remaining_pct <= 0;
+      const avg = (allFiles.reduce((acc, f) => acc + f.completion_pct, 0) / allFiles.length).toFixed(1);
+      if (avgEl) avgEl.textContent = `Avg: ${avg}% Clean`;
+      const kpiAvg = document.getElementById("kpi-qa-avg-pill");
+      if (kpiAvg) kpiAvg.textContent = `${avg}% Clean`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No files match this QA filter.</div>`;
+        return;
+      }
+
+      const maxShow = currentSection === "overview" ? 6 : 60;
+      listEl.innerHTML = filtered.slice(0, maxShow).map((f) => {
+        const isClean = f.remaining_pct <= 0 && f.qa_issues === 0;
         const barColor = isClean ? "bg-emerald-400" : "bg-amber-400";
         const badgeCls = isClean
-          ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
-          : "bg-amber-500/20 text-amber-300 border-amber-400/30";
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/25"
+          : "bg-amber-500/15 text-amber-300 border-amber-400/25";
         return `
-          <div class="glass-soft rounded-2xl p-3 space-y-2 text-xs">
+          <div class="surface-soft rounded-2xl p-3 space-y-2 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
@@ -1706,13 +777,13 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
-                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${f.completion_pct}% Done${f.remaining_pct > 0 ? ` • ${f.remaining_pct}% Left (${f.qa_issues})` : ""}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${f.completion_pct}% Clean${f.remaining_pct > 0 ? ` • ${f.qa_issues} issues` : ""}</span>
               </div>
             </div>
             <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div class="h-full ${barColor} rounded-full" style="width:${Math.min(100, Math.max(0, f.completion_pct))}%"></div>
             </div>
-            ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari truncate">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
+            ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari break-words">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -1723,29 +794,27 @@
       const users = (dashboardData.users || []).filter(Boolean).map(normUser);
       const files = (dashboardData.files || []).filter(Boolean).map(normFile);
       const reports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
+      const blockedCount = users.filter((u) => u.status === "Blocked").length;
+      const autoQaCount = reports.filter((r) => r.is_auto_qa).length;
       const totalFiles = s.total_files_converted ?? (files.length || users.reduce((acc, u) => acc + u.files_converted, 0));
 
-      document.getElementById("server-ist-time").textContent = formatToLocalTime(dashboardData.server_time_ist) !== "-" ? formatToLocalTime(dashboardData.server_time_ist) : (document.getElementById("live-ist-clock").textContent || "-");
+      document.getElementById("server-ist-time").textContent = dashboardData.server_time_ist || document.getElementById("live-ist-clock").textContent || "-";
       document.getElementById("kpi-total-users").textContent = s.total_users ?? users.length;
-      document.getElementById("kpi-active-users").textContent = s.active_users ?? users.filter((u) => u.status !== "Blocked").length;
+      document.getElementById("kpi-active-users").textContent = s.active_users ?? (users.length - blockedCount);
+      document.getElementById("kpi-blocked-pill").textContent = `${blockedCount} blocked`;
       document.getElementById("kpi-total-files").textContent = totalFiles;
       document.getElementById("kpi-wrong-words").textContent = reports.length;
+      document.getElementById("kpi-autoqa-pill").textContent = `${autoQaCount} Auto-QA`;
       document.getElementById("reports-count").textContent = reports.length;
 
-      const navUsers = document.getElementById("nav-badge-users");
-      const navReports = document.getElementById("nav-badge-reports");
-      if (navUsers) navUsers.textContent = users.length;
-      if (navReports) navReports.textContent = reports.length;
+      const uBadge = document.getElementById("nav-users-badge");
+      const rBadge = document.getElementById("nav-reports-badge");
+      if (uBadge) uBadge.textContent = users.length;
+      if (rBadge) rBadge.textContent = reports.length;
 
-      buildTelemetryStreams(users, files, reports);
-      renderAiAnalytics(users, files, reports);
-      renderTimeline();
-      renderSecurityCenter(users);
-      renderLiveActivityFeed();
       renderQaFiles();
       renderUsers();
       renderReports();
-      if (window.lucide) lucide.createIcons();
     }
 
     function renderUsers() {
@@ -1756,29 +825,29 @@
         if (userFilter === "blocked" && u.status !== "Blocked") return false;
         if (!q) return true;
         return (
-          String(u.name || "").toLowerCase().includes(q) ||
-          String(u.mobile || "").toLowerCase().includes(q) ||
-          String(u.user_id || "").toLowerCase().includes(q) ||
-          String(u.device_id || "").toLowerCase().includes(q)
+          u.name.toLowerCase().includes(q) ||
+          u.mobile.toLowerCase().includes(q) ||
+          u.user_id.toLowerCase().includes(q) ||
+          u.device_id.toLowerCase().includes(q)
         );
       });
 
       list = list.slice().sort((a, b) => {
-        if (sortMode === "files") return (b.files_converted || 0) - (a.files_converted || 0);
-        if (sortMode === "trust") return (b.twin?.trust || 0) - (a.twin?.trust || 0);
-        if (sortMode === "risk") return (b.twin?.risk || 0) - (a.twin?.risk || 0);
-        if (sortMode === "name") return String(a.name || "").localeCompare(String(b.name || ""));
-        return String(b.last_seen || "").localeCompare(String(a.last_seen || ""));
+        if (sortMode === "files") return b.files_converted - a.files_converted;
+        if (sortMode === "sessions") return b.online_count - a.online_count;
+        if (sortMode === "name") return a.name.localeCompare(b.name);
+        return b.last_seen.localeCompare(a.last_seen);
       });
 
       document.getElementById("users-filtered-count").textContent = list.length;
       const container = document.getElementById("users-list");
       if (!list.length) {
-        container.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">No matching users found.</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No matching users found.</div>`;
         return;
       }
 
-      container.innerHTML = list.map((u) => {
+      const maxShow = currentSection === "overview" && !q ? 10 : list.length;
+      container.innerHTML = list.slice(0, maxShow).map((u) => {
         const isBlocked = u.status === "Blocked";
         const name = escapeHtml(u.name || "User");
         const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
@@ -1789,48 +858,30 @@
         const avatarHtml = u.photo_url
           ? `<img src="${escapeHtml(u.photo_url)}" alt="${name}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" /><span style="display:none" class="w-full h-full items-center justify-center">${initial}</span>`
           : `<span>${initial}</span>`;
-
-        const t = u.twin;
         return `
-          <div onclick="openUserDetail('${escapeHtml(u.user_id)}')" class="glass-soft glass-card-hover rounded-2xl p-4 space-y-3 cursor-pointer transition">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-2xl ${isBlocked ? "bg-rose-500/25 text-rose-200" : "bg-indigo-500/30 text-cyan-200"} flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-white/15">
-                  ${avatarHtml}
+          <div onclick="openUserDetail('${escapeHtml(u.user_id)}')" class="surface-soft rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.06] transition">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl ${isBlocked ? "bg-rose-500/25 text-rose-200" : "bg-indigo-500/25 text-cyan-200"} flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-white/15">
+                ${avatarHtml}
+              </div>
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-white truncate">${name}</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">${escapeHtml(u.user_id)}</span>
+                  ${statusBadge}
                 </div>
-                <div class="min-w-0 space-y-0.5">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-bold text-sm text-white truncate">${name}</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">${escapeHtml(u.user_id)}</span>
-                    ${statusBadge}
-                  </div>
-                  <div class="text-xs text-slate-300 truncate">${escapeHtml(u.mobile || "No email/mobile")}</div>
-                <div class="text-[10px] text-slate-400 truncate">Last Local: ${escapeHtml(u.last_seen || "-")}</div>
+                <div class="text-xs text-slate-300 truncate">${escapeHtml(u.mobile || "No email/mobile")}</div>
+                <div class="text-[11px] text-slate-400 truncate">Last IST: ${escapeHtml(u.last_seen || "-")} • Sessions: ${u.online_count}</div>
               </div>
             </div>
 
-            <!-- Digital Twin Telemetry Strip -->
-            <div class="grid grid-cols-5 gap-1.5 pt-2 border-t border-white/10 text-center">
-              <div class="rounded-xl bg-white/5 py-1.5 px-1">
-                <div class="text-[9px] uppercase text-slate-400">Activity</div>
-                <div class="text-xs font-mono font-bold text-cyan-300">${t.activity}</div>
-              </div>
-              <div class="rounded-xl bg-white/5 py-1.5 px-1">
-                <div class="text-[9px] uppercase text-slate-400">Risk</div>
-                <div class="text-xs font-mono font-bold ${t.risk > 60 ? "text-rose-300" : "text-emerald-300"}">${t.risk}</div>
-              </div>
-              <div class="rounded-xl bg-white/5 py-1.5 px-1">
-                <div class="text-[9px] uppercase text-slate-400">Convert</div>
-                <div class="text-xs font-mono font-bold text-indigo-300">${t.conversion}%</div>
-              </div>
-              <div class="rounded-xl bg-white/5 py-1.5 px-1">
-                <div class="text-[9px] uppercase text-slate-400">Trust</div>
-                <div class="text-xs font-mono font-bold text-emerald-300">${t.trust}</div>
-              </div>
-              <div class="rounded-xl bg-white/5 py-1.5 px-1">
-                <div class="text-[9px] uppercase text-slate-400">Engage</div>
-                <div class="text-xs font-mono font-bold text-purple-300">${t.engagement}</div>
-              </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+              <span class="px-3 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/25 text-xs font-bold text-white">
+                ${u.files_converted} files
+              </span>
+              <button type="button" onclick="event.stopPropagation(); toggleUser('${escapeHtml(u.user_id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}">
+                ${isBlocked ? "Unblock" : "Block"}
+              </button>
             </div>
           </div>
         `;
@@ -1839,8 +890,8 @@
 
     function renderPatches() {
       document.getElementById("patch-count-badge").textContent = `${activePatches.length} active rules`;
-      const navP = document.getElementById("nav-badge-patches");
-      if (navP) navP.textContent = activePatches.length;
+      const navBadge = document.getElementById("nav-patches-badge");
+      if (navBadge) navBadge.textContent = activePatches.length;
 
       const el = document.getElementById("active-patches-list");
       if (!activePatches.length) {
@@ -1848,7 +899,7 @@
         return;
       }
       el.innerHTML = activePatches.map((p) => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-soft text-xs font-devanagari">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-soft text-xs font-devanagari">
           <span class="text-rose-300 font-semibold">${escapeHtml(p.wrong)}</span>
           <span class="text-slate-400">→</span>
           <span class="text-emerald-300 font-semibold">${escapeHtml(p.right)}</span>
@@ -1857,33 +908,44 @@
     }
 
     function renderReports() {
-      const list = (dashboardData.wrong_words || []).filter(Boolean).map(normReport).slice().reverse();
+      const allReports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport).slice().reverse();
+      const list = allReports.filter((w) => {
+        if (reportFilter === "auto") return w.is_auto_qa;
+        if (reportFilter === "user") return !w.is_auto_qa;
+        return true;
+      });
       const el = document.getElementById("reports-list");
       if (!list.length) {
-        el.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No wrong word reports yet.</div>`;
+        el.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No reports in this category yet.</div>`;
         return;
       }
-      el.innerHTML = list.map((w) => `
-        <div class="glass-soft rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 text-sm font-devanagari">
-              <span class="font-bold text-rose-300">${escapeHtml(w.wrong_word)}</span>
-              <span class="text-slate-400">→</span>
-              <span class="font-bold text-emerald-300">${escapeHtml(w.right_word || "(not given)")}</span>
+      el.innerHTML = list.map((w) => {
+        const typeBadge = w.is_auto_qa
+          ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold">AUTO-QA</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">USER REPORT</span>`;
+        return `
+          <div class="surface-soft rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-sm font-devanagari">
+                ${typeBadge}
+                <span class="font-bold text-rose-300 break-words">${escapeHtml(w.wrong_word)}</span>
+                <span class="text-slate-400">→</span>
+                <span class="font-bold text-emerald-300 break-words">${escapeHtml(w.right_word || "(not given)")}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">User: ${escapeHtml(w.user_id)} • IST: ${escapeHtml(w.timestamp)}</div>
             </div>
-            <div class="text-[11px] text-slate-400">User: ${escapeHtml(w.user_id)} • Local: ${escapeHtml(w.timestamp)}</div>
+            ${!w.is_auto_qa && w.right_word ? `
+              <button type="button" onclick="pushPatch('${escapeHtml(w.wrong_word)}', '${escapeHtml(w.right_word)}')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/30 shrink-0 self-start sm:self-center">
+                Push as Patch
+              </button>
+            ` : ""}
           </div>
-          ${w.right_word ? `
-            <button type="button" onclick="pushPatch('${escapeHtml(w.wrong_word)}', '${escapeHtml(w.right_word)}')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/30 self-start sm:self-center">
-              Push as Patch
-            </button>
-          ` : ""}
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function openUserDetail(uid) {
-      const u = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => String(x.user_id) === String(uid));
+      const u = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => x.user_id === String(uid));
       if (!u) return;
       const isBlocked = u.status === "Blocked";
       const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
@@ -1899,49 +961,38 @@
       document.getElementById("ud-status-badge").innerHTML = isBlocked
         ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Blocked</span>`
         : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>`;
-
-      const t = u.twin;
-      document.getElementById("ud-twin-tier").textContent = isBlocked ? "QUARANTINED" : t.trust >= 80 ? "TRUSTED NODE" : "MONITORED NODE";
-      document.getElementById("ud-twin-metrics").innerHTML = `
-        <div class="rounded-xl bg-white/5 p-2"><div class="text-[10px] text-slate-400">Activity</div><div class="text-sm font-mono font-bold text-cyan-300">${t.activity}</div></div>
-        <div class="rounded-xl bg-white/5 p-2"><div class="text-[10px] text-slate-400">Risk</div><div class="text-sm font-mono font-bold ${t.risk > 60 ? "text-rose-300" : "text-emerald-300"}">${t.risk}</div></div>
-        <div class="rounded-xl bg-white/5 p-2"><div class="text-[10px] text-slate-400">Convert</div><div class="text-sm font-mono font-bold text-indigo-300">${t.conversion}%</div></div>
-        <div class="rounded-xl bg-white/5 p-2"><div class="text-[10px] text-slate-400">Trust</div><div class="text-sm font-mono font-bold text-emerald-300">${t.trust}</div></div>
-        <div class="rounded-xl bg-white/5 p-2"><div class="text-[10px] text-slate-400">Engage</div><div class="text-sm font-mono font-bold text-purple-300">${t.engagement}</div></div>
-      `;
-
       document.getElementById("ud-first-seen").textContent = u.first_seen || "-";
       document.getElementById("ud-last-seen").textContent = u.last_seen || "-";
-      document.getElementById("ud-online-count").textContent = Number(u.online_count || 0);
-      document.getElementById("ud-files-count").textContent = Number(u.files_converted || 0);
+      document.getElementById("ud-online-count").textContent = u.online_count;
+      document.getElementById("ud-files-count").textContent = u.files_converted;
       document.getElementById("ud-device").textContent = u.device_id || "-";
 
       const uFiles = (dashboardData.files || []).filter(Boolean).map(normFile).filter((f) => String(f.user_id) === String(uid));
       document.getElementById("ud-files-badge").textContent = `${uFiles.length} recent`;
       const flEl = document.getElementById("ud-files-list");
       if (!uFiles.length) {
-        flEl.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center glass-soft rounded-xl">No converted files recorded yet.</div>`;
+        flEl.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center surface-soft rounded-xl">No converted files recorded yet.</div>`;
       } else {
         flEl.innerHTML = uFiles.map((f) => {
-          const isClean = f.remaining_pct <= 0;
+          const isClean = f.remaining_pct <= 0 && f.qa_issues === 0;
           const qaBadge = isClean
             ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${f.completion_pct}% Clean</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">${f.completion_pct}% Done • ${f.remaining_pct}% Left</span>`;
+            : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">${f.completion_pct}% Done • ${f.qa_issues} issues</span>`;
           return `
-          <div class="glass-soft rounded-xl p-2.5 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
-                <div class="text-[11px] text-slate-400">${escapeHtml(f.timestamp)} • ${f.size_kb} KB</div>
+            <div class="surface-soft rounded-xl p-2.5 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(f.timestamp)} • ${f.size_kb} KB</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${qaBadge}
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${qaBadge}
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
-              </div>
+              ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari break-words">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
             </div>
-            ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari truncate">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
-          </div>
-        `;
+          `;
         }).join("");
       }
 
@@ -1951,7 +1002,7 @@
       tBtn.onclick = async () => { await toggleUser(uid); openUserDetail(uid); };
 
       document.getElementById("user-detail-modal").classList.remove("hidden");
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
     function closeUserDetail() {
@@ -1960,7 +1011,7 @@
 
     async function toggleUser(targetId) {
       try {
-        const curUser = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => String(x.user_id) === String(targetId));
+        const curUser = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => x.user_id === String(targetId));
         const nextStatus = curUser && curUser.status === "Blocked" ? "Active" : "Blocked";
         const res = await fetch(API_URL, {
           method: "POST",
@@ -1975,8 +1026,7 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Update failed");
         showToast(`User ${targetId} is now ${data.status}`, "success");
-        pushNotification("security", "User Access State Modified", `User ${targetId} transitioned to ${data.status}.`);
-        await fetchDashboard(false);
+        await fetchDashboard(false, true);
       } catch (err) {
         showToast((err && err.message) || "Failed to update user", "error");
       }
@@ -1989,7 +1039,10 @@
         showToast("Enter both wrong and correct words.", "error");
         return;
       }
+      const btn = document.getElementById("btn-push-patch");
+      if (btn) btn.disabled = true;
       await pushPatch(wrong, right);
+      if (btn) btn.disabled = false;
       document.getElementById("patch-wrong").value = "";
       document.getElementById("patch-right").value = "";
     }
@@ -2010,338 +1063,132 @@
         if (!data.ok) throw new Error(data.error || "Patch failed");
         showToast("Remote patch added!", "success");
         await fetchPatches();
-        renderDashboard();
       } catch (err) {
         showToast((err && err.message) || "Failed to add patch", "error");
       }
     }
 
-    // 8. ADVANCED GLOBAL SEARCH ENGINE
-    function handleGlobalSearch(rawQuery) {
-      const q = (rawQuery || "").trim().toLowerCase();
-      const panel = document.getElementById("global-search-panel");
-      const resultsEl = document.getElementById("global-search-results");
-      const countEl = document.getElementById("global-search-count");
-      if (!q) {
-        panel.classList.add("hidden");
-        return;
-      }
 
-      const matches = [];
-      (dashboardData.users || []).filter(Boolean).map(normUser).forEach((u) => {
-        if (`${u.name} ${u.user_id} ${u.email} ${u.device_id}`.toLowerCase().includes(q)) {
-          matches.push({
-            type: "User",
-            title: `${u.name} (${u.user_id})`,
-            sub: `${u.email || "No email"} • Trust ${u.twin.trust}`,
-            action: () => openUserDetail(u.user_id)
-          });
-        }
-      });
+    let activeJsonPayload = "";
+    let activeJsonFilename = "vision_adx_qa_reports.json";
 
-      (dashboardData.files || []).filter(Boolean).map(normFile).forEach((f) => {
-        if (`${f.original_name} ${f.user_name} ${f.user_id}`.toLowerCase().includes(q)) {
-          matches.push({
-            type: "File",
-            title: f.original_name,
-            sub: `${f.user_name || f.user_id} • ${f.completion_pct}% QA`,
-            action: () => switchSection("overview")
-          });
-        }
-      });
-
-      (dashboardData.wrong_words || []).filter(Boolean).map(normReport).forEach((r) => {
-        if (`${r.wrong_word} ${r.right_word} ${r.user_id}`.toLowerCase().includes(q)) {
-          matches.push({
-            type: "Report",
-            title: `${r.wrong_word} → ${r.right_word || "?"}`,
-            sub: `Reported by ${r.user_id}`,
-            action: () => switchSection("reports")
-          });
-        }
-      });
-
-      activePatches.forEach((p) => {
-        if (`${p.wrong} ${p.right}`.toLowerCase().includes(q)) {
-          matches.push({
-            type: "Patch",
-            title: `${p.wrong} → ${p.right}`,
-            sub: "Active Remote Lexicon Rule",
-            action: () => switchSection("patches")
-          });
-        }
-      });
-
-      timelineEvents.forEach((ev) => {
-        if (`${ev.type} ${ev.actor} ${ev.detail}`.toLowerCase().includes(q)) {
-          matches.push({
-            type: "Timeline",
-            title: `${ev.type}: ${ev.actor}`,
-            sub: ev.detail,
-            action: () => switchSection("timeline")
-          });
-        }
-      });
-
-      panel.classList.remove("hidden");
-      countEl.textContent = matches.length;
-      if (!matches.length) {
-        resultsEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-3 text-center">No matching intelligence nodes across Users, Files, Reports, Patches, or Timeline.</div>`;
-        return;
-      }
-
-      window.__globalSearchActions = matches.slice(0, 12).map((m) => m.action);
-      resultsEl.innerHTML = matches.slice(0, 12).map((m, idx) => `
-        <button type="button" onclick="window.__globalSearchActions[${idx}]()" class="glass-soft rounded-xl p-3 text-left space-y-1 hover:border-cyan-400/40 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">${escapeHtml(m.type)}</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400"></i>
-          </div>
-          <div class="text-xs font-bold text-white truncate font-devanagari">${escapeHtml(m.title)}</div>
-          <div class="text-[11px] text-slate-400 truncate font-devanagari">${escapeHtml(m.sub)}</div>
-        </button>
-      `).join("");
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function clearGlobalSearch() {
-      const inp = document.getElementById("global-search-input");
-      if (inp) inp.value = "";
-      document.getElementById("global-search-panel").classList.add("hidden");
-    }
-
-    // 6. COMMAND PALETTE (CTRL + K)
-    function openCommandPalette() {
-      const modal = document.getElementById("command-palette-modal");
-      const inp = document.getElementById("cmd-palette-input");
-      modal.classList.remove("hidden");
-      inp.value = "";
-      cmdSelectedIndex = 0;
-      renderCommandResults();
-      setTimeout(() => inp.focus(), 30);
-    }
-
-    function closeCommandPalette() {
-      document.getElementById("command-palette-modal").classList.add("hidden");
-    }
-
-    function setCmdScope(scope) {
-      cmdScope = scope;
-      cmdSelectedIndex = 0;
-      ["all", "users", "files", "reports", "patches", "timeline"].forEach((s) => {
-        const el = document.getElementById("cmd-scope-" + s);
-        if (!el) return;
-        el.className = s === scope
-          ? "cmd-scope px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold"
-          : "cmd-scope px-2.5 py-1 rounded-lg text-slate-400 hover:text-white";
-      });
-      renderCommandResults();
-    }
-
-    function getCommandItems() {
-      const q = (document.getElementById("cmd-palette-input")?.value || "").trim().toLowerCase();
-      const items = [];
-
-      if (cmdScope === "all" && !q) {
-        items.push(
-          { cat: "Action", label: "Sync Live Dashboard Telemetry", sub: "Fetch latest worker snapshot", run: () => fetchDashboard() },
-          { cat: "Action", label: "Toggle Dark / Light Theme", sub: "Switch interface luminance", run: () => toggleTheme() },
-          { cat: "Action", label: "Replay UTC Global Timeline", sub: "Animated event stream playback", run: () => { switchSection("timeline"); toggleTimelineReplay(); } },
-          { cat: "Action", label: "Open Security Command Center", sub: "Inspect device fingerprints & blocked nodes", run: () => switchSection("security") }
-        );
-      }
-
-      if (cmdScope === "all" || cmdScope === "users") {
-        (dashboardData.users || []).filter(Boolean).map(normUser).forEach((u) => {
-          if (!q || `${u.name} ${u.user_id} ${u.email}`.toLowerCase().includes(q)) {
-            items.push({
-              cat: "User",
-              label: `${u.name} (${u.user_id})`,
-              sub: `${u.status} • Trust ${u.twin.trust} • ${u.files_converted} files`,
-              run: () => openUserDetail(u.user_id)
-            });
-          }
-        });
-      }
-
-      if (cmdScope === "all" || cmdScope === "files") {
-        (dashboardData.files || []).filter(Boolean).map(normFile).forEach((f) => {
-          if (!q || `${f.original_name} ${f.user_name}`.toLowerCase().includes(q)) {
-            items.push({
-              cat: "File",
-              label: f.original_name,
-              sub: `${f.user_name || f.user_id} • ${f.completion_pct}% Clean`,
-              run: () => switchSection("overview")
-            });
-          }
-        });
-      }
-
-      if (cmdScope === "all" || cmdScope === "reports") {
-        (dashboardData.wrong_words || []).filter(Boolean).map(normReport).forEach((r) => {
-          if (!q || `${r.wrong_word} ${r.right_word}`.toLowerCase().includes(q)) {
-            items.push({
-              cat: "Report",
-              label: `${r.wrong_word} → ${r.right_word || "?"}`,
-              sub: `User ${r.user_id} • ${r.timestamp}`,
-              run: () => switchSection("reports")
-            });
-          }
-        });
-      }
-
-      if (cmdScope === "all" || cmdScope === "patches") {
-        activePatches.forEach((p) => {
-          if (!q || `${p.wrong} ${p.right}`.toLowerCase().includes(q)) {
-            items.push({
-              cat: "Patch",
-              label: `${p.wrong} → ${p.right}`,
-              sub: "Remote Jodakshar Patch",
-              run: () => switchSection("patches")
-            });
-          }
-        });
-      }
-
-      if (cmdScope === "all" || cmdScope === "timeline") {
-        timelineEvents.slice(0, 15).forEach((ev) => {
-          if (!q || `${ev.type} ${ev.actor} ${ev.detail}`.toLowerCase().includes(q)) {
-            items.push({
-              cat: "Timeline",
-              label: `${ev.type} • ${ev.actor}`,
-              sub: ev.detail,
-              run: () => switchSection("timeline")
-            });
-          }
-        });
-      }
-
-      return items.slice(0, 18);
-    }
-
-    function renderCommandResults() {
-      const container = document.getElementById("cmd-palette-results");
-      if (!container) return;
-      const items = getCommandItems();
-      window.__cmdItems = items;
-      if (!items.length) {
-        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No commands or records found.</div>`;
-        return;
-      }
-      if (cmdSelectedIndex >= items.length) cmdSelectedIndex = 0;
-
-      container.innerHTML = items.map((it, idx) => `
-        <button type="button" onclick="executeCommandItem(${idx})" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition ${idx === cmdSelectedIndex ? "bg-cyan-500/20 border border-cyan-400/40" : "hover:bg-white/5 border border-transparent"}">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate font-devanagari">${escapeHtml(it.label)}</div>
-            <div class="text-[11px] text-slate-400 truncate font-devanagari">${escapeHtml(it.sub)}</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-md glass-soft text-[10px] font-mono text-cyan-300 shrink-0">${escapeHtml(it.cat)}</span>
-        </button>
-      `).join("");
-    }
-
-    function executeCommandItem(idx) {
-      const item = (window.__cmdItems || [])[idx];
-      closeCommandPalette();
-      if (item && typeof item.run === "function") item.run();
-    }
-
-    function handleCommandKeydown(e) {
-      const items = window.__cmdItems || [];
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        cmdSelectedIndex = items.length ? (cmdSelectedIndex + 1) % items.length : 0;
-        renderCommandResults();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        cmdSelectedIndex = items.length ? (cmdSelectedIndex - 1 + items.length) % items.length : 0;
-        renderCommandResults();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        executeCommandItem(cmdSelectedIndex);
-      } else if (e.key === "Escape") {
-        closeCommandPalette();
-      }
-    }
-
-    // 9. AI ASSISTANT COPILOT
-    function toggleAiAssistant(forceState) {
-      const panel = document.getElementById("ai-chat-panel");
-      const isHidden = panel.classList.contains("hidden");
-      const show = typeof forceState === "boolean" ? forceState : isHidden;
-      panel.classList.toggle("hidden", !show);
-      if (show) {
-        setTimeout(() => document.getElementById("ai-chat-input")?.focus(), 40);
-      }
-    }
-
-    function askAiPrompt(text) {
-      const inp = document.getElementById("ai-chat-input");
-      if (inp) inp.value = text;
-      sendAiChat();
-    }
-
-    function sendAiChat() {
-      const inp = document.getElementById("ai-chat-input");
-      const msgBox = document.getElementById("ai-chat-messages");
-      const q = (inp?.value || "").trim();
-      if (!q) return;
-      inp.value = "";
-
-      msgBox.innerHTML += `<div class="ml-8 rounded-2xl bg-indigo-500/25 border border-indigo-400/30 p-2.5 text-white text-right">${escapeHtml(q)}</div>`;
-
-      const users = (dashboardData.users || []).filter(Boolean).map(normUser);
+    function buildQaReportsPayload(scope = "all") {
       const files = (dashboardData.files || []).filter(Boolean).map(normFile);
-      const reports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
-      const blocked = users.filter((u) => u.status === "Blocked");
-      const avgClean = files.length ? (files.reduce((a, f) => a + f.completion_pct, 0) / files.length).toFixed(1) : "100";
+      const allReports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
+      const autoQaAlerts = allReports.filter((r) => r.is_auto_qa);
+      const userReports = allReports.filter((r) => !r.is_auto_qa);
+      const avgClean = files.length
+        ? Number((files.reduce((acc, f) => acc + f.completion_pct, 0) / files.length).toFixed(2))
+        : 100;
 
-      const lower = q.toLowerCase();
-      let reply = "";
-      if (lower.includes("security") || lower.includes("threat") || lower.includes("block")) {
-        reply = `Security Telemetry: ${blocked.length} blocked user(s) out of ${users.length} total nodes. Failed login counter stands at ${failedLoginAttempts}. Device fingerprinting is active across all sessions.`;
-      } else if (lower.includes("top") || lower.includes("user")) {
-        const top = users.slice().sort((a, b) => b.files_converted - a.files_converted)[0];
-        reply = top
-          ? `Top active converter is ${top.name} (${top.user_id}) with ${top.files_converted} converted files and a Digital Twin Trust Score of ${top.twin.trust}/100.`
-          : "No user conversion metrics available yet.";
+      const base = {
+        generated_at_ist: document.getElementById("live-ist-clock")?.textContent || new Date().toISOString(),
+        server_sync_ist: dashboardData.server_time_ist || "-",
+        summary: {
+          total_qa_files: files.length,
+          files_with_issues: files.filter((f) => f.remaining_pct > 0 || f.qa_issues > 0).length,
+          avg_clean_pct: avgClean,
+          auto_qa_alerts_count: autoQaAlerts.length,
+          user_reports_count: userReports.length,
+          active_patches_count: activePatches.length
+        }
+      };
+
+      if (scope === "qa") {
+        base.qa_files = files;
+        base.qa_issue_files = files.filter((f) => f.remaining_pct > 0 || f.qa_issues > 0);
+      } else if (scope === "reports") {
+        base.auto_qa_alerts = autoQaAlerts;
+        base.user_reports = userReports;
+        base.active_patches = activePatches;
       } else {
-        reply = `Autonomous Summary: ${users.length} registered users (${users.length - blocked.length} active), ${files.length} tracked conversions at ${avgClean}% average QA cleanliness, ${activePatches.length} active lexicon patches, and ${reports.length} wrong-word reports.`;
+        base.qa_files = files;
+        base.auto_qa_alerts = autoQaAlerts;
+        base.user_reports = userReports;
+        base.active_patches = activePatches;
       }
-
-      msgBox.innerHTML += `<div class="mr-6 glass-soft rounded-2xl p-3 text-slate-200 leading-relaxed">${escapeHtml(reply)}</div>`;
-      msgBox.scrollTop = msgBox.scrollHeight;
+      return base;
     }
 
-    // Global Keyboard Shortcuts (Ctrl+K / Cmd+K, Escape)
-    window.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if (!document.getElementById("dashboard-shell").classList.contains("hidden")) {
-          openCommandPalette();
-        }
-      } else if (e.key === "Escape") {
-        closeCommandPalette();
-        closeUserDetail();
-        toggleNotificationDrawer(false);
+    function openJsonModal(scope = "all") {
+      const data = buildQaReportsPayload(scope);
+      activeJsonPayload = JSON.stringify(data, null, 2);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      activeJsonFilename = `vision_adx_${scope}_${dateStr}.json`;
+      const titleMap = {
+        qa: "File QA Samples & Progress (JSON)",
+        reports: "User Reports & Auto-QA Alerts (JSON)",
+        all: "Complete QA + Reports Snapshot (JSON)"
+      };
+      document.getElementById("json-modal-title").textContent = titleMap[scope] || titleMap.all;
+      document.getElementById("json-modal-body").textContent = activeJsonPayload;
+      document.getElementById("json-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function closeJsonModal() {
+      document.getElementById("json-modal").classList.add("hidden");
+    }
+
+    async function copyCurrentJson() {
+      if (!activeJsonPayload) return;
+      try {
+        await navigator.clipboard.writeText(activeJsonPayload);
+        showToast("JSON copied to clipboard!", "success");
+      } catch {
+        showToast("Unable to copy automatically", "error");
       }
-    });
+    }
+
+    function downloadCurrentJson() {
+      if (!activeJsonPayload) return;
+      const blob = new Blob([activeJsonPayload], { type: "application/json;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = activeJsonFilename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`Downloaded ${activeJsonFilename}`, "success");
+    }
+
+    function downloadQaReportsJson(scope = "all") {
+      const data = buildQaReportsPayload(scope);
+      const jsonStr = JSON.stringify(data, null, 2);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const filename = `vision_adx_${scope}_${dateStr}.json`;
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`Downloaded ${filename}`, "success");
+    }
+
+    function exportUsersCsv() {
+      const users = (dashboardData.users || []).filter(Boolean).map(normUser);
+      if (!users.length) {
+        showToast("No users to export", "error");
+        return;
+      }
+      const headers = ["User ID", "Name", "Email/Mobile", "Status", "Files Converted", "Online Sessions", "First Seen IST", "Last Seen IST", "Device ID"];
+      const rows = users.map((u) => [
+        u.user_id, u.name, u.mobile, u.status, u.files_converted, u.online_count, u.first_seen, u.last_seen, u.device_id
+      ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `vision_adx_users_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Users CSV exported!", "success");
+    }
 
     function init() {
-      try {
-        const savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-          const icon = document.getElementById("theme-icon");
-          if (icon) icon.setAttribute("data-lucide", savedTheme === "dark" ? "sun" : "moon");
-        }
-      } catch {}
-
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
       updateISTClock();
       setInterval(updateISTClock, 1000);
-
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -2352,6 +1199,7 @@
       } catch {}
     }
 
+    window.addEventListener("load", refreshIcons);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   </script>
