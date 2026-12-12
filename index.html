@@ -143,34 +143,34 @@
   </div>
 
 
-  <!-- JSON VIEWER MODAL -->
-  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeJsonModal()">
+  <!-- REMAINING ITEMS PLAIN TEXT MODAL -->
+  <div id="txt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeRemainingTxtModal()">
     <div class="surface-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[88vh] flex flex-col">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
-            <i data-lucide="braces" class="w-4 h-4"></i>
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 id="json-modal-title" class="text-sm font-bold text-white">QA &amp; Reports JSON</h3>
-            <p class="text-[11px] text-slate-400">Formatted snapshot ready to copy or download</p>
+            <h3 id="txt-modal-title" class="text-sm font-bold text-white">Remaining Items (All Users)</h3>
+            <p id="txt-modal-sub" class="text-[11px] text-slate-400">Unique remaining items only (plain text)</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="copyCurrentJson()" class="px-3 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5">
+          <button type="button" onclick="copyRemainingTxt()" class="px-3 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>Copy</span>
           </button>
-          <button type="button" onclick="downloadCurrentJson()" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold text-white inline-flex items-center gap-1.5">
+          <button type="button" onclick="downloadRemainingTxt()" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold text-white inline-flex items-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Download .json</span>
+            <span>Download .txt</span>
           </button>
-          <button type="button" onclick="closeJsonModal()" class="p-2 rounded-xl surface-soft text-slate-300 hover:text-white">
+          <button type="button" onclick="closeRemainingTxtModal()" class="p-2 rounded-xl surface-soft text-slate-300 hover:text-white">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
-      <pre id="json-modal-body" class="flex-1 overflow-auto rounded-2xl bg-slate-950/80 border border-white/10 p-4 text-[11px] leading-relaxed text-emerald-300 font-mono whitespace-pre-wrap break-words"></pre>
+      <pre id="txt-modal-body" class="flex-1 overflow-auto rounded-2xl bg-slate-950/80 border border-white/10 p-4 text-xs leading-relaxed text-slate-100 font-mono whitespace-pre-wrap break-words"></pre>
     </div>
   </div>
 
@@ -259,9 +259,9 @@
             <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-300"></i>
             <span>Export Users CSV</span>
           </button>
-          <button type="button" onclick="downloadQaReportsJson('all')" class="w-full py-2.5 rounded-xl surface-soft hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
-            <i data-lucide="file-json" class="w-3.5 h-3.5 text-emerald-300"></i>
-            <span>Export QA + Reports JSON</span>
+          <button type="button" onclick="openRemainingTxtModal()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>Remaining Items (.txt)</span>
           </button>
           <button type="button" onclick="lockSession()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-rose-500/15 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i data-lucide="lock" class="w-3.5 h-3.5"></i>
@@ -358,13 +358,13 @@
               <button type="button" onclick="setQaFilter('clean')" id="qa-filter-clean" class="px-2.5 py-1 rounded-lg text-slate-300">100% Clean</button>
             </div>
             <span id="qa-avg-badge" class="text-xs px-2.5 py-1 rounded-full surface-soft text-emerald-300 font-semibold">Avg: 100% Clean</span>
-            <button type="button" onclick="openJsonModal('qa')" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-cyan-300 text-xs font-semibold inline-flex items-center gap-1">
-              <i data-lucide="braces" class="w-3.5 h-3.5"></i>
-              <span>JSON</span>
+            <button type="button" onclick="openRemainingTxtModal()" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-amber-300 text-xs font-semibold inline-flex items-center gap-1">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Remaining</span>
             </button>
-            <button type="button" onclick="downloadQaReportsJson('qa')" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
+            <button type="button" onclick="downloadRemainingTxtDirect()" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>.json</span>
+              <span>.txt</span>
             </button>
           </div>
         </div>
@@ -436,13 +436,13 @@
               <button type="button" onclick="setReportFilter('auto')" id="rep-filter-auto" class="px-2.5 py-1 rounded-lg text-slate-300">Auto-QA</button>
               <button type="button" onclick="setReportFilter('user')" id="rep-filter-user" class="px-2.5 py-1 rounded-lg text-slate-300">User Reports</button>
             </div>
-            <button type="button" onclick="openJsonModal('reports')" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-cyan-300 text-xs font-semibold inline-flex items-center gap-1">
-              <i data-lucide="braces" class="w-3.5 h-3.5"></i>
-              <span>JSON</span>
+            <button type="button" onclick="openRemainingTxtModal()" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-amber-300 text-xs font-semibold inline-flex items-center gap-1">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Remaining</span>
             </button>
-            <button type="button" onclick="downloadQaReportsJson('reports')" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
+            <button type="button" onclick="downloadRemainingTxtDirect()" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>.json</span>
+              <span>.txt</span>
             </button>
           </div>
         </div>
@@ -452,7 +452,7 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzCdvQqv5G-ZM_MZMhf0h7KA-f3XU-OcMlZ1jMe0aHCGui__TQu7JePy1rJg4XMvv2X/exec";
+    const API_URL = "https://visionadx.rohanborsa6600.workers.dev/";
     const STORAGE_KEY = "adx_admin_secret_v1";
 
     let adminKey = "";
@@ -1069,100 +1069,82 @@
     }
 
 
-    let activeJsonPayload = "";
-    let activeJsonFilename = "vision_adx_qa_reports.json";
+    let activeRemainingTxt = "";
+    let activeRemainingCount = 0;
 
-    function buildQaReportsPayload(scope = "all") {
-      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
-      const allReports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
-      const autoQaAlerts = allReports.filter((r) => r.is_auto_qa);
-      const userReports = allReports.filter((r) => !r.is_auto_qa);
-      const avgClean = files.length
-        ? Number((files.reduce((acc, f) => acc + f.completion_pct, 0) / files.length).toFixed(2))
-        : 100;
-
-      const base = {
-        generated_at_ist: document.getElementById("live-ist-clock")?.textContent || new Date().toISOString(),
-        server_sync_ist: dashboardData.server_time_ist || "-",
-        summary: {
-          total_qa_files: files.length,
-          files_with_issues: files.filter((f) => f.remaining_pct > 0 || f.qa_issues > 0).length,
-          avg_clean_pct: avgClean,
-          auto_qa_alerts_count: autoQaAlerts.length,
-          user_reports_count: userReports.length,
-          active_patches_count: activePatches.length
-        }
+    function buildRemainingItemsPlainText() {
+      const seen = new Set();
+      const lines = [];
+      const addItem = (raw) => {
+        const s = String(raw || "").trim();
+        if (!s || seen.has(s)) return;
+        seen.add(s);
+        lines.push(s);
       };
 
-      if (scope === "qa") {
-        base.qa_files = files;
-        base.qa_issue_files = files.filter((f) => f.remaining_pct > 0 || f.qa_issues > 0);
-      } else if (scope === "reports") {
-        base.auto_qa_alerts = autoQaAlerts;
-        base.user_reports = userReports;
-        base.active_patches = activePatches;
-      } else {
-        base.qa_files = files;
-        base.auto_qa_alerts = autoQaAlerts;
-        base.user_reports = userReports;
-        base.active_patches = activePatches;
+      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
+      for (const f of files) {
+        if (!f.qa_samples) continue;
+        const parts = String(f.qa_samples).split(/\s*\|\s*/);
+        for (const p of parts) {
+          addItem(p);
+        }
       }
-      return base;
+
+      const reports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
+      for (const r of reports) {
+        if (r.is_auto_qa) {
+          const cleaned = String(r.wrong_word || "").replace(/^\[AUTO-QA:[^\]]*\]\s*/i, "");
+          const parts = cleaned.split(/\s*\|\s*/);
+          for (const p of parts) addItem(p);
+        } else if (r.wrong_word) {
+          addItem(r.right_word ? `${r.wrong_word} -> ${r.right_word}` : r.wrong_word);
+        }
+      }
+
+      activeRemainingCount = lines.length;
+      return lines.join("\n");
     }
 
-    function openJsonModal(scope = "all") {
-      const data = buildQaReportsPayload(scope);
-      activeJsonPayload = JSON.stringify(data, null, 2);
-      const dateStr = new Date().toISOString().slice(0, 10);
-      activeJsonFilename = `vision_adx_${scope}_${dateStr}.json`;
-      const titleMap = {
-        qa: "File QA Samples & Progress (JSON)",
-        reports: "User Reports & Auto-QA Alerts (JSON)",
-        all: "Complete QA + Reports Snapshot (JSON)"
-      };
-      document.getElementById("json-modal-title").textContent = titleMap[scope] || titleMap.all;
-      document.getElementById("json-modal-body").textContent = activeJsonPayload;
-      document.getElementById("json-modal").classList.remove("hidden");
+    function openRemainingTxtModal() {
+      activeRemainingTxt = buildRemainingItemsPlainText();
+      document.getElementById("txt-modal-sub").textContent = `${activeRemainingCount} unique remaining items (plain text)`;
+      document.getElementById("txt-modal-body").textContent = activeRemainingTxt || "No remaining items! Everything is 100% clean.";
+      document.getElementById("txt-modal").classList.remove("hidden");
       refreshIcons();
     }
 
-    function closeJsonModal() {
-      document.getElementById("json-modal").classList.add("hidden");
+    function closeRemainingTxtModal() {
+      document.getElementById("txt-modal").classList.add("hidden");
     }
 
-    async function copyCurrentJson() {
-      if (!activeJsonPayload) return;
+    async function copyRemainingTxt() {
+      if (!activeRemainingTxt) { showToast("No remaining items to copy", "info"); return; }
       try {
-        await navigator.clipboard.writeText(activeJsonPayload);
-        showToast("JSON copied to clipboard!", "success");
+        await navigator.clipboard.writeText(activeRemainingTxt);
+        showToast("Remaining items copied!", "success");
       } catch {
         showToast("Unable to copy automatically", "error");
       }
     }
 
-    function downloadCurrentJson() {
-      if (!activeJsonPayload) return;
-      const blob = new Blob([activeJsonPayload], { type: "application/json;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = activeJsonFilename;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast(`Downloaded ${activeJsonFilename}`, "success");
-    }
-
-    function downloadQaReportsJson(scope = "all") {
-      const data = buildQaReportsPayload(scope);
-      const jsonStr = JSON.stringify(data, null, 2);
+    function downloadRemainingTxt() {
+      const txt = activeRemainingTxt || buildRemainingItemsPlainText();
+      if (!txt) { showToast("No remaining items to download", "info"); return; }
       const dateStr = new Date().toISOString().slice(0, 10);
-      const filename = `vision_adx_${scope}_${dateStr}.json`;
-      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8;" });
+      const filename = `remaining_items_${dateStr}.txt`;
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = filename;
       a.click();
       URL.revokeObjectURL(a.href);
       showToast(`Downloaded ${filename}`, "success");
+    }
+
+    function downloadRemainingTxtDirect() {
+      activeRemainingTxt = buildRemainingItemsPlainText();
+      downloadRemainingTxt();
     }
 
     function exportUsersCsv() {
