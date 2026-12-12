@@ -1,1189 +1,339 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070b14" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ADX Admin" />
-  <title>VISION ADX • Admin Command Center</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans Devanagari', system-ui, sans-serif;
-      background:
-        radial-gradient(900px circle at 8% 6%, rgba(56, 189, 248, 0.14), transparent 55%),
-        radial-gradient(800px circle at 92% 10%, rgba(99, 102, 241, 0.18), transparent 52%),
-        radial-gradient(900px circle at 70% 95%, rgba(16, 185, 129, 0.10), transparent 55%),
-        #070b14;
-      background-attachment: fixed;
-      color: #f1f5f9;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .font-devanagari {
-      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
-    }
-    .surface-card {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-    .surface-soft {
-      background: rgba(30, 41, 59, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-    }
-    .surface-soft:hover {
-      border-color: rgba(148, 163, 184, 0.24);
-    }
-    .field-input {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: #f8fafc;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .field-input:focus {
-      outline: none;
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-    }
-    .btn-accent {
-      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
-      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-    .btn-accent:hover { filter: brightness(1.08); }
-    .btn-accent:active { transform: scale(0.985); }
-    .nav-item {
-      border: 1px solid transparent;
-      color: #94a3b8;
-      transition: all 0.15s ease;
-    }
-    .nav-item:hover {
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.04);
-    }
-    .nav-item.active {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.26), rgba(14, 165, 233, 0.16));
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #ffffff;
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Vision ADX · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d1a16;--mute:#7a7266;--line:#e6dccb;--acc:#c8321e;--acc2:#8f1f10;--ok:#2d7a4f;--warn:#b7791f;--soft:#f0e8d8;--shadow:0 1px 2px rgba(60,40,10,.06),0 8px 24px rgba(60,40,10,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#141210;--card:#1d1a17;--ink:#f3ece0;--mute:#a39a8b;--line:#322d27;--acc:#ff7a45;--acc2:#ffa77f;--ok:#5ec08a;--warn:#e8b04a;--soft:#262220;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:14px/1.45 Inter,"Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 0}
+.mr{font-family:"Noto Sans Devanagari",Inter,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+.disp{font-family:"Noto Serif Devanagari",Georgia,serif;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;transition:.15s}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc2)}
+.btn.bad{color:var(--acc);border-color:var(--acc)}
+.btn.ok{color:var(--ok);border-color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+.mut{color:var(--mute)}.sm{font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:var(--soft)}
+.chip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.chip.bad{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .card{width:100%;max-width:400px;padding:30px}
+.logo{font-size:44px;line-height:1;color:var(--acc)}
+/* shell */
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand b{font-size:15px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mute)}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--acc);color:#fff}
+nav .cnt{margin-left:auto;font-size:11px;background:var(--soft);color:var(--ink);padding:1px 8px;border-radius:99px}
+nav button.on .cnt{background:rgba(255,255,255,.25);color:#fff}
+main{padding:26px clamp(14px,3vw,34px) 40px;max-width:1100px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.kpi .n{font-family:"Noto Serif Devanagari",Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.two{grid-template-columns:1.6fr 1fr}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.av{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--acc);flex:none}
+.grow{flex:1;min-width:0}
+.tr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:12px}
+.pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
+.wr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
+.arrow{color:var(--mute)}
+.pat{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:12px;margin:0 6px 8px 0;background:var(--card)}
+.pat button{border:0;background:var(--soft);width:22px;height:22px;border-radius:50%;cursor:pointer;color:var(--acc);font-weight:700}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sw input{width:44px;height:24px;accent-color:var(--acc)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+dialog{border:0;border-radius:20px;padding:0;max-width:540px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,12,4,.55);backdrop-filter:blur(3px)}
+.dl{padding:22px}
+#toasts{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:max-content;max-width:92vw}
+#toasts div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;box-shadow:var(--shadow)}
+#toasts .e{background:var(--acc);color:#fff}
+@media(max-width:860px){
+ #app{grid-template-columns:1fr}
+ aside{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);z-index:20;justify-content:space-around}
+ .brand,.side-foot{display:none}
+ nav{display:flex;width:100%;gap:2px}
+ nav button{flex-direction:column;gap:2px;padding:7px 2px;font-size:11px;text-align:center;justify-content:center}
+ nav .cnt{display:none}
+ main{padding-bottom:100px}
+ .two{grid-template-columns:1fr}
+}
+</style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white">
-  <div id="toast-container" class="pointer-events-none fixed bottom-5 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 sm:max-w-sm"></div>
+<body>
 
-  <!-- USER DETAIL MODAL -->
-  <div id="user-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeUserDetail()">
-    <div class="surface-card rounded-3xl max-w-lg w-full p-6 space-y-5 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div id="ud-avatar" class="w-14 h-14 rounded-2xl bg-indigo-500/25 text-cyan-200 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden border border-white/15"></div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 id="ud-name" class="text-base font-bold text-white truncate">User</h3>
-              <span id="ud-uid" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300"></span>
-              <span id="ud-status-badge"></span>
-            </div>
-            <p id="ud-email" class="text-xs text-slate-300 truncate mt-0.5"></p>
-          </div>
-        </div>
-        <button type="button" onclick="closeUserDetail()" class="p-2 rounded-xl surface-soft text-slate-300 hover:text-white shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5 text-xs">
-        <div class="surface-soft rounded-2xl p-3">
-          <div class="text-slate-400 text-[11px]">First Seen (IST)</div>
-          <div id="ud-first-seen" class="text-white font-semibold mt-0.5 truncate">-</div>
-        </div>
-        <div class="surface-soft rounded-2xl p-3">
-          <div class="text-slate-400 text-[11px]">Last Seen (IST)</div>
-          <div id="ud-last-seen" class="text-white font-semibold mt-0.5 truncate">-</div>
-        </div>
-        <div class="surface-soft rounded-2xl p-3">
-          <div class="text-slate-400 text-[11px]">Online Sessions</div>
-          <div id="ud-online-count" class="text-white font-semibold mt-0.5">0</div>
-        </div>
-        <div class="surface-soft rounded-2xl p-3">
-          <div class="text-slate-400 text-[11px]">Files Converted</div>
-          <div id="ud-files-count" class="text-white font-semibold mt-0.5">0</div>
-        </div>
-      </div>
-
-      <div class="surface-soft rounded-2xl p-3 space-y-1 text-xs">
-        <div class="text-slate-400 text-[11px]">Device / Browser ID</div>
-        <div id="ud-device" class="text-slate-200 font-mono text-[11px] break-all">-</div>
-      </div>
-
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Converted Files History</h4>
-          <span id="ud-files-badge" class="text-[11px] text-cyan-300 font-semibold">0 files</span>
-        </div>
-        <div id="ud-files-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-white/10">
-        <button id="ud-toggle-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border transition"></button>
-        <button type="button" onclick="closeUserDetail()" class="px-4 py-2 rounded-xl surface-soft text-xs font-semibold text-slate-200">Close</button>
-      </div>
-    </div>
+<section id="login">
+  <div class="card">
+    <div class="logo disp">अ</div>
+    <h1 class="disp" style="font-size:26px;margin:10px 0 4px">Vision ADX Admin</h1>
+    <p class="mut" style="margin-bottom:20px">Enter your admin key to open the dashboard.</p>
+    <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" />
+    <label class="sm mut" style="display:flex;gap:8px;align-items:center;margin:12px 0 16px">
+      <input id="remember" type="checkbox" style="width:auto" /> Remember on this device
+    </label>
+    <button id="go" class="btn pri" style="width:100%;padding:12px">Open dashboard</button>
   </div>
+</section>
 
-
-  <!-- REMAINING ITEMS PLAIN TEXT MODAL -->
-  <div id="txt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeRemainingTxtModal()">
-    <div class="surface-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[88vh] flex flex-col">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
-            <i data-lucide="file-text" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 id="txt-modal-title" class="text-sm font-bold text-white">Remaining Items (All Users)</h3>
-            <p id="txt-modal-sub" class="text-[11px] text-slate-400">Unique remaining items only (plain text)</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="copyRemainingTxt()" class="px-3 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy</span>
-          </button>
-          <button type="button" onclick="downloadRemainingTxt()" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-semibold text-white inline-flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Download .txt</span>
-          </button>
-          <button type="button" onclick="closeRemainingTxtModal()" class="p-2 rounded-xl surface-soft text-slate-300 hover:text-white">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-      <pre id="txt-modal-body" class="flex-1 overflow-auto rounded-2xl bg-slate-950/80 border border-white/10 p-4 text-xs leading-relaxed text-slate-100 font-mono whitespace-pre-wrap break-words"></pre>
+<div id="app" class="hide">
+  <aside>
+    <div class="brand"><span class="logo disp" style="font-size:30px">अ</span><b>Vision ADX<br><span class="mut sm" style="font-weight:500">Admin</span></b></div>
+    <nav id="nav">
+      <button data-s="overview" class="on">◔ <span>Overview</span></button>
+      <button data-s="users">☺ <span>Users</span><span class="cnt" id="c-users">0</span></button>
+      <button data-s="reports">✎ <span>Words</span><span class="cnt" id="c-reports">0</span></button>
+      <button data-s="settings">⚙ <span>Settings</span></button>
+      <button data-s="log">≡ <span>Activity</span></button>
+    </nav>
+    <div class="side-foot sm mut" style="margin-top:auto">
+      <div id="srv" style="margin-bottom:10px"></div>
+      <button class="btn" id="lock" style="width:100%">Lock</button>
     </div>
-  </div>
+  </aside>
 
-  <!-- LOGIN SCREEN -->
-  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="surface-card rounded-3xl max-w-md w-full p-7 sm:p-8 space-y-6">
-      <div class="flex flex-col items-center text-center space-y-3">
-        <div class="w-16 h-16 rounded-2xl btn-accent flex items-center justify-center">
-          <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
-        </div>
-        <div>
-          <p class="text-[11px] font-bold tracking-[0.25em] text-cyan-400 uppercase">VISION ADX</p>
-          <h1 class="text-2xl font-extrabold tracking-tight text-white mt-1">Admin Command Center</h1>
-          <p class="text-xs text-slate-400 mt-1">Real-Time QA, Users &amp; Remote Patches</p>
-        </div>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <label for="admin-key-input" class="block text-xs font-semibold text-slate-300 mb-1.5 ml-1">Admin Secret Key</label>
-          <div class="relative">
-            <input id="admin-key-input" type="password" onkeydown="if(event.key==='Enter')unlockDashboard()" placeholder="Enter Admin Key" name="adx_secret_key" autocomplete="new-password" autocorrect="off" spellcheck="false" class="field-input w-full rounded-2xl pl-4 pr-12 py-3.5 text-sm" />
-            <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-white" aria-label="Show or hide key">
-              <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none ml-1">
-          <input id="remember-key-toggle" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-400" />
-          <span>Keep signed in on this browser</span>
-        </label>
-
-        <button id="btn-unlock" type="button" onclick="unlockDashboard()" class="btn-accent w-full py-3.5 rounded-2xl text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="lock-open" class="w-4 h-4"></i>
-          <span id="btn-unlock-text">Unlock Command Center</span>
-        </button>
-      </div>
+  <main>
+    <div class="top">
+      <h2 class="disp" id="title" style="font-size:26px">Overview</h2>
+      <div style="display:flex;gap:8px"><button class="btn" id="refresh">↻ Refresh</button><button class="btn" id="lock2">Lock</button></div>
     </div>
-  </section>
 
-  <!-- DASHBOARD SHELL -->
-  <div id="dashboard-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
-    <!-- SIDEBAR -->
-    <aside class="lg:w-64 lg:shrink-0 p-3 sm:p-4 lg:border-r lg:border-white/10">
-      <div class="surface-card rounded-3xl p-4 lg:sticky lg:top-4 space-y-5">
-        <div class="flex items-center justify-between lg:justify-start gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center shrink-0">
-              <i data-lucide="shield" class="w-5 h-5 text-white"></i>
-            </div>
-            <div>
-              <p class="text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">VISION ADX</p>
-              <h2 class="text-sm font-bold text-white">Command Center</h2>
-            </div>
-          </div>
-          <button type="button" onclick="lockSession()" class="lg:hidden px-3 py-1.5 rounded-xl surface-soft text-xs font-semibold text-rose-300">
-            Lock
-          </button>
-        </div>
-
-        <nav class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-1 gap-1.5">
-          <button id="nav-overview" type="button" onclick="switchSection('overview')" class="nav-item active flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
-            <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>Overview</span>
-          </button>
-          <button id="nav-qa" type="button" onclick="switchSection('qa')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
-            <span class="flex items-center gap-2.5"><i data-lucide="activity" class="w-4 h-4 shrink-0"></i>QA Monitor</span>
-            <span id="nav-qa-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300">0</span>
-          </button>
-          <button id="nav-users" type="button" onclick="switchSection('users')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
-            <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 shrink-0"></i>Users</span>
-            <span id="nav-users-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300">0</span>
-          </button>
-          <button id="nav-patches" type="button" onclick="switchSection('patches')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
-            <span class="flex items-center gap-2.5"><i data-lucide="wand-2" class="w-4 h-4 shrink-0"></i>Patches</span>
-            <span id="nav-patches-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300">0</span>
-          </button>
-          <button id="nav-reports" type="button" onclick="switchSection('reports')" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium col-span-2 sm:col-span-1">
-            <span class="flex items-center gap-2.5"><i data-lucide="message-square-warning" class="w-4 h-4 shrink-0"></i>Reports</span>
-            <span id="nav-reports-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300">0</span>
-          </button>
-        </nav>
-
-        <div class="hidden lg:block pt-3 border-t border-white/10 space-y-2.5">
-          <button type="button" onclick="exportUsersCsv()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-300"></i>
-            <span>Export Users CSV</span>
-          </button>
-          <button type="button" onclick="openRemainingTxtModal()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
-            <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-300"></i>
-            <span>Remaining Items (.txt)</span>
-          </button>
-          <button type="button" onclick="lockSession()" class="w-full py-2.5 rounded-xl surface-soft hover:bg-rose-500/15 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-            <span>Lock Session</span>
-          </button>
-        </div>
+    <section id="s-overview">
+      <div class="grid kpis" id="kpis"></div>
+      <div class="grid two">
+        <div class="card"><h3 style="margin-bottom:4px">Files converted</h3><div class="mut sm" style="margin-bottom:10px">Last 14 days</div><div id="chart"></div></div>
+        <div class="card"><h3 style="margin-bottom:8px">Top users</h3><div id="top"></div></div>
       </div>
-    </aside>
+      <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Recent files</h3><div id="recent"></div></div>
+    </section>
 
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 p-3 sm:p-6 max-w-6xl w-full mx-auto space-y-5">
-      <!-- TOP COMMAND BAR -->
-      <div class="surface-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            IST: <span id="live-ist-clock">--</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-soft text-slate-300 text-xs">
-            Last Sync: <span id="server-ist-time" class="text-cyan-300 font-semibold">-</span>
-          </span>
-        </div>
+    <section id="s-users" class="hide">
+      <div class="tools"><input id="q" placeholder="Search name, email, ID, device…" />
+        <select id="sort"><option value="seen">Last seen</option><option value="files">Most files</option><option value="name">Name</option></select></div>
+      <div class="pills" id="filters" style="margin-bottom:12px"><button data-f="all" class="on">All</button><button data-f="Active">Active</button><button data-f="Blocked">Blocked</button></div>
+      <div class="card" id="users"></div>
+    </section>
 
-        <div class="flex items-center gap-2">
-          <button id="btn-auto-refresh" type="button" onclick="toggleAutoRefresh()" class="px-3 py-2 rounded-xl surface-soft text-xs font-semibold text-slate-300 inline-flex items-center gap-1.5 transition">
-            <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-300"></i>
-            <span id="auto-refresh-label">Auto: Off</span>
-          </button>
-          <button id="btn-refresh" type="button" onclick="fetchDashboard(false)" class="px-4 py-2 rounded-xl btn-accent text-white text-xs font-semibold inline-flex items-center gap-2 transition">
-            <i id="refresh-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>Refresh</span>
-          </button>
-        </div>
+    <section id="s-reports" class="hide">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:2px">Reported words</h3><div class="mut sm" id="rnote" style="margin-bottom:6px"></div><div id="reports"></div></div>
+      <div class="card"><h3 style="margin-bottom:4px">Live patch list <span class="chip" id="pcount">0</span></h3>
+        <div class="mut sm" style="margin-bottom:12px">Applied by every app after conversion.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px" class="mr">
+          <input id="pw" placeholder="Wrong word" /><input id="pr" placeholder="Correct word" /><button class="btn pri" id="padd">Add</button></div>
+        <div id="patches" class="mr"></div></div>
+    </section>
+
+    <section id="s-settings" class="hide">
+      <div class="card" style="max-width:640px">
+        <div class="sw"><div><b>Maintenance mode</b><div class="mut sm">Shows a pause message in the app.</div></div><input type="checkbox" id="cfg-m" /></div>
+        <div class="sw"><div><b>Force DTP cleaner</b><div class="mut sm">Typing-habit cleanup stays switched on.</div></div><input type="checkbox" id="cfg-d" /></div>
+        <div class="sw"><div><b>Single-device lock</b><div class="mut sm">One account works on one phone only.</div></div><input type="checkbox" id="cfg-s" /></div>
+        <div style="padding:14px 0 4px"><label class="sm mut">Minimum app version</label><input id="cfg-v" style="margin-top:6px" /></div>
+        <div style="padding:10px 0 16px"><label class="sm mut">Broadcast message (shown to users)</label><textarea id="cfg-b" rows="3" class="mr" style="margin-top:6px"></textarea></div>
+        <button class="btn pri" id="cfg-save">Save settings</button>
       </div>
+    </section>
 
-      <!-- KPI GRID -->
-      <section id="section-kpi" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
-              <i data-lucide="users" class="w-4 h-4"></i>
-            </div>
-            <span class="text-[11px] text-slate-400 font-medium">Registered</span>
-          </div>
-          <div id="kpi-total-users" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
-          <div class="text-xs text-slate-400 font-medium">Total Users</div>
-        </div>
+    <section id="s-log" class="hide"><div class="card" id="logs"></div></section>
+  </main>
+</div>
 
-        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
-              <i data-lucide="user-check" class="w-4 h-4"></i>
-            </div>
-            <span id="kpi-blocked-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-slate-300">0 blocked</span>
-          </div>
-          <div id="kpi-active-users" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
-          <div class="text-xs text-slate-400 font-medium">Active Users</div>
-        </div>
+<dialog id="dlg"><div class="dl" id="dlg-body"></div></dialog>
+<div id="toasts"></div>
 
-        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center">
-              <i data-lucide="files" class="w-4 h-4"></i>
-            </div>
-            <span id="kpi-qa-avg-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">100% Clean</span>
-          </div>
-          <div id="kpi-total-files" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
-          <div class="text-xs text-slate-400 font-medium">Files Converted</div>
-        </div>
+<script>
+const GAS = "https://script.google.com/macros/s/AKfycbzCdvQqv5G-ZM_MZMhf0h7KA-f3XU-OcMlZ1jMe0aHCGui__TQu7JePy1rJg4XMvv2X/exec";
+const SK = "adx_admin_key_v2";
+let KEY = "", D = null, filter = "all", section = "overview";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const when = (t) => String(t || "").replace("T", " ").slice(0, 16) || "–";
+const store = () => { try { return $("remember").checked ? localStorage : sessionStorage; } catch { return null; } };
 
-        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
-              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-            </div>
-            <span id="kpi-autoqa-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">0 Auto-QA</span>
-          </div>
-          <div id="kpi-wrong-words" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
-          <div class="text-xs text-slate-400 font-medium">Reports &amp; Alerts</div>
-        </div>
-      </section>
+function toast(msg, bad) {
+  const d = document.createElement("div");
+  if (bad) d.className = "e";
+  d.textContent = msg;
+  $("toasts").appendChild(d);
+  setTimeout(() => d.remove(), 3200);
+}
 
-      <!-- FILE QA PROGRESS SECTION -->
-      <section id="section-qa" class="surface-card rounded-3xl p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            <h3 class="text-base font-bold text-white">File Conversion QA Progress (<span id="qa-files-count">0</span>)</h3>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl surface-soft text-xs font-semibold">
-              <button type="button" onclick="setQaFilter('all')" id="qa-filter-all" class="px-2.5 py-1 rounded-lg bg-indigo-500 text-white">All</button>
-              <button type="button" onclick="setQaFilter('issues')" id="qa-filter-issues" class="px-2.5 py-1 rounded-lg text-slate-300">Issues Only</button>
-              <button type="button" onclick="setQaFilter('clean')" id="qa-filter-clean" class="px-2.5 py-1 rounded-lg text-slate-300">100% Clean</button>
-            </div>
-            <span id="qa-avg-badge" class="text-xs px-2.5 py-1 rounded-full surface-soft text-emerald-300 font-semibold">Avg: 100% Clean</span>
-            <button type="button" onclick="openRemainingTxtModal()" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-amber-300 text-xs font-semibold inline-flex items-center gap-1">
-              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-              <span>Remaining</span>
-            </button>
-            <button type="button" onclick="downloadRemainingTxtDirect()" class="px-2.5 py-1 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>.txt</span>
-            </button>
-          </div>
-        </div>
-        <div id="qa-files-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
-      </section>
+async function api(action, body) {
+  const r = await fetch(GAS, { method: "POST", redirect: "follow", body: JSON.stringify({ ...(body || {}), action, admin_key: KEY }) });
+  const t = await r.text();
+  let j;
+  try { j = JSON.parse(t); } catch { throw new Error("The server did not reply correctly."); }
+  if (!j.ok) throw new Error(j.error || "Request failed");
+  return j;
+}
 
-      <!-- REMOTE PATCH SECTION -->
-      <section id="section-patches" class="surface-card rounded-3xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i data-lucide="wand-2" class="w-4 h-4 text-cyan-400"></i>
-            Remote Jodakshar Patch
-          </h3>
-          <span id="patch-count-badge" class="text-xs px-2.5 py-1 rounded-full surface-soft text-cyan-300 font-semibold">0 active rules</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <input id="patch-wrong" type="text" placeholder="Wrong word (e.g. चुकलेला)" class="sm:col-span-5 field-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
-          <input id="patch-right" type="text" placeholder="Correct word (e.g. बरोबर)" class="sm:col-span-5 field-input font-devanagari rounded-2xl px-4 py-3 text-sm" />
-          <button id="btn-push-patch" type="button" onclick="addPatchFromInputs()" class="sm:col-span-2 btn-accent rounded-2xl py-3 px-4 text-sm font-semibold text-white">
-            Push Patch
-          </button>
-        </div>
-
-        <div id="active-patches-list" class="flex flex-wrap gap-2"></div>
-      </section>
-
-      <!-- USERS DIRECTORY SECTION -->
-      <section id="section-users" class="surface-card rounded-3xl p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
-            Users Directory (<span id="users-filtered-count">0</span>)
-          </h3>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl surface-soft text-xs font-semibold">
-              <button type="button" onclick="setUserFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white">All</button>
-              <button type="button" onclick="setUserFilter('active')" id="filter-active" class="px-3 py-1.5 rounded-lg text-slate-300">Active</button>
-              <button type="button" onclick="setUserFilter('blocked')" id="filter-blocked" class="px-3 py-1.5 rounded-lg text-slate-300">Blocked</button>
-            </div>
-            <select id="user-sort" onchange="renderUsers()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
-              <option value="recent">Sort: Last Seen</option>
-              <option value="files">Sort: Most Converted</option>
-              <option value="sessions">Sort: Online Sessions</option>
-              <option value="name">Sort: Name</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-          <input id="user-search" type="text" oninput="renderUsers()" placeholder="Search by name, email, user ID, or device ID..." class="field-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-sm" />
-        </div>
-
-        <div id="users-list" class="space-y-2.5"></div>
-      </section>
-
-      <!-- WRONG WORDS & AUTO-QA REPORTS SECTION -->
-      <section id="section-reports" class="surface-card rounded-3xl p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i data-lucide="message-square-warning" class="w-4 h-4 text-amber-400"></i>
-            Word Reports &amp; Auto-QA Alerts (<span id="reports-count">0</span>)
-          </h3>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl surface-soft text-xs font-semibold">
-              <button type="button" onclick="setReportFilter('all')" id="rep-filter-all" class="px-2.5 py-1 rounded-lg bg-indigo-500 text-white">All</button>
-              <button type="button" onclick="setReportFilter('auto')" id="rep-filter-auto" class="px-2.5 py-1 rounded-lg text-slate-300">Auto-QA</button>
-              <button type="button" onclick="setReportFilter('user')" id="rep-filter-user" class="px-2.5 py-1 rounded-lg text-slate-300">User Reports</button>
-            </div>
-            <button type="button" onclick="openRemainingTxtModal()" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-amber-300 text-xs font-semibold inline-flex items-center gap-1">
-              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-              <span>Remaining</span>
-            </button>
-            <button type="button" onclick="downloadRemainingTxtDirect()" class="px-2.5 py-1.5 rounded-xl surface-soft hover:bg-white/10 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>.txt</span>
-            </button>
-          </div>
-        </div>
-        <div id="reports-list" class="space-y-2.5"></div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzCdvQqv5G-ZM_MZMhf0h7KA-f3XU-OcMlZ1jMe0aHCGui__TQu7JePy1rJg4XMvv2X/exec";
-    const STORAGE_KEY = "adx_admin_secret_v1";
-
-    let adminKey = "";
-    let currentSection = "overview";
-    let userFilter = "all";
-    let qaFilter = "all";
-    let reportFilter = "all";
-    let autoRefreshTimer = null;
-    let dashboardData = { users: [], files: [], wrong_words: [], summary: {} };
-    let activePatches = [];
-
-    function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === "function") {
-        window.lucide.createIcons();
-      }
+async function load(fromLogin) {
+  const b = $("go");
+  if (fromLogin) { b.disabled = true; b.textContent = "Checking…"; }
+  try {
+    D = await api("admin_dashboard");
+    if (fromLogin) {
+      const s = store();
+      try { localStorage.removeItem(SK); sessionStorage.removeItem(SK); if (s) s.setItem(SK, KEY); } catch {}
+      $("login").classList.add("hide");
+      $("app").classList.remove("hide");
     }
-
-    function showToast(msg, type = "info") {
-      const box = document.getElementById("toast-container");
-      const el = document.createElement("div");
-      const bg = type === "error"
-        ? "bg-rose-600/95 border-rose-300/40"
-        : type === "success"
-          ? "bg-emerald-600/95 border-emerald-300/40"
-          : "bg-slate-800/95 border-white/20";
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-white text-xs font-semibold shadow-xl backdrop-blur-md ${bg}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-
-    function updateISTClock() {
-      try {
-        const now = new Date();
-        const fmt = new Intl.DateTimeFormat("en-IN", {
-          timeZone: "Asia/Kolkata",
-          day: "2-digit", month: "short", year: "numeric",
-          hour: "2-digit", minute: "2-digit", second: "2-digit",
-          hour12: true
-        }).format(now);
-        const el = document.getElementById("live-ist-clock");
-        if (el) el.textContent = fmt;
-      } catch {}
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function switchSection(sec) {
-      currentSection = sec;
-      document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-      const activeBtn = document.getElementById("nav-" + sec);
-      if (activeBtn) activeBtn.classList.add("active");
-
-      const kpi = document.getElementById("section-kpi");
-      const qa = document.getElementById("section-qa");
-      const patches = document.getElementById("section-patches");
-      const users = document.getElementById("section-users");
-      const reports = document.getElementById("section-reports");
-
-      if (sec === "overview") {
-        kpi.classList.remove("hidden");
-        qa.classList.remove("hidden");
-        patches.classList.remove("hidden");
-        users.classList.remove("hidden");
-        reports.classList.remove("hidden");
-      } else {
-        kpi.classList.add("hidden");
-        qa.classList.toggle("hidden", sec !== "qa");
-        patches.classList.toggle("hidden", sec !== "patches");
-        users.classList.toggle("hidden", sec !== "users");
-        reports.classList.toggle("hidden", sec !== "reports");
-      }
-      renderQaFiles();
-      renderUsers();
-    }
-
-    function setUserFilter(f) {
-      userFilter = f;
-      ["all", "active", "blocked"].forEach((k) => {
-        const el = document.getElementById("filter-" + k);
-        if (!el) return;
-        el.className = k === f
-          ? "px-3 py-1.5 rounded-lg bg-indigo-500 text-white"
-          : "px-3 py-1.5 rounded-lg text-slate-300";
-      });
-      renderUsers();
-    }
-
-    function setQaFilter(f) {
-      qaFilter = f;
-      ["all", "issues", "clean"].forEach((k) => {
-        const el = document.getElementById("qa-filter-" + k);
-        if (!el) return;
-        el.className = k === f
-          ? "px-2.5 py-1 rounded-lg bg-indigo-500 text-white"
-          : "px-2.5 py-1 rounded-lg text-slate-300";
-      });
-      renderQaFiles();
-    }
-
-    function setReportFilter(f) {
-      reportFilter = f;
-      ["all", "auto", "user"].forEach((k) => {
-        const el = document.getElementById("rep-filter-" + k);
-        if (!el) return;
-        el.className = k === f
-          ? "px-2.5 py-1 rounded-lg bg-indigo-500 text-white"
-          : "px-2.5 py-1 rounded-lg text-slate-300";
-      });
-      renderReports();
-    }
-
-    function toggleAutoRefresh() {
-      const label = document.getElementById("auto-refresh-label");
-      const btn = document.getElementById("btn-auto-refresh");
-      if (autoRefreshTimer) {
-        clearInterval(autoRefreshTimer);
-        autoRefreshTimer = null;
-        if (label) label.textContent = "Auto: Off";
-        if (btn) btn.classList.remove("border-cyan-400/50", "text-cyan-300");
-        showToast("Auto-refresh paused");
-      } else {
-        autoRefreshTimer = setInterval(() => {
-          if (adminKey) fetchDashboard(false, true);
-        }, 30000);
-        if (label) label.textContent = "Auto: 30s";
-        if (btn) btn.classList.add("border-cyan-400/50", "text-cyan-300");
-        showToast("Auto-refresh enabled (every 30s)", "success");
-      }
-    }
-
-    function toggleKeyVisibility() {
-      const inp = document.getElementById("admin-key-input");
-      const icon = document.getElementById("eye-icon");
-      if (!inp) return;
-      const isPass = inp.type === "password";
-      inp.type = isPass ? "text" : "password";
-      if (icon) icon.setAttribute("data-lucide", isPass ? "eye-off" : "eye");
-      refreshIcons();
-    }
-
-    async function unlockDashboard() {
-      const inp = document.getElementById("admin-key-input");
-      const key = (inp ? inp.value : "").trim();
-      if (!key) {
-        showToast("Please enter Admin Secret Key.", "error");
-        return;
-      }
-      adminKey = key;
-      await fetchDashboard(true);
-    }
-
-    function lockSession() {
-      if (autoRefreshTimer) {
-        clearInterval(autoRefreshTimer);
-        autoRefreshTimer = null;
-      }
-      try { localStorage.removeItem(STORAGE_KEY); } catch {}
-      adminKey = "";
-      document.getElementById("admin-key-input").value = "";
-      document.getElementById("dashboard-shell").classList.add("hidden");
-      document.getElementById("login-screen").classList.remove("hidden");
-      refreshIcons();
-    }
-
-    async function fetchDashboard(fromLogin = false, silent = false) {
-      const btn = document.getElementById("btn-unlock");
-      const btnTxt = document.getElementById("btn-unlock-text");
-      const refIcon = document.getElementById("refresh-icon");
-      if (fromLogin && btn) btn.disabled = true;
-      if (fromLogin && btnTxt) btnTxt.textContent = "Verifying...";
-      if (refIcon) refIcon.classList.add("animate-spin");
-
-      try {
-        const url = `${API_URL}?action=admin_dashboard&admin_key=${encodeURIComponent(adminKey)}&_t=${Date.now()}`;
-        const res = await fetch(url, { redirect: "follow" });
-        const rawText = await res.text();
-        let data;
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          throw new Error(`HTTP ${res.status}: ${rawText.slice(0, 120) || "Empty response"}`);
-        }
-        if (!data.ok) throw new Error(data.error || "Access denied");
-
-        dashboardData = data;
-        try {
-          const remember = document.getElementById("remember-key-toggle").checked;
-          if (remember) localStorage.setItem(STORAGE_KEY, adminKey);
-          else localStorage.removeItem(STORAGE_KEY);
-        } catch {}
-
-        document.getElementById("login-screen").classList.add("hidden");
-        document.getElementById("dashboard-shell").classList.remove("hidden");
-
-        renderDashboard();
-        fetchPatches();
-        if (fromLogin) showToast("Dashboard unlocked!", "success");
-        else if (!silent) showToast("Synced latest data", "success");
-      } catch (err) {
-        if (!silent) showToast((err && err.message) || "Failed to load dashboard", "error");
-      } finally {
-        if (btn) btn.disabled = false;
-        if (btnTxt) btnTxt.textContent = "Unlock Command Center";
-        if (refIcon) refIcon.classList.remove("animate-spin");
-        refreshIcons();
-      }
-    }
-
-    async function fetchPatches() {
-      try {
-        const res = await fetch(`${API_URL}?action=get_patch&_t=${Date.now()}`, { redirect: "follow" });
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.rules)) {
-          activePatches = data.rules;
-          renderPatches();
-        }
-      } catch {}
-    }
-
-    function normFile(f) {
-      const compRaw = f.completion_pct ?? f.Completion_Pct;
-      const remRaw = f.remaining_pct ?? f.Remaining_Pct;
-      const comp = compRaw !== undefined && compRaw !== "" ? Number(compRaw) : 100;
-      const rem = remRaw !== undefined && remRaw !== "" ? Number(remRaw) : Number((100 - comp).toFixed(2));
-      return {
-        file_id: f.file_id || f.File_ID || "",
-        user_id: f.user_id || f.User_ID || "",
-        user_name: f.user_name || f.User_Name || "",
-        timestamp: f.timestamp || f.Timestamp || "-",
-        direction: f.direction || f.Direction || "u2s",
-        original_name: f.original_name || f.Original_Name || "document.docx",
-        size_kb: Number(f.size_kb ?? f.Size_KB ?? 1),
-        completion_pct: comp,
-        remaining_pct: rem,
-        qa_issues: Number(f.qa_issues ?? f.QA_Issues ?? 0),
-        qa_samples: String(f.qa_samples ?? f.QA_Samples ?? "")
-      };
-    }
-
-    function normUser(u) {
-      const mobileOrEmail = u.email || u.Email || u.mobile || u.Mobile || "";
-      return {
-        user_id: String(u.user_id || u.User_ID || ""),
-        name: String(u.name || u.Name || "User"),
-        email: String(mobileOrEmail),
-        mobile: String(mobileOrEmail),
-        device_id: String(u.device_id || u.Device_ID || "-"),
-        status: String(u.status || u.Status || "Active"),
-        first_seen: String(u.first_seen || u.First_Seen || "-"),
-        last_seen: String(u.last_seen || u.Last_Online || u.Last_Seen || "-"),
-        online_count: Number(u.online_count ?? u.Online_Count ?? 0),
-        files_converted: Number(u.files_converted ?? u.Files_Count ?? u.files_count ?? 0),
-        photo_url: String(u.photo_url || u.Photo_URL || "")
-      };
-    }
-
-    function normReport(w) {
-      const wrong = String(w.wrong_word || w.Wrong_Word || "");
-      return {
-        timestamp: String(w.timestamp || w.Timestamp || "-"),
-        user_id: String(w.user_id || w.User_ID || "guest"),
-        wrong_word: wrong,
-        right_word: String(w.right_word || w.Right_Word || ""),
-        is_auto_qa: wrong.startsWith("[AUTO-QA")
-      };
-    }
-
-    function renderQaFiles() {
-      const allFiles = (dashboardData.files || []).filter(Boolean).map(normFile);
-      const countEl = document.getElementById("qa-files-count");
-      const avgEl = document.getElementById("qa-avg-badge");
-      const listEl = document.getElementById("qa-files-list");
-      const navBadge = document.getElementById("nav-qa-badge");
-      if (!listEl) return;
-
-      const filtered = allFiles.filter((f) => {
-        if (qaFilter === "issues") return f.remaining_pct > 0 || f.qa_issues > 0;
-        if (qaFilter === "clean") return f.remaining_pct <= 0 && f.qa_issues === 0;
-        return true;
-      });
-
-      if (countEl) countEl.textContent = filtered.length;
-      if (navBadge) navBadge.textContent = allFiles.length;
-
-      if (!allFiles.length) {
-        if (avgEl) avgEl.textContent = "Avg: --";
-        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No converted files recorded yet.</div>`;
-        return;
-      }
-
-      const avg = (allFiles.reduce((acc, f) => acc + f.completion_pct, 0) / allFiles.length).toFixed(1);
-      if (avgEl) avgEl.textContent = `Avg: ${avg}% Clean`;
-      const kpiAvg = document.getElementById("kpi-qa-avg-pill");
-      if (kpiAvg) kpiAvg.textContent = `${avg}% Clean`;
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No files match this QA filter.</div>`;
-        return;
-      }
-
-      const maxShow = currentSection === "overview" ? 6 : 60;
-      listEl.innerHTML = filtered.slice(0, maxShow).map((f) => {
-        const isClean = f.remaining_pct <= 0 && f.qa_issues === 0;
-        const barColor = isClean ? "bg-emerald-400" : "bg-amber-400";
-        const badgeCls = isClean
-          ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/25"
-          : "bg-amber-500/15 text-amber-300 border-amber-400/25";
-        return `
-          <div class="surface-soft rounded-2xl p-3 space-y-2 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
-                <div class="text-[11px] text-slate-400">${escapeHtml(f.user_name || f.user_id)} • ${escapeHtml(f.timestamp)} • ${f.size_kb} KB</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
-                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${f.completion_pct}% Clean${f.remaining_pct > 0 ? ` • ${f.qa_issues} issues` : ""}</span>
-              </div>
-            </div>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="h-full ${barColor} rounded-full" style="width:${Math.min(100, Math.max(0, f.completion_pct))}%"></div>
-            </div>
-            ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari break-words">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderDashboard() {
-      const s = dashboardData.summary || {};
-      const users = (dashboardData.users || []).filter(Boolean).map(normUser);
-      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
-      const reports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
-      const blockedCount = users.filter((u) => u.status === "Blocked").length;
-      const autoQaCount = reports.filter((r) => r.is_auto_qa).length;
-      const totalFiles = s.total_files_converted ?? (files.length || users.reduce((acc, u) => acc + u.files_converted, 0));
-
-      document.getElementById("server-ist-time").textContent = dashboardData.server_time_ist || document.getElementById("live-ist-clock").textContent || "-";
-      document.getElementById("kpi-total-users").textContent = s.total_users ?? users.length;
-      document.getElementById("kpi-active-users").textContent = s.active_users ?? (users.length - blockedCount);
-      document.getElementById("kpi-blocked-pill").textContent = `${blockedCount} blocked`;
-      document.getElementById("kpi-total-files").textContent = totalFiles;
-      document.getElementById("kpi-wrong-words").textContent = reports.length;
-      document.getElementById("kpi-autoqa-pill").textContent = `${autoQaCount} Auto-QA`;
-      document.getElementById("reports-count").textContent = reports.length;
-
-      const uBadge = document.getElementById("nav-users-badge");
-      const rBadge = document.getElementById("nav-reports-badge");
-      if (uBadge) uBadge.textContent = users.length;
-      if (rBadge) rBadge.textContent = reports.length;
-
-      renderQaFiles();
-      renderUsers();
-      renderReports();
-    }
-
-    function renderUsers() {
-      const q = (document.getElementById("user-search").value || "").trim().toLowerCase();
-      const sortMode = document.getElementById("user-sort").value;
-      let list = (dashboardData.users || []).filter(Boolean).map(normUser).filter((u) => {
-        if (userFilter === "active" && u.status === "Blocked") return false;
-        if (userFilter === "blocked" && u.status !== "Blocked") return false;
-        if (!q) return true;
-        return (
-          u.name.toLowerCase().includes(q) ||
-          u.mobile.toLowerCase().includes(q) ||
-          u.user_id.toLowerCase().includes(q) ||
-          u.device_id.toLowerCase().includes(q)
-        );
-      });
-
-      list = list.slice().sort((a, b) => {
-        if (sortMode === "files") return b.files_converted - a.files_converted;
-        if (sortMode === "sessions") return b.online_count - a.online_count;
-        if (sortMode === "name") return a.name.localeCompare(b.name);
-        return b.last_seen.localeCompare(a.last_seen);
-      });
-
-      document.getElementById("users-filtered-count").textContent = list.length;
-      const container = document.getElementById("users-list");
-      if (!list.length) {
-        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No matching users found.</div>`;
-        return;
-      }
-
-      const maxShow = currentSection === "overview" && !q ? 10 : list.length;
-      container.innerHTML = list.slice(0, maxShow).map((u) => {
-        const isBlocked = u.status === "Blocked";
-        const name = escapeHtml(u.name || "User");
-        const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
-        const statusBadge = isBlocked
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Blocked</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>`;
-
-        const avatarHtml = u.photo_url
-          ? `<img src="${escapeHtml(u.photo_url)}" alt="${name}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" /><span style="display:none" class="w-full h-full items-center justify-center">${initial}</span>`
-          : `<span>${initial}</span>`;
-        return `
-          <div onclick="openUserDetail('${escapeHtml(u.user_id)}')" class="surface-soft rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.06] transition">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-2xl ${isBlocked ? "bg-rose-500/25 text-rose-200" : "bg-indigo-500/25 text-cyan-200"} flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-white/15">
-                ${avatarHtml}
-              </div>
-              <div class="min-w-0 space-y-0.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-sm text-white truncate">${name}</span>
-                  <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300">${escapeHtml(u.user_id)}</span>
-                  ${statusBadge}
-                </div>
-                <div class="text-xs text-slate-300 truncate">${escapeHtml(u.mobile || "No email/mobile")}</div>
-                <div class="text-[11px] text-slate-400 truncate">Last IST: ${escapeHtml(u.last_seen || "-")} • Sessions: ${u.online_count}</div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
-              <span class="px-3 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/25 text-xs font-bold text-white">
-                ${u.files_converted} files
-              </span>
-              <button type="button" onclick="event.stopPropagation(); toggleUser('${escapeHtml(u.user_id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}">
-                ${isBlocked ? "Unblock" : "Block"}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderPatches() {
-      document.getElementById("patch-count-badge").textContent = `${activePatches.length} active rules`;
-      const navBadge = document.getElementById("nav-patches-badge");
-      if (navBadge) navBadge.textContent = activePatches.length;
-
-      const el = document.getElementById("active-patches-list");
-      if (!activePatches.length) {
-        el.innerHTML = `<span class="text-xs text-slate-400">No remote patches added yet.</span>`;
-        return;
-      }
-      el.innerHTML = activePatches.map((p) => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-soft text-xs font-devanagari">
-          <span class="text-rose-300 font-semibold">${escapeHtml(p.wrong)}</span>
-          <span class="text-slate-400">→</span>
-          <span class="text-emerald-300 font-semibold">${escapeHtml(p.right)}</span>
-        </span>
-      `).join("");
-    }
-
-    function renderReports() {
-      const allReports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport).slice().reverse();
-      const list = allReports.filter((w) => {
-        if (reportFilter === "auto") return w.is_auto_qa;
-        if (reportFilter === "user") return !w.is_auto_qa;
-        return true;
-      });
-      const el = document.getElementById("reports-list");
-      if (!list.length) {
-        el.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No reports in this category yet.</div>`;
-        return;
-      }
-      el.innerHTML = list.map((w) => {
-        const typeBadge = w.is_auto_qa
-          ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold">AUTO-QA</span>`
-          : `<span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">USER REPORT</span>`;
-        return `
-          <div class="surface-soft rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="space-y-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2 text-sm font-devanagari">
-                ${typeBadge}
-                <span class="font-bold text-rose-300 break-words">${escapeHtml(w.wrong_word)}</span>
-                <span class="text-slate-400">→</span>
-                <span class="font-bold text-emerald-300 break-words">${escapeHtml(w.right_word || "(not given)")}</span>
-              </div>
-              <div class="text-[11px] text-slate-400">User: ${escapeHtml(w.user_id)} • IST: ${escapeHtml(w.timestamp)}</div>
-            </div>
-            ${!w.is_auto_qa && w.right_word ? `
-              <button type="button" onclick="pushPatch('${escapeHtml(w.wrong_word)}', '${escapeHtml(w.right_word)}')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/30 shrink-0 self-start sm:self-center">
-                Push as Patch
-              </button>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openUserDetail(uid) {
-      const u = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => x.user_id === String(uid));
-      if (!u) return;
-      const isBlocked = u.status === "Blocked";
-      const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase() || "U");
-      const avEl = document.getElementById("ud-avatar");
-      if (u.photo_url) {
-        avEl.innerHTML = `<img src="${escapeHtml(u.photo_url)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" /><span style="display:none" class="w-full h-full items-center justify-center">${initial}</span>`;
-      } else {
-        avEl.innerHTML = `<span>${initial}</span>`;
-      }
-      document.getElementById("ud-name").textContent = u.name || "User";
-      document.getElementById("ud-uid").textContent = u.user_id || "";
-      document.getElementById("ud-email").textContent = u.email || u.mobile || "No email/mobile";
-      document.getElementById("ud-status-badge").innerHTML = isBlocked
-        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Blocked</span>`
-        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>`;
-      document.getElementById("ud-first-seen").textContent = u.first_seen || "-";
-      document.getElementById("ud-last-seen").textContent = u.last_seen || "-";
-      document.getElementById("ud-online-count").textContent = u.online_count;
-      document.getElementById("ud-files-count").textContent = u.files_converted;
-      document.getElementById("ud-device").textContent = u.device_id || "-";
-
-      const uFiles = (dashboardData.files || []).filter(Boolean).map(normFile).filter((f) => String(f.user_id) === String(uid));
-      document.getElementById("ud-files-badge").textContent = `${uFiles.length} recent`;
-      const flEl = document.getElementById("ud-files-list");
-      if (!uFiles.length) {
-        flEl.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center surface-soft rounded-xl">No converted files recorded yet.</div>`;
-      } else {
-        flEl.innerHTML = uFiles.map((f) => {
-          const isClean = f.remaining_pct <= 0 && f.qa_issues === 0;
-          const qaBadge = isClean
-            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${f.completion_pct}% Clean</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">${f.completion_pct}% Done • ${f.qa_issues} issues</span>`;
-          return `
-            <div class="surface-soft rounded-xl p-2.5 space-y-1.5 text-xs">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-white font-semibold truncate">${escapeHtml(f.original_name)}</div>
-                  <div class="text-[11px] text-slate-400">${escapeHtml(f.timestamp)} • ${f.size_kb} KB</div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${qaBadge}
-                  <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 text-[10px] font-bold">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
-                </div>
-              </div>
-              ${f.qa_samples ? `<div class="text-[11px] text-amber-200/90 font-devanagari break-words">Samples: ${escapeHtml(f.qa_samples)}</div>` : ""}
-            </div>
-          `;
-        }).join("");
-      }
-
-      const tBtn = document.getElementById("ud-toggle-btn");
-      tBtn.textContent = isBlocked ? "Unblock User" : "Block User";
-      tBtn.className = `px-4 py-2 rounded-xl text-xs font-bold border transition ${isBlocked ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30" : "bg-rose-500/20 border-rose-400/40 text-rose-300 hover:bg-rose-500/30"}`;
-      tBtn.onclick = async () => { await toggleUser(uid); openUserDetail(uid); };
-
-      document.getElementById("user-detail-modal").classList.remove("hidden");
-      refreshIcons();
-    }
-
-    function closeUserDetail() {
-      document.getElementById("user-detail-modal").classList.add("hidden");
-    }
-
-    async function toggleUser(targetId) {
-      try {
-        const curUser = (dashboardData.users || []).filter(Boolean).map(normUser).find((x) => x.user_id === String(targetId));
-        const nextStatus = curUser && curUser.status === "Blocked" ? "Active" : "Blocked";
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "admin_toggle_user",
-            admin_key: adminKey,
-            user_id: targetId,
-            target_user_id: targetId,
-            status: nextStatus
-          })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Update failed");
-        showToast(`User ${targetId} is now ${data.status}`, "success");
-        await fetchDashboard(false, true);
-      } catch (err) {
-        showToast((err && err.message) || "Failed to update user", "error");
-      }
-    }
-
-    async function addPatchFromInputs() {
-      const wrong = document.getElementById("patch-wrong").value.trim();
-      const right = document.getElementById("patch-right").value.trim();
-      if (!wrong || !right) {
-        showToast("Enter both wrong and correct words.", "error");
-        return;
-      }
-      const btn = document.getElementById("btn-push-patch");
-      if (btn) btn.disabled = true;
-      await pushPatch(wrong, right);
-      if (btn) btn.disabled = false;
-      document.getElementById("patch-wrong").value = "";
-      document.getElementById("patch-right").value = "";
-    }
-
-    async function pushPatch(wrong, right) {
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "admin_save_patch",
-            admin_key: adminKey,
-            wrong,
-            right,
-            direction: "both"
-          })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Patch failed");
-        showToast("Remote patch added!", "success");
-        await fetchPatches();
-      } catch (err) {
-        showToast((err && err.message) || "Failed to add patch", "error");
-      }
-    }
-
-
-    let activeRemainingTxt = "";
-    let activeRemainingCount = 0;
-
-    function buildRemainingItemsPlainText() {
-      const seen = new Set();
-      const lines = [];
-      const addItem = (raw) => {
-        const s = String(raw || "").trim();
-        if (!s || seen.has(s)) return;
-        seen.add(s);
-        lines.push(s);
-      };
-
-      const files = (dashboardData.files || []).filter(Boolean).map(normFile);
-      for (const f of files) {
-        if (!f.qa_samples) continue;
-        const parts = String(f.qa_samples).split(/\s*\|\s*/);
-        for (const p of parts) {
-          addItem(p);
-        }
-      }
-
-      const reports = (dashboardData.wrong_words || []).filter(Boolean).map(normReport);
-      for (const r of reports) {
-        if (r.is_auto_qa) {
-          const cleaned = String(r.wrong_word || "").replace(/^\[AUTO-QA:[^\]]*\]\s*/i, "");
-          const parts = cleaned.split(/\s*\|\s*/);
-          for (const p of parts) addItem(p);
-        } else if (r.wrong_word) {
-          addItem(r.right_word ? `${r.wrong_word} -> ${r.right_word}` : r.wrong_word);
-        }
-      }
-
-      activeRemainingCount = lines.length;
-      return lines.join("\n");
-    }
-
-    function openRemainingTxtModal() {
-      activeRemainingTxt = buildRemainingItemsPlainText();
-      document.getElementById("txt-modal-sub").textContent = `${activeRemainingCount} unique remaining items (plain text)`;
-      document.getElementById("txt-modal-body").textContent = activeRemainingTxt || "No remaining items! Everything is 100% clean.";
-      document.getElementById("txt-modal").classList.remove("hidden");
-      refreshIcons();
-    }
-
-    function closeRemainingTxtModal() {
-      document.getElementById("txt-modal").classList.add("hidden");
-    }
-
-    async function copyRemainingTxt() {
-      if (!activeRemainingTxt) { showToast("No remaining items to copy", "info"); return; }
-      try {
-        await navigator.clipboard.writeText(activeRemainingTxt);
-        showToast("Remaining items copied!", "success");
-      } catch {
-        showToast("Unable to copy automatically", "error");
-      }
-    }
-
-    function downloadRemainingTxt() {
-      const txt = activeRemainingTxt || buildRemainingItemsPlainText();
-      if (!txt) { showToast("No remaining items to download", "info"); return; }
-      const dateStr = new Date().toISOString().slice(0, 10);
-      const filename = `remaining_items_${dateStr}.txt`;
-      const blob = new Blob([txt], { type: "text/plain;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast(`Downloaded ${filename}`, "success");
-    }
-
-    function downloadRemainingTxtDirect() {
-      activeRemainingTxt = buildRemainingItemsPlainText();
-      downloadRemainingTxt();
-    }
-
-    function exportUsersCsv() {
-      const users = (dashboardData.users || []).filter(Boolean).map(normUser);
-      if (!users.length) {
-        showToast("No users to export", "error");
-        return;
-      }
-      const headers = ["User ID", "Name", "Email/Mobile", "Status", "Files Converted", "Online Sessions", "First Seen IST", "Last Seen IST", "Device ID"];
-      const rows = users.map((u) => [
-        u.user_id, u.name, u.mobile, u.status, u.files_converted, u.online_count, u.first_seen, u.last_seen, u.device_id
-      ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
-      const csv = [headers.join(","), ...rows].join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `vision_adx_users_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast("Users CSV exported!", "success");
-    }
-
-    function init() {
-      refreshIcons();
-      updateISTClock();
-      setInterval(updateISTClock, 1000);
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          adminKey = saved;
-          document.getElementById("admin-key-input").value = saved;
-          fetchDashboard(true);
-        }
-      } catch {}
-    }
-
-    window.addEventListener("load", refreshIcons);
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-    else init();
-  </script>
+    render();
+  } catch (e) {
+    toast(e.message, true);
+    if (!fromLogin) lock();
+  } finally { b.disabled = false; b.textContent = "Open dashboard"; }
+}
+
+function lock() {
+  try { localStorage.removeItem(SK); sessionStorage.removeItem(SK); } catch {}
+  KEY = ""; D = null; $("key").value = "";
+  $("app").classList.add("hide"); $("login").classList.remove("hide");
+}
+
+function show(s) {
+  section = s;
+  document.querySelectorAll("main > section").forEach((x) => x.classList.toggle("hide", x.id !== "s-" + s));
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.s === s));
+  $("title").textContent = { overview: "Overview", users: "Users", reports: "Word reports", settings: "Settings", log: "Activity" }[s];
+  window.scrollTo(0, 0);
+}
+
+const initial = (n) => esc((String(n || "U").trim().charAt(0) || "U").toUpperCase());
+const pendingReports = () => (D.wrong_words || []).filter((w) => w.status === "Pending" && String(w.wrong_word).indexOf("[AUTO-QA") !== 0);
+
+function render() {
+  const users = D.users || [], files = D.files || [];
+  const pend = pendingReports();
+  $("srv").textContent = "Server: " + (D.server_time || "");
+  $("c-users").textContent = users.length;
+  $("c-reports").textContent = pend.length;
+
+  const blocked = users.filter((u) => u.status === "Blocked").length;
+  const avg = files.length ? Math.round(files.reduce((a, f) => a + (Number(f.completion_pct) || 0), 0) / files.length) : 100;
+  const k = [["Users", users.length, blocked + " blocked"], ["Files converted", files.length, "all time"], ["Avg. clean", avg + "%", "per file"], ["Words to review", pend.length, "waiting"]];
+  $("kpis").innerHTML = k.map((x) => `<div class="card kpi"><div class="mut sm">${x[0]}</div><div class="n">${x[1]}</div><div class="mut sm">${x[2]}</div></div>`).join("");
+
+  // 14-day chart
+  const days = [], today = new Date();
+  for (let i = 13; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
+  const per = Object.fromEntries(days.map((d) => [d, 0]));
+  files.forEach((f) => { const d = String(f.timestamp || "").slice(0, 10); if (d in per) per[d]++; });
+  const mx = Math.max(1, ...Object.values(per));
+  $("chart").innerHTML = `<svg viewBox="0 0 280 110" width="100%" role="img" aria-label="Files per day">${days.map((d, i) => {
+    const h = Math.round((per[d] / mx) * 80);
+    return `<rect x="${i * 20 + 3}" y="${90 - h}" width="14" height="${Math.max(h, 2)}" rx="4" fill="var(--acc)" opacity="${per[d] ? 1 : .25}"><title>${d}: ${per[d]}</title></rect><text x="${i * 20 + 10}" y="106" font-size="7" text-anchor="middle" fill="var(--mute)">${d.slice(8)}</text>`;
+  }).join("")}</svg>`;
+
+  const top = users.slice().sort((a, b) => b.files_converted - a.files_converted).slice(0, 5);
+  $("top").innerHTML = top.length ? top.map((u) => `<div class="row"><div class="av">${initial(u.name)}</div><div class="grow"><div class="tr"><b>${esc(u.name || "User")}</b></div><div class="sm mut tr">${esc(u.user_id)}</div></div><b>${u.files_converted}</b></div>`).join("") : '<div class="mut">No users yet.</div>';
+
+  $("recent").innerHTML = files.length ? files.slice(-8).reverse().map((f) => `<div class="row"><div class="grow"><div class="tr mr"><b>${esc(f.original_name)}</b></div><div class="sm mut">${esc(f.user_id)} · ${when(f.timestamp)} · ${f.size_kb} KB</div></div><span class="chip">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span><span class="chip ${Number(f.completion_pct) >= 99 ? "ok" : "bad"}">${Number(f.completion_pct)}%</span></div>`).join("") : '<div class="mut">No files yet.</div>';
+
+  renderUsers(); renderReports(); renderPatches();
+  const c = D.config || {};
+  $("cfg-m").checked = !!c.maintenance_mode; $("cfg-d").checked = c.force_dtp_cleaner !== false; $("cfg-s").checked = !!c.single_device_lock;
+  $("cfg-v").value = c.min_version || ""; $("cfg-b").value = c.broadcast || "";
+  $("logs").innerHTML = (D.logs || []).length ? D.logs.map((l) => `<div class="row"><div class="grow"><div class="tr"><b>${esc(l.action)}</b> · ${esc(l.name || l.user_id)}</div><div class="sm mut tr">${esc(l.details)}</div></div><span class="sm mut">${when(l.timestamp)}</span></div>`).join("") : '<div class="mut">No activity yet.</div>';
+}
+
+function renderUsers() {
+  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value;
+  let list = (D.users || []).filter((u) => (filter === "all" || u.status === filter) && (!q || [u.name, u.contact, u.user_id, u.device_id].some((v) => String(v || "").toLowerCase().includes(q))));
+  list.sort((a, b) => sort === "files" ? b.files_converted - a.files_converted : sort === "name" ? String(a.name).localeCompare(String(b.name)) : String(b.last_seen).localeCompare(String(a.last_seen)));
+  $("users").innerHTML = list.length ? list.map((u) => `<div class="row" data-act="user" data-id="${esc(u.user_id)}" style="cursor:pointer"><div class="av">${initial(u.name)}</div><div class="grow"><div class="tr"><b>${esc(u.name || "User")}</b> <span class="sm mut">${esc(u.user_id)}</span></div><div class="sm mut tr">${esc(u.contact || "–")} · ${when(u.last_seen)}</div></div><span class="chip">${u.files_converted} files</span><span class="chip ${u.status === "Blocked" ? "bad" : "ok"}">${esc(u.status)}</span></div>`).join("") : '<div class="mut" style="padding:20px;text-align:center">No users match.</div>';
+}
+
+function renderReports() {
+  const p = pendingReports();
+  const auto = (D.wrong_words || []).filter((w) => w.status === "Pending" && String(w.wrong_word).indexOf("[AUTO-QA") === 0).length;
+  $("rnote").textContent = auto ? `${auto} automatic quality notes are hidden here.` : "Approve a word to add it to the live patch list.";
+  $("reports").innerHTML = p.length ? p.map((w, i) => `<div class="row" style="flex-wrap:wrap" data-i="${i}"><div class="grow" style="min-width:200px"><div class="wr mr"><b style="color:var(--acc)">${esc(w.wrong_word)}</b><span class="arrow">→</span><input class="rw mr" value="${esc(w.right_word)}" placeholder="Correct word" style="max-width:220px" /></div><div class="sm mut">${esc(w.user_id)} · ${when(w.timestamp)}</div></div><button class="btn ok" data-act="approve" data-row="${w.row}" data-w="${i}">Approve</button><button class="btn" data-act="reject" data-row="${w.row}" data-w="${i}">Reject</button></div>`).join("") : '<div class="mut" style="padding:14px 0">Nothing waiting. 🎉</div>';
+}
+
+function renderPatches() {
+  const p = D.patches || [];
+  $("pcount").textContent = p.length + " rules";
+  $("patches").innerHTML = p.length ? p.map((r, i) => `<span class="pat"><b style="color:var(--acc)">${esc(r.wrong)}</b><span class="arrow">→</span><b style="color:var(--ok)">${esc(r.right)}</b><button title="Remove" data-act="delpatch" data-i="${i}">×</button></span>`).join("") : '<span class="mut">No patches yet.</span>';
+}
+
+function userDialog(id) {
+  const u = (D.users || []).find((x) => String(x.user_id) === String(id));
+  if (!u) return;
+  const fs = (D.files || []).filter((f) => String(f.user_id) === String(id)).reverse().slice(0, 12);
+  const bl = u.status === "Blocked";
+  $("dlg-body").innerHTML = `<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="av" style="width:54px;height:54px;font-size:22px">${initial(u.name)}</div><div class="grow"><h3 class="disp" style="font-size:20px">${esc(u.name || "User")}</h3><div class="sm mut tr">${esc(u.contact || "–")}</div></div><span class="chip ${bl ? "bad" : "ok"}">${esc(u.status)}</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">${[["User ID", u.user_id], ["Files", u.files_converted], ["First seen", when(u.first_seen)], ["Last seen", when(u.last_seen)], ["Opens", u.online_count], ["Device", u.device_id || "–"]].map((x) => `<div style="background:var(--soft);padding:10px 12px;border-radius:12px"><div class="sm mut">${x[0]}</div><div class="tr"><b>${esc(x[1])}</b></div></div>`).join("")}</div>
+  <h3 style="font-size:14px;margin-bottom:4px">Recent files</h3>${fs.length ? fs.map((f) => `<div class="row"><div class="grow tr mr">${esc(f.original_name)}<div class="sm mut">${when(f.timestamp)} · ${f.size_kb} KB</div></div><span class="chip">${Number(f.completion_pct)}%</span></div>`).join("") : '<div class="mut sm" style="padding:8px 0">No files yet.</div>'}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn ${bl ? "ok" : "bad"}" data-act="toggle" data-id="${esc(u.user_id)}" data-to="${bl ? "Active" : "Blocked"}">${bl ? "Unblock user" : "Block user"}</button><button class="btn" data-act="reset" data-id="${esc(u.user_id)}">Reset device</button><button class="btn" data-act="close" style="margin-left:auto">Close</button></div>`;
+  $("dlg").showModal();
+}
+
+async function act(btn, fn, okMsg) {
+  btn.disabled = true;
+  try { await fn(); if (okMsg) toast(okMsg); await load(false); } catch (e) { toast(e.message, true); } finally { btn.disabled = false; }
+}
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-act],[data-s],[data-f]");
+  if (!t) return;
+  if (t.dataset.s) return show(t.dataset.s);
+  if (t.dataset.f) { filter = t.dataset.f; document.querySelectorAll("#filters button").forEach((b) => b.classList.toggle("on", b === t)); return renderUsers(); }
+  const a = t.dataset.act;
+  if (a === "user") return userDialog(t.dataset.id);
+  if (a === "close") return $("dlg").close();
+  if (a === "toggle") return act(t, async () => { await api("admin_toggle_user", { user_id: t.dataset.id, status: t.dataset.to }); $("dlg").close(); }, "Updated");
+  if (a === "reset") return act(t, () => api("admin_reset_device", { user_id: t.dataset.id }), "Device lock cleared");
+  if (a === "approve" || a === "reject") {
+    const w = pendingReports()[Number(t.dataset.w)];
+    const right = t.closest(".row").querySelector(".rw").value.trim();
+    if (a === "approve" && !right) return toast("Type the correct word first.", true);
+    return act(t, () => api(a === "approve" ? "admin_approve_report" : "admin_reject_report", { row: Number(t.dataset.row), wrong_word: w.wrong_word, right_word: right }), a === "approve" ? "Added to patch list" : "Rejected");
+  }
+  if (a === "delpatch") { const r = D.patches[Number(t.dataset.i)]; return act(t, () => api("admin_delete_patch", { wrong: r.wrong }), "Removed"); }
+});
+
+$("go").onclick = () => { KEY = $("key").value.trim(); if (!KEY) return toast("Enter the admin key.", true); load(true); };
+$("key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("go").click(); });
+$("refresh").onclick = () => load(false);
+$("lock").onclick = $("lock2").onclick = lock;
+$("q").oninput = renderUsers; $("sort").onchange = renderUsers;
+$("padd").onclick = () => act($("padd"), async () => { await api("admin_add_patch", { wrong: $("pw").value.trim(), right: $("pr").value.trim() }); $("pw").value = ""; $("pr").value = ""; }, "Patch added");
+$("cfg-save").onclick = () => act($("cfg-save"), () => api("admin_save_config", { maintenance_mode: $("cfg-m").checked, force_dtp_cleaner: $("cfg-d").checked, single_device_lock: $("cfg-s").checked, min_version: $("cfg-v").value.trim(), broadcast: $("cfg-b").value.trim() }), "Settings saved");
+
+(function init() {
+  try {
+    const k = localStorage.getItem(SK) || sessionStorage.getItem(SK);
+    if (k) { KEY = k; $("key").value = k; $("remember").checked = !!localStorage.getItem(SK); load(true); }
+  } catch {}
+})();
+</script>
 </body>
 </html>
