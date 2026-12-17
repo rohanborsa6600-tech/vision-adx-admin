@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Vision ADX · Admin v4.2.2</title>
+<title>Vision ADX · Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
@@ -85,26 +85,49 @@ dialog::backdrop{background:rgba(20,12,4,.55);backdrop-filter:blur(3px)}
  main{padding-bottom:100px}
  .two{grid-template-columns:1fr}
 }
+:root{color-scheme:dark;--bg:#060b19;--card:#101b33;--ink:#f2f7ff;--mute:#aebed6;--acc:#77e8ff;--acc2:#b6eaff;--soft:#9dbbff16;--line:#c0dcff26;--ok:#66f6c1;--warn:#ffd18d;--shadow:inset 0 1px #ffffff18,0 18px 55px #0003}
+body{background:radial-gradient(ellipse at 8% 14%,#12426780,transparent 52%),radial-gradient(ellipse at 88% 90%,#39277488,transparent 55%),#060b19;background-attachment:fixed}
+.disp,.kpi .n{font-family:Inter,system-ui,sans-serif;letter-spacing:-.04em}
+.card,aside,dialog{background:linear-gradient(125deg,#c5ecff10,#94a0ff04),#0c1629a8;backdrop-filter:blur(28px) saturate(150%);border-radius:22px}
+aside{border-radius:0}dialog,aside{background-color:#0b1428ed}
+.btn.pri,nav button.on{background:linear-gradient(115deg,#8df5ff,#a59bff);color:#081126;border:0;box-shadow:inset 0 1px #fff9,0 5px 22px #68caff1c}
+.btn,nav button,input,select{min-height:42px;border-radius:13px}
+.btn:hover,nav button:hover{filter:brightness(1.15)}
+nav button{margin-bottom:5px}nav button.on .cnt{color:#142346}
+main,.grid>*,.tools>*{min-width:0}main{max-width:1350px;margin:auto auto auto 0;align-self:start;margin-top:0}
+#login{overflow:hidden;position:relative;background:radial-gradient(ellipse at 40% 48%,#235da666,transparent 55%)}
+#login .card{max-width:940px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0;border-radius:34px;border-color:#c5edff40;box-shadow:inset 0 1px #ffffff35,0 50px 110px #0006}
+.orbit{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 42% 40%,#009fce55,transparent 58%),linear-gradient(145deg,#111f43,#142952 52%,#321b6b)}
+.orbit:before,.orbit:after,.orb{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:42% 58% 68% 32% / 56% 34% 66% 44%;transform:rotate(39deg);background:conic-gradient(from 50deg,#64e5ff22,#909affaa,#fff9,#8241f577,#091a6500,#54f2ff99,#64e5ff22);box-shadow:inset 5px 2px 12px #d3ffffbb,inset -12px -7px 28px #533add,0 0 65px #52b9ff55}
+.orbit:after{transform:rotate(133deg) scale(.84);mix-blend-mode:screen}
+.orb{transform:rotate(-30deg) scale(.67);background:radial-gradient(at 60% 40%,#122354cb,#10184799 55%,#7beaff)}
+.orbit b{font:700 90px system-ui;z-index:2;text-shadow:0 8px 26px #001b52}
+.access{padding:76px 48px;align-self:center}.access small{color:var(--acc);letter-spacing:.2em;font-weight:700}.access h1{font-size:34px;margin:18px 0 8px}.access input{padding:15px}.access .btn{margin-top:16px;min-height:50px}
+.kpi .n{margin:12px 0;color:var(--tone)}.kpi{--tone:#86eaff;background:linear-gradient(120deg,#101d34ab 40%,color-mix(in srgb,var(--tone) 12%,transparent))}
+.kpi:nth-child(2){--tone:#beaaff}.kpi:nth-child(3){--tone:#78f5ce}.kpi:nth-child(4){--tone:#ffca97}
+#systems,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.controls>*{width:auto;max-width:100%}.controls input{flex:1;min-width:145px}
+.row{flex-wrap:wrap}.row .grow{min-width:100px}.row .sm{overflow-wrap:anywhere}
+#chart{overflow:hidden}.chip.bad,.btn.bad{color:#ffacbf}#toasts .e{background:#832346}
+@media(max-width:860px){main{margin:0;padding-bottom:105px}nav button{min-width:0;gap:4px;font-size:10px}aside{border-radius:20px 20px 0 0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#login .card{grid-template-columns:1fr;max-width:420px}.orbit{height:175px}.orbit:before,.orbit:after,.orb{width:150px}.orbit b{font-size:50px}.access{padding:30px 24px 36px}.access h1{font-size:29px}.card{padding:14px}.kpi .n{font-size:25px}.tools{grid-template-columns:1fr}.top .btn{padding:8px}.grid{gap:10px}#s-reports input{min-width:0}}
 </style>
 </head>
 <body>
 
 <section id="login">
   <div class="card">
-    <div class="logo disp">अ</div>
-    <h1 class="disp" style="font-size:26px;margin:10px 0 4px">Vision ADX Admin</h1>
-    <p class="mut" style="margin-bottom:20px">Enter your admin key to open the dashboard.</p>
-    <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" />
-    <label class="sm mut" style="display:flex;gap:8px;align-items:center;margin:12px 0 16px">
-      <input id="remember" type="checkbox" style="width:auto" /> Remember on this device
-    </label>
-    <button id="go" class="btn pri" style="width:100%;padding:12px;justify-content:center">Open dashboard</button>
+<div class="orbit" aria-hidden="true"><i class="orb"></i><b>अ</b></div><div class="access">
+<small>VISION ADX</small><h1 class="disp">Admin console</h1>
+<p class="mut" style="margin-bottom:24px">Manage conversions, users and word corrections.</p>
+<label for="key">Admin key</label><input style="margin-top:8px" id="key" type="password" autocomplete="current-password" placeholder="Enter your key">
+    <button id="go" class="btn pri" style="width:100%;padding:12px;justify-content:center">Open dashboard →</button><p class="sm mut" style="margin-top:18px">Locks after 15 minutes of inactivity</p></div>
   </div>
 </section>
 
 <div id="app" class="hide">
   <aside>
-    <div class="brand"><span class="logo disp" style="font-size:30px">अ</span><b>Vision ADX<br><span class="mut sm" style="font-weight:500">Admin · v4.2.2</span></b></div>
+    <div class="brand"><span class="logo disp" style="font-size:30px">अ</span><b>Vision ADX<br><span class="mut sm" style="font-weight:500">Control center</span></b></div>
     <nav id="nav">
       <button data-s="overview" class="on">◔ <span>Overview</span></button>
       <button data-s="users">☺ <span>Users</span><span class="cnt" id="c-users">0</span></button>
@@ -131,12 +154,12 @@ dialog::backdrop{background:rgba(20,12,4,.55);backdrop-filter:blur(3px)}
     </div>
 
     <section id="s-overview">
-      <div class="grid kpis" id="kpis"></div>
+      <div id="systems" aria-live="polite"><span id="drive" class="chip">Checking Drive…</span><span id="sync" class="mut sm"></span></div><div class="grid kpis" id="kpis"></div>
       <div class="grid two">
-        <div class="card"><h3 style="margin-bottom:4px">Files converted</h3><div class="mut sm" style="margin-bottom:10px">Last 14 days</div><div id="chart"></div></div>
+        <div class="card"><h3 style="margin-bottom:4px">File history</h3><div class="mut sm" style="margin-bottom:10px"><select id="period" aria-label="Chart range" style="width:auto"><option value="7">7 days</option><option selected value="14">14 days</option><option value="30">30 days</option></select> <button class="btn" id="csv">Export daily CSV</button></div><div id="chart"></div></div>
         <div class="card"><h3 style="margin-bottom:8px">Top users</h3><div id="top"></div></div>
       </div>
-      <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Recent files</h3><div id="recent"></div></div>
+      <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">File history</h3><div class="controls"><input type="search" id="find" placeholder="Search filename or user ID" aria-label="Search files"><select id="dir" aria-label="Direction"><option value="">Both directions</option><option value="s2u">S2U</option><option value="u2s">U2S</option></select><label><input type="checkbox" id="issues" style="width:auto;min-height:0"> QA issues</label><span id="matches" class="mut"></span></div><div id="recent"></div><button class="btn" id="more">Show more</button></div>
     </section>
 
     <section id="s-users" class="hide">
@@ -193,7 +216,7 @@ dialog::backdrop{background:rgba(20,12,4,.55);backdrop-filter:blur(3px)}
       </div>
     </section>
 
-    <section id="s-log" class="hide"><div class="card" id="logs"></div></section>
+    <section id="s-log" class="hide"><div class="controls"><input id="activitySearch" type="search" placeholder="Search user or filename" aria-label="Search activity"><select id="activityType" aria-label="Activity type"><option value="">All activity</option><option>S2U</option><option>U2S</option></select></div><div class="card" id="logs"></div></section>
   </main>
 </div>
 
@@ -217,11 +240,12 @@ function when(t) {
       hour: "2-digit", minute: "2-digit", hour12: true
     });
   }
-  return String(t).replace("T", " ").slice(0, 16) || "–";
+  return esc(String(t)).replace("T", " ").slice(0, 16) || "–";
 }
 
-const store = () => { try { return $("remember").checked ? localStorage : sessionStorage; } catch { return null; } };
-
+let epoch=0, timer;
+function resetIdle(){clearTimeout(timer);if(KEY) timer=setTimeout(lock,900000)}
+for(const name of ['pointerdown','keydown','scroll'])addEventListener(name,resetIdle,true);
 function toast(msg, bad) {
   const d = document.createElement("div");
   if (bad) d.className = "e";
@@ -236,18 +260,19 @@ async function checkNodeServer() {
   try {
     const r = await fetch(`${NODE_SERVER}/?action=ping&_t=${Date.now()}`);
     const j = await r.json();
+    $("drive").textContent=j.ok&&j.private_uploads===true&&j.document_storage==="private_pairs_v1"?"● Drive · Private uploads enabled":j.document_storage==="device_only"?"Device only · Drive off":"Drive · Unavailable";
     if (j && j.ok) {
       el.innerHTML = `<span class="chip ok">Render Live · v${esc(j.latest_version || "4.2.0")}</span>`;
     } else {
       el.innerHTML = `<span class="chip bad">Render Offline</span>`;
     }
   } catch {
-    el.innerHTML = `<span class="chip warn">Render Waking…</span>`;
+    $("drive").textContent="Drive · Status unknown";el.innerHTML = `<span class="chip warn">Render Waking…</span>`;
   }
 }
 
 async function api(action, body) {
-  const r = await fetch(GAS, { method: "POST", redirect: "follow", body: JSON.stringify({ ...(body || {}), action, admin_key: KEY }) });
+  const r = await fetch(GAS, { method: "POST", redirect: "follow", signal:AbortSignal.timeout(45000), body: JSON.stringify({ ...(body || {}), action, admin_key: KEY }) });
   const t = await r.text();
   let j;
   try { j = JSON.parse(t); } catch { throw new Error("The server did not reply correctly."); }
@@ -256,27 +281,27 @@ async function api(action, body) {
 }
 
 async function load(fromLogin) {
-  const b = $("go");
+  const b = $("go"), ticket=++epoch;
   if (fromLogin) { b.disabled = true; b.textContent = "Checking…"; }
   checkNodeServer();
   try {
-    D = await api("admin_dashboard");
+    const next=await api("admin_dashboard");if(ticket!==epoch)return;D=next;resetIdle();
     if (fromLogin) {
-      const s = store();
-      try { localStorage.removeItem(SK); sessionStorage.removeItem(SK); if (s) s.setItem(SK, KEY); } catch {}
+      $("key").value="";
+      try { localStorage.removeItem(SK); sessionStorage.removeItem(SK);  } catch {}
       $("login").classList.add("hide");
       $("app").classList.remove("hide");
     }
     render();
   } catch (e) {
     toast(e.message, true);
-    if (!fromLogin) lock();
+    if(ticket===epoch)lock();
   } finally { b.disabled = false; b.textContent = "Open dashboard"; }
 }
 
 function lock() {
   try { localStorage.removeItem(SK); sessionStorage.removeItem(SK); } catch {}
-  KEY = ""; D = null; $("key").value = "";
+  epoch++;clearTimeout(timer);$("dlg").close();$("dlg-body").replaceChildren();KEY = ""; D = null; $("key").value = "";
   $("app").classList.add("hide"); $("login").classList.remove("hide");
 }
 
@@ -314,48 +339,63 @@ function render() {
   $("plain-all-words").textContent = collectAllWrongWordsPlain();
 
   const blocked = users.filter((u) => u.status === "Blocked").length;
-  const avg = files.length ? (files.reduce((a, f) => a + (Number(f.completion_pct) || 0), 0) / files.length).toFixed(2) : "100";
+  const avg = files.length ? (files.reduce((a, f) => a + (Number(f.completion_pct) || 0), 0) / files.length).toFixed(2) : "–";
   const k = [
     ["Users", users.length, blocked + " blocked"],
-    ["Files converted", files.length, "all time"],
-    ["Avg. clean", avg + "%", "per file"],
+    ["File records", files.length, "Stored history"],
+    ["Avg. clean", files.length?avg+"%":"–", "per file"],
     ["Words & QA", uPend.length + qPend.length, `${uPend.length} user · ${qPend.length} QA`]
   ];
   $("kpis").innerHTML = k.map((x) => `<div class="card kpi"><div class="mut sm">${x[0]}</div><div class="n">${x[1]}</div><div class="mut sm">${x[2]}</div></div>`).join("");
 
-  const days = [], today = new Date();
-  for (let i = 13; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
-  const per = Object.fromEntries(days.map((d) => [d, 0]));
-  files.forEach((f) => { const d = String(f.timestamp || "").slice(0, 10); if (d in per) per[d]++; });
-  const mx = Math.max(1, ...Object.values(per));
-  $("chart").innerHTML = `<svg viewBox="0 0 280 110" width="100%" role="img" aria-label="Files per day">${days.map((d, i) => {
-    const h = Math.round((per[d] / mx) * 80);
-    return `<rect x="${i * 20 + 3}" y="${90 - h}" width="14" height="${Math.max(h, 2)}" rx="4" fill="var(--acc)" opacity="${per[d] ? 1 : .25}"><title>${d}: ${per[d]}</title></rect><text x="${i * 20 + 10}" y="106" font-size="7" text-anchor="middle" fill="var(--mute)">${d.slice(8)}</text>`;
-  }).join("")}</svg>`;
-
+  $("sync").textContent="Updated "+new Date().toLocaleTimeString();
+  graph();
   const top = users.slice().sort((a, b) => b.files_converted - a.files_converted).slice(0, 5);
   $("top").innerHTML = top.length ? top.map((u) => `<div class="row"><div class="av">${initial(u.name)}</div><div class="grow"><div class="tr"><b>${esc(u.name || "User")}</b></div><div class="sm mut tr">${esc(u.user_id)}</div></div><b>${u.files_converted}</b></div>`).join("") : '<div class="mut">No users yet.</div>';
 
-  $("recent").innerHTML = files.length ? files.slice(-8).reverse().map((f) => {
-    const leftIssues = Number(f.qa_issue_count) || 0;
-    const pct = Number(f.completion_pct);
-    return `<div class="row">
-      <div class="grow">
-        <div class="tr mr"><b>${esc(f.original_name)}</b></div>
-        <div class="sm mut">${esc(f.user_id)} · ${when(f.timestamp)} · ${f.size_kb} KB ${leftIssues > 0 ? `· ${leftIssues} QA notes` : ""}</div>
-      </div>
-      <span class="chip">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
-      <span class="chip ${pct >= 99.5 ? "ok" : "warn"}">${pct}% Clean</span>
-    </div>`;
-  }).join("") : '<div class="mut">No files yet.</div>';
-
+  historyRows();
   renderUsers(); renderReports(); renderPatches();
   const c = D.config || {};
   $("cfg-m").checked = !!c.maintenance_mode; $("cfg-d").checked = c.force_dtp_cleaner !== false; $("cfg-s").checked = !!c.single_device_lock;
   $("cfg-v").value = c.min_version || ""; $("cfg-b").value = c.broadcast || "";
-  $("logs").innerHTML = (D.logs || []).length ? D.logs.map((l) => `<div class="row"><div class="grow"><div class="tr"><b>${esc(l.action)}</b> · ${esc(l.name || l.user_id)}</div><div class="sm mut tr">${esc(l.details)}</div></div><span class="sm mut">${when(l.timestamp)}</span></div>`).join("") : '<div class="mut">No activity yet.</div>';
+  activity();
+}
+$("activitySearch").oninput=$("activityType").onchange=activity;
+function activity(){if(!D)return;const q=$("activitySearch").value.toLowerCase().trim(),t=$("activityType").value;const logs=(D.logs||[]).filter(l=>(!t||String(l.action).toUpperCase().replace(/^CONVERT_/,"").startsWith(t))&&[l.name,l.action,l.user_id,l.details].some(s=>String(s||"").toLowerCase().includes(q)));
+  $("logs").innerHTML = logs.length ? logs.map((l) => `<div class="row"><div class="grow"><div class="tr"><b>${esc(l.action)}</b> · ${esc(l.name || l.user_id)}</div><div class="sm mut tr">${esc(l.details)}</div></div><span class="sm mut">${when(l.timestamp)}</span></div>`).join("") : '<div class="mut">No matching activity.</div>';
 }
 
+let limit=10,daily=[];
+function graph(){
+ const n=Number($("period").value), counts=new Map();
+ for(const f of D.files||[]){const d=String(f.timestamp).slice(0,10);counts.set(d,(counts.get(d)||0)+1)}
+ const today=new Date(new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kolkata"}).format(new Date())+"T00:00:00Z");
+ daily=Array.from({length:n},(_,i)=>{let day=new Date(+today-(n-i-1)*86400000).toISOString().slice(0,10);return [day,counts.get(day)||0]});
+ const mx=Math.max(1,...daily.map(x=>x[1])),step=500/n;
+ $("chart").innerHTML='<svg width="100%" viewBox="0 0 500 195" role="img" aria-label="Daily file counts"><defs><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#7efaff"/><stop offset="1" stop-color="#8371fd"/></linearGradient></defs>'+daily.map(([d,v],i)=>{let h=v*135/mx,x=(i+.5)*step;return `<g fill="#c4d5f1" text-anchor="middle" font-size="12"><title>${d} · ${v}</title><rect x="${x-step*.33}" y="${158-h}" width="${step*.66}" height="${h+2}" rx="5" fill="url(#ice)"/><text x="${x}" y="181">${n<30||i%3===0?d.slice(-2):""}</text><text x="${x}" y="${149-h}">${v&&n<30?v:""}</text></g>`}).join("")+"</svg>";
+}
+$("period").onchange=graph;
+$("csv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["date,files\n"+daily.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="vision-daily.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+function historyRows(){
+ const q=$("find").value.trim().toLowerCase(),dir=$("dir").value;
+ const files=(D.files||[]).filter(f=>(!dir||f.direction===dir)&&(! $("issues").checked||Number(f.qa_issue_count??f.qa_issues)>0)&&[f.original_name,f.user_id].some(v=>String(v).toLowerCase().includes(q))).reverse();
+ $("matches").textContent=files.length+" results";$("more").hidden=files.length<=limit;
+  $("recent").innerHTML = files.length ? files.slice(0,limit).map((f) => {
+    const leftIssues = Number(f.qa_issue_count??f.qa_issues) || 0;
+    const pct = Number(f.completion_pct);
+    return `<div class="row">
+      <div class="grow">
+        <div class="tr mr"><b>${esc(f.original_name)}</b></div>
+        <div class="sm mut">${esc(f.user_id)} · ${esc(when(f.timestamp))} · ${Number(f.size_kb)||0} KB ${f.drive_pair===true?"· Both copies recorded":f.drive_pair===false?"· Incomplete pair":""} ${leftIssues > 0 ? `· ${leftIssues} QA notes` : ""}</div>
+      </div>
+      <span class="chip">${f.direction === "s2u" ? "Shree → Uni" : "Uni → Shree"}</span>
+      <span class="chip ${pct >= 99.5 ? "ok" : "warn"}">${pct}% Clean</span>
+    </div>`;
+  }).join("") : '<div class="mut">No matching files.</div>';
+
+ }
+for(const id of ["find","issues","dir"])$(id).oninput=()=>{limit=10;historyRows()};
+$("more").onclick=()=>{limit+=20;historyRows()};
 function renderUsers() {
   const q = $("q").value.trim().toLowerCase(), sort = $("sort").value;
   let list = (D.users || []).filter((u) => (filter === "all" || u.status === filter) && (!q || [u.name, u.contact, u.user_id, u.device_id].some((v) => String(v || "").toLowerCase().includes(q))));
@@ -421,14 +461,14 @@ function userDialog(id) {
   const bl = u.status === "Blocked";
   $("dlg-body").innerHTML = `<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="av" style="width:54px;height:54px;font-size:22px">${initial(u.name)}</div><div class="grow"><h3 class="disp" style="font-size:20px">${esc(u.name || "User")}</h3><div class="sm mut tr">${esc(u.contact || "–")}</div></div><span class="chip ${bl ? "bad" : "ok"}">${esc(u.status)}</span></div>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">${[["User ID", u.user_id], ["Files", u.files_converted], ["First seen", when(u.first_seen)], ["Last seen", when(u.last_seen)], ["Opens", u.online_count], ["Device", u.device_id || "–"]].map((x) => `<div style="background:var(--soft);padding:10px 12px;border-radius:12px"><div class="sm mut">${x[0]}</div><div class="tr"><b>${esc(x[1])}</b></div></div>`).join("")}</div>
-  <h3 style="font-size:14px;margin-bottom:4px">Recent files</h3>${fs.length ? fs.map((f) => `<div class="row"><div class="grow tr mr">${esc(f.original_name)}<div class="sm mut">${when(f.timestamp)} · ${f.size_kb} KB</div></div><span class="chip">${Number(f.completion_pct)}%</span></div>`).join("") : '<div class="mut sm" style="padding:8px 0">No files yet.</div>'}
+  <h3 style="font-size:14px;margin-bottom:4px">Recent files</h3>${fs.length ? fs.map((f) => `<div class="row"><div class="grow tr mr">${esc(f.original_name)}<div class="sm mut">${when(f.timestamp)} · ${Number(f.size_kb)||0} KB</div></div><span class="chip">${Number(f.completion_pct)}%</span></div>`).join("") : '<div class="mut sm" style="padding:8px 0">No files yet.</div>'}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn ${bl ? "ok" : "bad"}" data-act="toggle" data-id="${esc(u.user_id)}" data-to="${bl ? "Active" : "Blocked"}">${bl ? "Unblock user" : "Block user"}</button><button class="btn" data-act="reset" data-id="${esc(u.user_id)}">Reset device</button><button class="btn" data-act="close" style="margin-left:auto">Close</button></div>`;
   $("dlg").showModal();
 }
 
 async function act(btn, fn, okMsg) {
   btn.disabled = true;
-  try { await fn(); if (okMsg) toast(okMsg); await load(false); } catch (e) { toast(e.message, true); } finally { btn.disabled = false; }
+  try { await fn(); if(!KEY)return; if (okMsg) toast(okMsg); await load(false); } catch (e) { toast(e.message, true); } finally { btn.disabled = false; }
 }
 
 document.addEventListener("click", (ev) => {
@@ -438,6 +478,7 @@ document.addEventListener("click", (ev) => {
   if (t.dataset.f) { filter = t.dataset.f; document.querySelectorAll("#filters button").forEach((b) => b.classList.toggle("on", b === t)); return renderUsers(); }
   if (t.dataset.rf) { reportTab = t.dataset.rf; document.querySelectorAll("#r-tabs button").forEach((b) => b.classList.toggle("on", b === t)); return renderReports(); }
   const a = t.dataset.act;
+  if (["toggle","reset","delpatch"].includes(a) && !confirm("Confirm this change: "+t.textContent.trim()+"?")) return;
   if (a === "user") return userDialog(t.dataset.id);
   if (a === "close") return $("dlg").close();
   if (a === "toggle") return act(t, async () => { await api("admin_toggle_user", { user_id: t.dataset.id, status: t.dataset.to }); $("dlg").close(); }, "Updated");
@@ -484,12 +525,5 @@ $("q").oninput = renderUsers; $("sort").onchange = renderUsers;
 $("padd").onclick = () => act($("padd"), async () => { await api("admin_add_patch", { wrong: $("pw").value.trim(), right: $("pr").value.trim() }); $("pw").value = ""; $("pr").value = ""; }, "Patch added");
 $("cfg-save").onclick = () => act($("cfg-save"), () => api("admin_save_config", { maintenance_mode: $("cfg-m").checked, force_dtp_cleaner: $("cfg-d").checked, single_device_lock: $("cfg-s").checked, min_version: $("cfg-v").value.trim(), broadcast: $("cfg-b").value.trim() }), "Settings saved");
 
-(function init() {
-  try {
-    const k = localStorage.getItem(SK) || sessionStorage.getItem(SK);
-    if (k) { KEY = k; $("key").value = k; $("remember").checked = !!localStorage.getItem(SK); load(true); }
-  } catch {}
-})();
-</script>
-</body>
-</html>
+try{localStorage.removeItem(SK);sessionStorage.removeItem(SK)}catch{}
+</script></body></html>
