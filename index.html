@@ -230,16 +230,18 @@ let KEY = "", D = null, filter = "all", section = "overview", reportTab = "user"
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function when(t) {
-  if (!t) return "–";
-  const d = new Date(t);
-  if (!isNaN(d.getTime())) {
-    return d.toLocaleString(undefined, {
-      year: "numeric", month: "short", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hour12: true
-    });
-  }
-  return esc(String(t)).replace("T", " ").slice(0, 16) || "–";
+const istDateTime = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "short", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hour12: true
+});
+
+function when(value) {
+  if (!value) return "–";
+  const stamp = String(value).trim();
+  // Apps Script writes timezone-free timestamps in UTC.
+  const date = new Date(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}$/.test(stamp)
+    ? stamp.replace(" ", "T") + "Z" : stamp);
+  return Number.isNaN(date.getTime()) ? "–" : istDateTime.format(date) + " IST";
 }
 
 let epoch=0, timer;
@@ -356,7 +358,7 @@ function render() {
   ];
   $("kpis").innerHTML = k.map((x) => `<div class="card kpi"><div class="mut sm">${x[0]}</div><div class="n">${x[1]}</div><div class="mut sm">${x[2]}</div></div>`).join("");
 
-  $("sync").textContent="Updated "+new Date().toLocaleTimeString();
+  $("sync").textContent="Updated "+when(new Date().toISOString());
   graph();
   const top = users.slice().sort((a, b) => b.files_converted - a.files_converted).slice(0, 5);
   $("top").innerHTML = top.length ? top.map((u) => `<div class="row"><div class="av">${initial(u.name)}</div><div class="grow"><div class="tr"><b>${esc(u.name || "User")}</b></div><div class="sm mut tr">${esc(u.user_id)}</div></div><b>${u.files_converted}</b></div>`).join("") : '<div class="mut">No users yet.</div>';
@@ -404,11 +406,26 @@ function historyRows(){
  }
 for(const id of ["find","issues","dir"])$(id).oninput=()=>{limit=10;historyRows()};
 $("more").onclick=()=>{limit+=20;historyRows()};
+function recentDocxByUser() {
+  const byUser = new Map();
+  for (const log of D.logs || []) {
+    const details = String(log.details || "");
+    if (!/^(S2U|U2S)$/.test(log.action) || !details.startsWith("DOCX: ")) continue;
+    const name = details.slice(6).trim();
+    const id = String(log.user_id || "");
+    if (!id || !name) continue;
+    if (!byUser.has(id)) byUser.set(id, []);
+    byUser.get(id).push({name, timestamp: log.timestamp, direction: log.action});
+  }
+  return byUser;
+}
+
 function renderUsers() {
+  const docs = recentDocxByUser();
   const q = $("q").value.trim().toLowerCase(), sort = $("sort").value;
   let list = (D.users || []).filter((u) => (filter === "all" || u.status === filter) && (!q || [u.name, u.contact, u.user_id, u.device_id].some((v) => String(v || "").toLowerCase().includes(q))));
   list.sort((a, b) => sort === "files" ? b.files_converted - a.files_converted : sort === "name" ? String(a.name).localeCompare(String(b.name)) : String(b.last_seen).localeCompare(String(a.last_seen)));
-  $("users").innerHTML = list.length ? list.map((u) => `<div class="row" data-act="user" data-id="${esc(u.user_id)}" style="cursor:pointer"><div class="av">${initial(u.name)}</div><div class="grow"><div class="tr"><b>${esc(u.name || "User")}</b> <span class="sm mut">${esc(u.user_id)}</span></div><div class="sm mut tr">${esc(u.contact || "–")} · ${when(u.last_seen)}</div></div><span class="chip">${u.files_converted} files</span><span class="chip ${u.status === "Blocked" ? "bad" : "ok"}">${esc(u.status)}</span></div>`).join("") : '<div class="mut" style="padding:20px;text-align:center">No users match.</div>';
+  $("users").innerHTML = list.length ? list.map((u) => `<div class="row" data-act="user" data-id="${esc(u.user_id)}" style="cursor:pointer"><div class="av">${initial(u.name)}</div><div class="grow"><div class="tr"><b>${esc(u.name || "User")}</b> <span class="sm mut">${esc(u.user_id)}</span></div><div class="sm mut tr">${esc(u.contact || "–")} · ${when(u.last_seen)}</div><div class="sm mut tr">Latest DOCX: ${esc(docs.get(String(u.user_id))?.[0]?.name || "No recent conversion")}${docs.has(String(u.user_id)) ? " · " + when(docs.get(String(u.user_id))[0].timestamp) : ""}</div></div><span class="chip ${u.status === "Blocked" ? "bad" : "ok"}">${esc(u.status)}</span></div>`).join("") : '<div class="mut" style="padding:20px;text-align:center">No users match.</div>';
 }
 
 function renderReports() {
@@ -465,11 +482,11 @@ function renderPatches() {
 function userDialog(id) {
   const u = (D.users || []).find((x) => String(x.user_id) === String(id));
   if (!u) return;
-  const fs = (D.files || []).filter((f) => String(f.user_id) === String(id)).reverse().slice(0, 12);
+  const fs = (recentDocxByUser().get(String(id)) || []).slice(0, 12);
   const bl = u.status === "Blocked";
   $("dlg-body").innerHTML = `<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="av" style="width:54px;height:54px;font-size:22px">${initial(u.name)}</div><div class="grow"><h3 class="disp" style="font-size:20px">${esc(u.name || "User")}</h3><div class="sm mut tr">${esc(u.contact || "–")}</div></div><span class="chip ${bl ? "bad" : "ok"}">${esc(u.status)}</span></div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">${[["User ID", u.user_id], ["Files", u.files_converted], ["First seen", when(u.first_seen)], ["Last seen", when(u.last_seen)], ["Opens", u.online_count], ["Device", u.device_id || "–"]].map((x) => `<div style="background:var(--soft);padding:10px 12px;border-radius:12px"><div class="sm mut">${x[0]}</div><div class="tr"><b>${esc(x[1])}</b></div></div>`).join("")}</div>
-  <h3 style="font-size:14px;margin-bottom:4px">Recent files</h3>${fs.length ? fs.map((f) => `<div class="row"><div class="grow tr mr">${esc(f.original_name)}<div class="sm mut">${when(f.timestamp)} · ${Number(f.size_kb)||0} KB</div></div><span class="chip">${Number(f.completion_pct)}%</span></div>`).join("") : '<div class="mut sm" style="padding:8px 0">No files yet.</div>'}
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">${[["User ID", u.user_id], ["First seen", when(u.first_seen)], ["Last seen", when(u.last_seen)], ["Opens", u.online_count], ["Device", u.device_id || "–"]].map((x) => `<div style="background:var(--soft);padding:10px 12px;border-radius:12px"><div class="sm mut">${x[0]}</div><div class="tr"><b>${esc(x[1])}</b></div></div>`).join("")}</div>
+  <h3 style="font-size:14px;margin-bottom:4px">Recent files</h3>${fs.length ? fs.map((f) => `<div class="row"><div class="grow tr mr">${esc(f.name)}<div class="sm mut">${when(f.timestamp)}</div></div><span class="chip">${esc(f.direction)}</span></div>`).join("") : '<div class="mut sm" style="padding:8px 0">No recent DOCX conversions.</div>'}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn ${bl ? "ok" : "bad"}" data-act="toggle" data-id="${esc(u.user_id)}" data-to="${bl ? "Active" : "Blocked"}">${bl ? "Unblock user" : "Block user"}</button><button class="btn" data-act="reset" data-id="${esc(u.user_id)}">Reset device</button><button class="btn" data-act="close" style="margin-left:auto">Close</button></div>`;
   $("dlg").showModal();
 }
