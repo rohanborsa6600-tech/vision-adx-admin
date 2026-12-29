@@ -224,7 +224,6 @@ main,.grid>*,.tools>*{min-width:0}main{max-width:1350px;margin:auto auto auto 0;
 <div id="toasts"></div>
 
 <script>
-const GAS = "https://script.google.com/macros/s/AKfycbzCdvQqv5G-ZM_MZMhf0h7KA-f3XU-OcMlZ1jMe0aHCGui__TQu7JePy1rJg4XMvv2X/exec";
 const NODE_SERVER = "https://marathi-docx-converter.onrender.com";
 const SK = "adx_admin_key_v2";
 let KEY = "", D = null, filter = "all", section = "overview", reportTab = "user";
@@ -271,12 +270,20 @@ async function checkNodeServer() {
   }
 }
 
-async function api(action, body) {
-  const r = await fetch(GAS, { method: "POST", redirect: "follow", signal:AbortSignal.timeout(45000), body: JSON.stringify({ ...(body || {}), action, admin_key: KEY }) });
-  const t = await r.text();
-  let j;
-  try { j = JSON.parse(t); } catch { throw new Error("The server did not reply correctly."); }
-  if (!j.ok) throw new Error(j.error || "Request failed");
+async function api(action) {
+  if (action !== "admin_dashboard") {
+    throw new Error("This dashboard is read-only. Admin changes are unavailable here.");
+  }
+  const r = await fetch(`${NODE_SERVER}/?action=admin_dashboard`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${KEY}` },
+    cache: "no-store",
+    redirect: "error",
+    credentials: "omit",
+    signal: AbortSignal.timeout(45000)
+  });
+  const j = await r.json();
+  if (!r.ok || !j.ok) throw new Error(j.error || "Could not open the dashboard.");
   return j;
 }
 
@@ -291,6 +298,7 @@ async function load(fromLogin) {
       try { localStorage.removeItem(SK); sessionStorage.removeItem(SK);  } catch {}
       $("login").classList.add("hide");
       $("app").classList.remove("hide");
+      show("log");
     }
     render();
   } catch (e) {
